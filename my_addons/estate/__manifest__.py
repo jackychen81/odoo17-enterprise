@@ -1,0 +1,21 @@
+{
+    'name': '房地产App',
+    'version': '1.0',
+    'summary': '我的房地产App',
+    'description': "测试模块的详细描述",
+    'category': '',
+    'depends': ['base'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/estate_property_views.xml',
+        'views/estate_property_offer_views.xml',
+        'views/estate_property_type_views.xml',
+        'views/estate_property_tag_views.xml',
+        'views/res_users_views.xml',
+        'views/estate_menus.xml',
+    ],
+    'author': 'Jacky',
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

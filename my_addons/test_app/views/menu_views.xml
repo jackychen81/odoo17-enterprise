@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--  定义菜单  -->
+    <menuitem id="l_sale_order_menu_root" name="Test Sale" sequence="1"/>
+    <menuitem id="l_sale_order_menu"
+              name="测试二级菜单"
+              sequence="1"
+              parent="l_sale_order_menu_root"
+              action="l_sale_order_act_window"
+    />
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_attendance_missing_request_user,attendance.missing.request.user,model_attendance_missing_request,base.group_user,1,1,1,0
+access_attendance_missing_wizard_user,attendance.missing.wizard.user,model_attendance_missing_wizard,base.group_user,1,1,1,1

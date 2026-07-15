@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="res_users_view_list_estate" model="ir.ui.view">
+        <field name="name">res.users.view.list.estate</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <!-- 修改原来指向 login 的 label -->
+            <!-- <xpath expr="//label[@for='login']" position="attributes">
+                <attribute name="for">name</attribute>
+                <attribute name="string">Name</attribute>
+            </xpath> -->
+
+            <!-- 将 login 字段替换成 name 字段 -->
+            <!-- <xpath expr="//field[@name='login']" position="replace">
+                <field name="name"/>
+            </xpath> -->
+            <page name="access_rights" position="after">
+                <page string="我的房产">
+                    <field name="property_ids" readonly="1"/>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

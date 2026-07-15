@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="attendance_approve_error" name="审批错误">
+        <div style="max-width: 600px; margin: 50px auto; padding: 30px; border: 1px solid #ddd; border-radius: 10px; text-align: center;">
+            <h2 style="color: #dc3545;">操作失败</h2>
+            <p style="font-size: 16px; color: #333;"><t t-esc="error"/></p>
+            <a href="/web" class="btn btn-primary" style="display: inline-block; margin-top: 20px; padding: 10px 30px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">返回Odoo</a>
+        </div>
+    </template>
+
+    <template id="attendance_approve_result" name="审批结果">
+        <div style="max-width: 600px; margin: 50px auto; padding: 30px; border: 1px solid #ddd; border-radius: 10px; text-align: center;">
+            <h2 style="color: #28a745;">操作成功</h2>
+            <p style="font-size: 16px; color: #333;"><t t-esc="message"/></p>
+            <p style="margin-top: 10px; color: #666;">申请编号：<t t-esc="request.name"/></p>
+            <a href="/web" class="btn btn-primary" style="display: inline-block; margin-top: 20px; padding: 10px 30px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">返回Odoo</a>
+        </div>
+    </template>
+</odoo>

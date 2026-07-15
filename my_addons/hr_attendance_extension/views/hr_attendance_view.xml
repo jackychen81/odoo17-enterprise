@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_attendance_form_inherit" model="ir.ui.view">
+        <field name="name">hr.attendance.form.inherit</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <!-- 声明所有用于修饰器的字段（隐藏） -->
+            <xpath expr="//sheet" position="inside">
+                <field name="has_missing_request" invisible="1"/>
+                <field name="has_approved_missing_request" invisible="1"/>
+                <field name="missing_request_ids" invisible="1"/>
+            </xpath>
+            <!-- 在 header 内部添加按钮 -->
+            <xpath expr="//sheet" position="inside">
+                <button name="action_open_missing_wizard" 
+                        string="申请补签" 
+                        type="object" 
+                        class="btn-primary" 
+                        invisible="has_approved_missing_request == True"
+                        />
+            </xpath>
+            <!-- 在 sheet 后面追加补签申请列表 -->
+            <xpath expr="//sheet" position="after">
+                <sheet>
+                    <group string="补签申请" invisible="not has_missing_request">
+                        <field name="missing_request_ids" readonly="1">
+                            <tree decoration-success="state == 'approved'" 
+                                  decoration-danger="state == 'rejected'"
+                                  decoration-muted="state == 'submitted'">
+                                <field name="name"/>
+                                <field name="state" widget="badge"/>
+                                <field name="reason"/>
+                                <field name="create_date"/>
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+            </xpath>
+        </field>
+    </record>
+</odoo>
