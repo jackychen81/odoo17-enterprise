@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_partner_statement_adjust_wizard_form" model="ir.ui.view">
+        <field name="name">account.partner.statement.adjust.wizard.form</field>
+        <field name="model">account.partner.statement.adjust.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Account Partner Statement Adjust">
+                <sheet>
+                    <group>
+                        <field name="account_partner_statement_id" readonly="1" force_write="1" />
+                        <field name="type" readonly="1" force_write="1" />
+                        <field name="move_ids_text" />
+                    </group>
+                </sheet>
+                <footer>
+                    <button string='Adjust statement' name="action_adjust_moves" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="account_partner_statement_adjust_wizard_action" model="ir.actions.act_window">
+        <field name="name">Account Partner Statement Move</field>
+        <field name="res_model">account.partner.statement.move.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_partner_statement_adjust_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

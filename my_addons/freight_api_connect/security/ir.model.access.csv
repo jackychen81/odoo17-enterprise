@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_freight_api_credential_user,freight.api.credential.user,model_freight_api_credential,dr_asi_freight.freight_user,1,0,0,0
+access_freight_api_credential_manager,freight.api.credential.manager,model_freight_api_credential,dr_asi_freight.freight_technical_manager,1,1,1,1
+access_freight_api_log_user,freight.api.log.user,model_freight_api_log,dr_asi_freight.freight_user,1,0,0,0
+access_freight_api_log_manager,freight.api.log.manager,model_freight_api_log,dr_asi_freight.freight_technical_manager,1,1,1,1

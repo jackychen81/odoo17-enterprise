@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <!-- extend sale order form to add is_movers field -->
+    <record id="view_sale_order_form_inherit" model="ir.ui.view">
+         <field name="name">sale.order.form.inherit</field>
+         <field name="model">sale.order</field>
+         <field name="inherit_id" ref="sale.view_order_form"/>
+         <field name="arch" type="xml">
+         <!-- origin_address_id / destination_address_id -->
+               <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="subject" />
+                    <field name="is_movers" />
+                    <field name="origin_address_id" widget="res_partner_many2one" context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}" placeholder="Type to find a customer address..." readonly="state in ['cancel', 'sale']"/>
+                    <field name="destination_address_id" widget="res_partner_many2one" context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}" placeholder="Type to find a customer address..." readonly="state in ['cancel', 'sale']"/>
+                    <field name="freight_operation_ids" widget="many2many_tags" options="{'no_create': True}" readonly="True"/>
+                    <button colspan="2" name="action_operation_from_sale" string="Create Job" type="object" class="btn-primary" invisible="state in ['cancel', 'done']"/>
+               </xpath>
+
+               <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="direction" />
+                    <!-- <field name="lead_source" /> -->
+                    <field name="survey_date" />
+                    <field name="proposal_date" />
+                    <field name="preferred_packing_date" />
+                    <field name="etd_month" />
+                    <field name="etd_year" />
+                    <field name="payment_made_by" />
+                    <field name="gross_weight" />
+                    <field name="cbm" />
+                    <field name="number_of_packages" />
+                    <field name="shipment_method" />
+                    <field name="shipment_type" />
+                    <field name="ocean_shipment_type" />
+                    <field name="nature_of_service" />
+                    <field name="packing_time" />
+                    <field name="insurance_proposal_rate" />
+                    <field name="container_type_id" options="{'no_create': True}" />
+                    <field name="container_count" />
+                    <field name="operation_incoterms_id" options="{'no_create': True}" />
+                    <field name="pol_id" options="{'no_create': True}" />
+                    <field name="pod_id" options="{'no_create': True}" />
+                    <field name="total_regular_cost_of_service" />
+                    <field name="additional_costs" />
+               </xpath>
+         </field>
+    </record>
+</odoo>

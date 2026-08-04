@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="linktech_log_tree" model="ir.ui.view">
+            <field name="name">linktech.log.tree</field>
+            <field name="model">linktech.log</field>
+            <field name="arch" type="xml">
+                <tree string="Linktech Log">
+                    <field name="date" />
+                    <field name="log_type" />
+                    <field name="request_content" />
+                    <button type="object" name="action_decrypt_data" string="Decrypt Data" class="oe_highlight"/>
+                    <field name="decrypted_data" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- add search -->
+        <!-- <record id="account_fapiao_search" model="ir.ui.view">
+            <field name="name">account.fapiao.search</field>
+            <field name="model">account.fapiao</field>
+            <field name="arch" type="xml">
+                <search string="Search Fapiao">
+                    <field name="name" string="Fapiao Number" filter_domain="['|', ('fapiao_number', 'ilike', self), ('name', 'ilike', self)]" />
+                    <field name="freight_operation_ids" filter_domain="[('freight_operation_ids.name', 'ilike', self)]" />
+                    <field name="date" />
+                    <field name="status" />
+                    <field name="partner_id" />
+                </search>
+            </field>
+        </record> -->
+
+        <record id="linktech_log_action" model="ir.actions.act_window">
+            <field name="name">Linktech Log</field>
+            <field name="res_model">linktech.log</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="linktech_log_tree"/>
+        </record>
+
+        <menuitem id="menu_linktech_log" name="Linktech Log" parent="base.menu_administration" action="linktech_log_action" sequence="100"/>
+        
+   </data>
+</odoo>

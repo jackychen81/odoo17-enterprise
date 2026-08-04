@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="print_invoice_form" model="ir.ui.view">
+        <field name="name">print.invoice.form</field>
+        <field name="model">print.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Charge PLan">
+                <sheet>
+                    <field name="id" invisible="1"/>
+                        <group>
+                            <field name="account_move_ids" widget="many2many_tags" readonly="True" force_write="True" />
+                            <field name="fiscal_position_id" />
+                        </group>
+                </sheet>
+                <footer>
+                    <button string='Print' name="print_invoice" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="print_invoice_wizard_action" model="ir.actions.act_window">
+        <field name="name">Print Invoice Virtual Bank</field>
+        <field name="res_model">print.invoice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="print_invoice_form"/>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">tree</field>
+        <field name="context">{'default_account_move_ids': active_ids}</field>
+    </record>
+
+    <template id="print_invoice">
+        <t t-foreach="docs" t-as="wizard">  
+            <t t-set="fiscal_position_id" t-value="wizard.fiscal_position_id" />
+            <t t-set="account_move_ids" t-value="wizard.account_move_ids" />
+        </t>
+    </template>
+
+    <!-- <record id="paperformat_report_invoice" model="report.paperformat">
+        <field name="name">invoice Paper</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">338</field>
+        <field name="page_width">240</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10.00</field>
+        <field name="margin_bottom">10.00</field>
+        <field name="margin_left">10.0</field>
+        <field name="margin_right">10.0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">80</field>
+    </record>
+
+    <record id="paperformat_report_invoice_hidpi" model="report.paperformat">
+        <field name="name">invoice Paper HiDpi</field>
+        <field name="default" eval="True"/>
+        <field name="format">custom</field>
+        <field name="page_height">338</field>
+        <field name="page_width">240</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10.00</field>
+        <field name="margin_bottom">10.00</field>
+        <field name="margin_left">10.0</field>
+        <field name="margin_right">10.0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">135</field>
+    </record>
+
+    <record id="print_invoice_wizard_report" model="ir.actions.report">
+        <field name="name">Print invoice</field>
+        <field name="model">print.invoice.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">dr_asi_freight.print_invoice</field>
+        <field name="report_file">dr_asi_freight.print_invoice</field>
+        <field name="paperformat_id" ref="dr_asi_freight.paperformat_report_invoice"/>
+        <field name="binding_model_id" ref="model_print_invoice_wizard"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'BL ' + object.invoice_id.name + ' ' + object.print_type</field>
+    </record>
+
+    <record id="print_invoice_wizard_report_hidpi" model="ir.actions.report">
+        <field name="name">Print invoice Hidpi</field>
+        <field name="model">print.invoice.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">dr_asi_freight.print_invoice_hidpi</field>
+        <field name="report_file">dr_asi_freight.print_invoice_hidpi</field>
+        <field name="paperformat_id" ref="dr_asi_freight.paperformat_report_invoice_hidpi"/>
+        <field name="binding_model_id" ref="model_print_invoice_wizard"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'HAWB ' + object.invoice_id.name + ' ' + object.print_type</field>
+    </record>
+
+    <template id="print_invoice">
+        <t t-foreach="docs" t-as="wizard">  
+            <t t-set="doc" t-value="wizard.invoice_id" />
+            <t t-set="is_telex" t-value="wizard.is_telex" />
+            <t t-set="is_onboard" t-value="wizard.is_onboard" />
+            <t t-set="is_signature" t-value="wizard.is_signature" />
+
+            <t t-if="doc.transport in ['ocean','rail','truck']">
+                <t t-call="web.basic_layout">
+                    <t t-call="dr_asi_freight.bill_of_lading_page" t-lang="'en_US'" />
+                    <t t-call="dr_asi_freight.bill_of_lading_tc" t-lang="'en_US'" />
+                </t>
+            </t>
+            <t t-if="doc.transport == 'air'">
+                <t t-call="dr_asi_freight.airway_bill_print" t-lang="'en_US'" />
+            </t>
+        </t>
+    </template>
+
+    <template id="print_invoice_hidpi">
+        <t t-foreach="docs" t-as="wizard">  
+            <t t-set="doc" t-value="wizard.invoice_id" />
+            <t t-set="is_telex" t-value="wizard.is_telex" />
+            <t t-set="is_onboard" t-value="wizard.is_onboard" />
+            <t t-set="is_signature" t-value="wizard.is_signature" />
+            <t t-set="tableclass" t-value="wizard.tableclass" />
+
+            <t t-if="doc.transport in ['ocean','rail','truck']">
+                <t t-call="web.basic_layout">
+                    <t t-call="dr_asi_freight.bill_of_lading_page" t-lang="'en_US'">
+                    </t>
+                </t>
+            </t>
+            <t t-if="doc.transport == 'air'">
+                <t t-call="dr_asi_freight.airway_bill_print" t-lang="'en_US'">
+                </t>
+            </t>
+        </t>
+    </template> -->
+
+</odoo>

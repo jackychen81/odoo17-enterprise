@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- expend apraisal form -->
+    <record id="view_hr_appraisal_form_inherit" model="ir.ui.view">
+        <field name="name">hr.appraisal.form.inherit</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form[1]/sheet[1]/group[1]" position="after">
+                <field name="is_hr_manager" invisible="1"/>
+                <field name="kpi_ids" invisible="is_hr_manager">
+                    <!-- prevent user from removing records -->
+                    <tree string="HR Appraisal KPI" editable="bottom" create="false" delete="false">
+                        <field name="appraisal_id" invisible="1" />
+                        <field name="name" readonly="1" />
+                        <field name="bottom_line" readonly="1" optional="show"/>
+                        <field name="target" readonly="1" optional="show"/>
+                        <field name="score_a" readonly="1"/>
+                        <field name="score_b" readonly="1"/>
+                        <field name="score_c" readonly="1"/>
+                        <field name="score_d" readonly="1"/>
+                        <field name="score_e" readonly="1"/>
+                        <field name="weight" widget="percentage" readonly="1"/>
+                        <field name="self_rating"/>
+                        <field name="manager_rating"/>
+                        <field name="is_hr_manager" invisible="1"/>
+                    </tree>
+                </field>
+                <field name="kpi_ids" invisible="not is_hr_manager">
+                    <!-- prevent user from removing records -->
+                    <tree string="HR Appraisal KPI" editable="bottom" create="true" delete="true">
+                        <field name="appraisal_id" invisible="0" />
+                        <field name="name" readonly="0" />
+                        <field name="bottom_line" readonly="0" optional="show"/>
+                        <field name="target" readonly="0" optional="show"/>
+                        <field name="score_a" readonly="0"/>
+                        <field name="score_b" readonly="0"/>
+                        <field name="score_c" readonly="0"/>
+                        <field name="score_d" readonly="0"/>
+                        <field name="score_e" readonly="0"/>
+                        <field name="weight" widget="percentage" readonly="0"/>
+                        <field name="self_rating"/>
+                        <field name="manager_rating"/>
+                        <field name="is_hr_manager" invisible="1"/>
+                    </tree>
+                </field>
+                <group name="studio_group_9b54d8">
+                    <field name="average_rating"/>
+                    <field name="final_rating_average" widget="percentage"/>
+                    <field name="performance_ranking"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

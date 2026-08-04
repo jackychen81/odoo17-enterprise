@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="register_invoice_view_form" model="ir.ui.view">
+            <field name="name">register.invoice.wizard.form</field>
+            <field name="model">register.invoice</field>
+            <field name="arch" type="xml">
+                <form string="Create Invoice">
+                    <sheet>
+                        <field name="id" invisible="1"/>
+                            <group>
+                                <field name="type" widget="radio"/>
+                                <field name="partner_id" string="Shipper" invisible="[('type', '!=', 'shipper')]" />
+                                <field name="partner_id" string="Consignee" invisible="[('type', '!=', 'consignee')]" />
+                                <field name="partner_id" string="Agent" invisible="[('type', '!=', 'agent')]" />
+                                <field name="invoice_type" invisible="1"/>
+                            </group>
+                            <notebook>
+                                <page string="Services">
+                                    <field name="service_ids"/>
+                                </page>
+                            </notebook>
+                    </sheet>
+                    <footer>
+                        <button string='Create Invoice' name="create_invoice" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Expenses -->
+        <record id="register_invoice_wizard_action" model="ir.actions.act_window">
+            <field name="name">Customer Invoice</field>
+            <field name="res_model">register.invoice</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="register_invoice_view_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <record id="register_invoice_wizard_action_invoice" model="ir.actions.act_window">
+            <field name="name">Customer Invoice</field>
+            <field name="res_model">register.invoice</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_freight_service"/>
+            <field name="binding_view_types">list</field>
+            <field name="context">{'default_invoice_type':'customer'}</field>
+        </record>
+
+        <record id="register_invoice_wizard_action_vendor_invoice" model="ir.actions.act_window">
+            <field name="name">Vendor Invoice</field>
+            <field name="res_model">register.invoice</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_freight_service"/>
+            <field name="binding_view_types">list</field>
+            <field name="context">{'default_invoice_type':'vendor'}</field>
+        </record>
+
+        <!-- <record id="register_quote_wizard_action_sale" model="ir.actions.act_window">
+            <field name="name">Create Quotation</field>
+            <field name="res_model">sale.order</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_model_id" ref="model_freight_operation"/>
+            <field name="binding_view_types">list</field>
+            <field name="context">{'default_freight_id': active_id}</field>
+        </record> -->
+
+</odoo>

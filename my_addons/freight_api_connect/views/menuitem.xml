@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Menu item under Freight Configuration -->
+        <menuitem id="menu_freight_api_config"
+                  name="API Configuration"
+                  parent="dr_asi_freight.freight_configuration"
+                  sequence="50"
+                  groups="dr_asi_freight.freight_technical_manager"/>
+        
+        <menuitem id="menu_freight_api_credentials"
+                  name="API Credentials"
+                  parent="menu_freight_api_config"
+                  action="freight_api_credential_action"
+                  sequence="10"
+                  groups="dr_asi_freight.freight_technical_manager"/>
+        
+        <menuitem id="menu_freight_api_logs"
+                  name="API Logs"
+                  parent="menu_freight_api_config"
+                  action="freight_api_log_action"
+                  sequence="20"
+                  groups="dr_asi_freight.freight_technical_manager"/>
+    </data>
+</odoo>

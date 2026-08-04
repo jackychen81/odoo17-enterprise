@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_partner_statement_update_fapiao_no_wizard_form" model="ir.ui.view">
+        <field name="name">account.partner.statement.update.fapiao.no.wizard.form</field>
+        <field name="model">account.partner.statement.update.fapiao.no.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Account Partner Statement Fapiao No Wizard">
+                <sheet>
+                    <group>
+                        <field name="account_partner_statement_id" readonly="1" force_write="1" />
+                        <field name="available_move_ids" invisible="1" />
+                        <field name="fapiao_no" />
+                        <field name="force_update" />
+                        <field name="update_move_ids" create='False' domain="[('id', 'in', available_move_ids)]">
+                            <tree editable="top">
+                                <field name="name" readonly="True" />
+                                <field name="date" readonly="True" />
+                                <field name="freight_operation_id" widget="many2one" readonly="True" />
+                                <field name="etd" readonly="True" />
+                                <field name="eta" readonly="True" />
+                                <field name="fapiao" />
+                                <field name="amount_total" readonly="True" />
+                                <field name="currency_id" readonly="True" />
+                                <field name="partner_id" readonly="True" />
+                                <field name="move_type" invisible="1" readonly="True" />
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string='Update Fapiao #' name="action_update_fapiao_no" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="account_partner_statement_update_fapiao_no_wizard_action" model="ir.actions.act_window">
+        <field name="name">Account Partner Statement Update Fapiao No</field>
+        <field name="res_model">account.partner.statement.update.fapiao.no.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_partner_statement_update_fapiao_no_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

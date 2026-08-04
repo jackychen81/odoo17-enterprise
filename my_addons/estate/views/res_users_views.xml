@@ -15,11 +15,17 @@
             <!-- <xpath expr="//field[@name='login']" position="replace">
                 <field name="name"/>
             </xpath> -->
-            <page name="access_rights" position="after">
+            <!-- <page name="access_rights" position="after">
                 <page string="我的房产">
                     <field name="property_ids" readonly="1"/>
                 </page>
-            </page>
+            </page> -->
+            <!-- 通过节点来定位 -->
+            <xpath expr="//form[1]/sheet[1]/notebook[1]/page[3]" position="after">
+                <page string="我的房产">
+                    <field name="property_ids" readonly="1"/>
+                </page>
+            </xpath>
         </field>
     </record>
 </odoo>

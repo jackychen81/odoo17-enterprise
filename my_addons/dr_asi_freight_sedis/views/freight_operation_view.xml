@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- inherit and extend -->
+        <record model="ir.ui.view" id="view_freight_operation_form_sedis">
+            <field name="name">freight.operation.form</field>
+            <field name="model">freight.operation</field>
+            <field name="inherit_id" ref="dr_asi_freight.view_freight_operation_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='update_loading_plan_to_house']" position="after">
+                    <field name="internal_remarks" invisible="operation != 'house'"/>
+                    <field name="agent_remarks" invisible="operation != 'house'"/>
+                </xpath>
+                <xpath expr="//field[@name='agent_id']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='sale_agent_id']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='salesperson_id']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='customer_contact_id']" position="attributes">
+                    <attribute name="required">False</attribute>
+                </xpath>
+                <xpath expr="//field[@name='customer_contact_phone']" position="attributes">
+                    <attribute name="required">False</attribute>
+                </xpath>
+                <xpath expr="//field[@name='file_number']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='incoterm_place']" position="replace">
+                    <field name="incoterm_place_manual" />
+                </xpath>
+                <xpath expr="//field[@name='operation']" position="replace">
+                    <field name="operation" readonly="1" force_save="1"/>
+                </xpath>
+                <xpath expr="//button[@name='action_add_house_bill']" position="after">
+                    <button type="object" name="action_create_house_from_master" colspan="2" string="Create new house" invisible="operation != 'master'"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+
+    <menuitem id="dr_asi_freight.freight_house_master_operation" active="False" />
+    <menuitem id="dr_asi_freight.freight_house_freight_booking" active="False" />
+    <menuitem id="dr_asi_freight.freight_direct_operation" active="False" />
+
+</odoo>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit" model="ir.ui.view">
+        <field name="name">res.company.form.inherit</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="city_english" />
+                <field name="company_letter_code" placeholder="Company Letter Code" />
+                <field name="extended_job_no" />
+                <field name="company_print_logo" />
+                <field name="company_bl_signature" />
+                <field name="company_bl_stamp" />
+                <field name="operation_supervisor_email" />
+                <field name="cost_center" />
+                <field name="allow_charge_to_account_move_multiple_taxes" />
+                <field name="payable_approval_approver_id" />
+                <field name="payable_finance_approval_approver_id" />
+                <field name="payable_approval_preparer_id" />
+                <field name="payable_approval_final_approver_id" />
+            </xpath>
+            <xpath expr="//page[@name='branches']" position="after">
+                <page string="TC" name="tc">
+                    <h3>bl_tc_col1</h3>
+                    <field name="bl_tc_col1" />
+                    <h3>bl_tc_col2</h3>
+                    <field name="bl_tc_col2" />
+                </page>
+                <page string="HR" name="hr">
+                    <group>
+                        <field name="sa_manager_id" />
+                        <field name="hr_manager_id" />
+                        <field name="partner_submission_manager_user_id" />
+                        <field name="partner_submission_finance_user_id" />
+                    </group>
+                    <h3>Appraisal Text</h3>
+                    <field name="appraisal_text" />
+                </page>
+                <page string="Finance" name="finance">
+                    <group>
+                        <field name="hide_invoice_exchange_rate" />
+                        <field name="intercompany_journal_id" />
+                        <field name="intercompany_account_id" />
+                        <field name="bank_charge_account_id" />
+                        <field name="statement_from_name" />
+                        <field name="statement_from_email" />
+                        <field name="statement_footer" />
+                    </group>
+                </page>
+                <page string="LinkTech" name="linktech">
+                    <group>
+                        <field name="ics2_linktech_declarant_contact_id" string="ICS2 Declarant Contact" />
+                        <field name="ics2_linktech_declarant_email" string="ICS2 Declarant Email" />
+                        <!-- <field name="ics2_linktech_declarant_name" string="ICS2 Declarant Name" />
+                        <field name="ics2_linktech_declarant_eori" string="ICS2 Declarant EORI" />
+                        <field name="ics2_linktech_declarant_address" string="ICS2 Declarant Address" />
+                        <field name="ics2_linktech_declarant_street" string="ICS2 Declarant Street" />
+                        <field name="ics2_linktech_declarant_city" string="ICS2 Declarant City" />
+                        <field name="ics2_linktech_declarant_country_code" string="ICS2 Declarant Country Code" />
+                        <field name="ics2_linktech_declarant_post_code" string="ICS2 Declarant Post Code" /> -->
+
+                        <field name="ics2_linktech_company_code" string="Company Code" />
+                        <field name="ics2_linktech_trade_code" string="Trade Code (Override default)" />
+                        <field name="ics2_linktech_encryption_key" string="Encryption Key (Override default)" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

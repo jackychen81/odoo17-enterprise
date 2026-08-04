@@ -1,0 +1,1015 @@
+<template id="airway_bill_v2_old">
+            <t t-call="web.basic_layout">
+                <link href="/dr_asi_freight/static/src/css/report_style.css" rel="stylesheet" type="text/css"/>
+                <div class="page">
+                    <t t-foreach="docs" t-as="doc">
+                        <div class="oe_structure"/>
+                        <h2>HAWB NO:
+                            <span t-field="doc.name"/>
+                        </h2>
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px;">
+                            <tr>
+                                <tr>
+                                    <td rowspan="2" class="box_boarder_50">
+                                        <p>Shippers Name and Address</p>
+                                        <p t-out="doc.shipper_address" />
+                                    </td>
+                                    <td class="box_boarder_50">
+                                        Not Negotiable
+                                        <br/>
+                                        <h3>Air Waybill</h3>
+                                        <br/>
+                                        Issued by
+                                        <img src="/dr_asi_freight/static/description/asi_logo.png" width="300"
+                                             height="100" alt="Air Waybill"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">
+                                        Copies 1, 2 and 3 of this Air Waybill are orginials and have the same validity.
+                                    </td>
+                                </tr>
+                            </tr>
+                            <tr>
+                                <td class="box_boarder_50">
+                                    <p>Consignee's Name and Address</p>
+                                    <p t-out="doc.consignee_address" />
+
+                                </td>
+                                <td class="box_boarder_50">
+                                    It is agreed that the goods described herein are accepted good order and condition
+                                    (except as noted) for carriage SUBJECT TO THE CONDITIONS OF CONTRACT ON THE REVERSE
+                                    HEREOF. ALL GOODS MAY BE CARRIED BY ANY OTHER MEANS INCLUDING ROAD OR ANY OTHER
+                                    CARRIER UNLESS SPECIFIC CONTRARY INSTRUCTIONS ARE GIVEN HEREON BY THE SHIPPER, AND
+                                    SHIPPER AGREES THAT THE SHIPMENT MAY BE CARRIED VIA INTERMEDIATE STOPPING PLACES
+                                    WHICH THE CARRIER DEEMS APPROPRIATE. THE SHIPPER'S ATTENTION IS DRAWN TO THE NOTICE
+                                    CONCERNING CARRIER'S LIMITATION OF LIABILITY, Shipper may increase such limitation
+                                    of liability by declaring a higher value for carriage and paying a supplemental
+                                    charge if required.
+                                </td>
+                            </tr>
+                            <tr>
+                                <tr>
+                                    <td class="box_boarder_50">
+                                        <p>Also notify</p>
+                                        <p t-out="doc.notify_address" />
+                                    </td>
+                                    <td rowspan="2" class="box_boarder_50">
+                                        <p>Accounting Information</p>
+                                        <p>Bank of shippers<br/>Acc no: 234254423423423<br/>Branch: Lalaland
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder_50">
+                                        <p>Airport of Departure (Addr. of First Carrier) and Requested Routing</p>
+                                        <p>Bangladesh shippers, +555555, Dhaka to USA</p>
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px; text-align: center;">
+                            <tr>
+                                <tr>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>To</p>
+                                        <p>USA</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>By First Carrier (Routing and Destination)</p>
+                                        <p>USA</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>to</p>
+                                        <p>DHK</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>by</p>
+                                        <p>BD</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>to</p>
+                                        <p>DH</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>by</p>
+                                        <p>HGF</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>Currency</p>
+                                        <p>USD</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>CHGS Code</p>
+                                        <p>GF56655</p>
+                                    </td>
+                                    <td colspan="2" class="box_boarder">WT/VAL</td>
+                                    <td colspan="2" class="box_boarder">Other</td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>Declared Value for Carriage</p>
+                                        <p>USD 1000</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>Declared Value for Customs</p>
+                                        <p>USD 1000</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">
+                                        <p>PPD</p>
+                                        <p>6669</p>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <p>COLL</p>
+                                        <p>6666</p>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <p>PPD</p>
+                                        <p>3669</p>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <p>COLL</p>
+                                        <p>6666</p>
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px;">
+                            <tr>
+                                <tr>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>Airport of Destination</p>
+                                        <p>USA airport</p>
+                                    </td>
+                                    <td colspan="2" class="box_boarder" style="text-align: center">For Carrier Use
+                                        Only
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <p>Amount of Insurance</p>
+                                        <p>1000000 USD</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder_50">INSURANCE- if carrier offers insurance, and
+                                        such insurance is requested in accordance with conditions on reverse hereof,
+                                        indicate amount to be insured in figures in box marked "Amount of Insurance".
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">
+                                        <p>Flight/Date</p>
+                                        <p>11.11.2023</p>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <p>Flight/Date</p>
+                                        <p>11.11.2023</p>
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px;">
+                            <tr>
+                                <tr>
+                                    <td class="box_boarder">
+                                        <div class="row">
+                                            <div class="col-2">
+                                                Handing Information
+                                            </div>
+                                            <div class="col-10">
+                                                <div class="data" t-field="doc.logistic_agent_address" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                (For U.S.A. use only) These commodities licensed by USA for ultimate
+                                                destination.........................................................
+                                                Diversion contrary to USA law prohibited.
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="box_boarder" style="width: 20%; text-align: left">
+                                        <p>SCI</p>
+                                        <p>SCI paper<br/>ID: 1884674
+                                        </p>
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px; text-align: center;">
+                            <tr>
+                                <td class="box_boarder">No. of Pieces RCP</td>
+                                <td class="box_boarder">Gross Weight</td>
+                                <td class="box_boarder">kg / lb</td>
+                                <td class="box_boarder">Rate Class
+                                    <br/>
+                                    <br/>Commodity Item No.
+                                </td>
+                                <td class="box_boarder">Chargeable Weight</td>
+                                <td class="box_boarder">Rate / Charge</td>
+                                <td class="box_boarder">Total</td>
+                                <td class="box_boarder">Nature and Quantity of Goods (incl. Dimensions or Volume)</td>
+                            </tr>
+                            <tr>
+                                <td class="box_boarder">345435300
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">45555555555
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">3433333333
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">5464645654
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">46456456456
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">4645645654654645
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">64565465465464
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">4645645646456
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; text-align: center;">
+                            <tr>
+                                <tr>
+                                    <td class="box_boarder">Prepaid</td>
+                                    <td class="box_boarder">Weight Charge</td>
+                                    <td class="box_boarder">Collect</td>
+                                    <td rowspan="2" class="box_boarder" style="width: 70%; text-align: left">
+                                        <p>Other Charges</p>
+                                        <p>34534534535 USD</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">11111111</td>
+                                    <td class="box_boarder">22222222</td>
+                                    <td class="box_boarder">33333333</td>
+                                </tr>
+                            </tr>
+                            <tbody>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Valuation Charge</td>
+                                    <td rowspan="2" class="box_boarder">444444444</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">5555555</td>
+                                    <td class="box_boarder">66666666</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Tax</td>
+                                    <td rowspan="2" class="box_boarder">7777777</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">88888888</td>
+                                    <td>9999999</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Total Other Charges Due Agent</td>
+                                    <td rowspan="4" class="box_boarder" style="width: 60%; text-align: Left">
+                                        Shipper certifies that the particulars on the face hereof are
+                                        correct and that insofar as any part of the consignment contains dangerous
+                                        goods, such part is properly described by name and is in proper condition for
+                                        carriage by air according to the applicable Dangerous Goods Regulations.
+                                        <p style="margin-bottom: 40px;"/>
+                                        <span>Ocean paradise</span>
+                                        <br/>
+                                        ..............................................................................
+                                        <br/>
+                                        Signature of Shipper or his Agent
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">100000000</td>
+                                    <td>11100000</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Total Other Charges Due Carrier</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">120000000</td>
+                                    <td>13000000</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">Total Prepaid</td>
+                                    <td class="box_boarder">Total Collect</td>
+                                    <td rowspan="4" class="box_boarder" style="width: 60%; text-align: bottom">
+                                        <span>22.12.2023, Washington</span>
+                                        <br/>
+                                        ................................................................................
+                                        <br/>Executed on (date) at (place)
+                                        <p style="margin-bottom: 30px;"/>
+                                        <span>Washington cargo</span>
+                                        <br/>
+                                        ................................................................................
+                                        <br/>Signature of Issuing Carrier or its Agent
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">1400000</td>
+                                    <td>15000000</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">Currency Conversion Rates</td>
+                                    <td class="box_boarder">CC Charges in Dest. Currency</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">16000000</td>
+                                    <td class="box_boarder">170000</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" rowspan="2" class="box_boarder">For Carrier's Use only at
+                                        Destination
+                                    </td>
+                                    <td class="box_boarder" style="width: 20%;">Charges at Destination</td>
+                                    <td class="box_boarder">Total Collect Charges</td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder" style="width: 20%;">180000</td>
+                                    <td class="box_boarder">190000000000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table class="table table-condensed" style="border: none; line-height: 1.2;">
+                            <tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">
+                                        <p style="font-weight: bold; text-align: center;">
+                                            NOTICE CONCERNING CARRIER'S LIMITATION OF LIABILITY
+                                        </p>
+                                        IF THE CARRIAGE INVOLVES AN ULTIMATEDESTINATION OR STOP IN A COUNTRY OTHER THAN
+                                        THE COUNTRY OF DEPARTURE, THE WARSAW CONVENTION MAY BE APPLICABLE AND THE
+                                        CONVENTION GOVERNS AND IN MOST CASES LIMITS THE LIABILITY OF THE CARRIER IN
+                                        RESPECT OF LOSS, DAMAGE OR DELAY TO CARGO TO 250 FRENCH GOLD FRANCS PER
+                                        KILOGRAMME, UNLESS
+                                        A HIGHER VALUE IS DECLARED IN ADVANCE BY THE SHIPPER AND A SUPPLEMENTARY CHARGE
+                                        PAID IF REQUIRED.<br/>THE LIABILITY LIMIT OF 250 FRENCH GOLD FRANCS PER
+                                        KILOGRAMME IS APPROXIMATELY USD 20.00 PER KILOGRAMME ON THE BASIS OF USD 42.22
+                                        PER OUNCE OF GOLD.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="font-weight: bold; text-align: center;">
+                                        CONDITIONS OF CONTRACT
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder_50" style="text-align: justify;">1. As used in this contract
+                                        "Carrier" means all air carriers that carry or
+                                        undertake to carry the goods hereunder or perform any other services incidental
+                                        to such air carriage, tot "Warsaw Convention" means the Convention for the
+                                        Unification of certain Rules relating to International Carriage by Air, signed
+                                        at Warsaw, 12 October 1929, or that Convention as amended at The Hague, 28
+                                        September 1955, which ever may be applicable, and "Frenchgold francs" means
+                                        france consisting of 65, 1/2 milligrams of gold with a fineness of nine hundred
+                                        thousandths.<br/>2. 2.1 Carriage hereunder is subject to the rules relating to
+                                        liability established by the Warsaw Convention unless such carriage is not
+                                        "international carriage" as defined by that Convention.
+                                        <br/>
+                                        2.2 To the extent not in conflict with the foregoing, carriage hereunder and
+                                        other services performed by each carrier are subject to:
+                                        <br/>
+                                        2.2.1 applicable laws (including national laws implementing the Convention),
+                                        government regulations, orders and requirements;
+                                        <br/>
+                                        2.2.2 provisions herein set forth, and
+                                        <br/>
+                                        2.2.3 applicable tariffs, rules, conditions of carriage, regulations and
+                                        timetables (but not the times of departure and arrival therein) of such carrier,
+                                        which are made part hereof and which may be inspected at any of its offices and
+                                        at airports from which it operates regular services. In transportation between a
+                                        edar place in the United States or Canada and any place outside thereof the
+                                        applicable tariffs are the tariffs in force in those countries.<br/>3. The first
+                                        carrier's name may be abbreviated on the face hereof, the full name and its
+                                        abbreviation being set forth in such carrier's tariffs, conditions of carriage,
+                                        regulations and timetables. The first carrier's address is the airport of
+                                        departure shown on the face hereof. The agreed stopping places (which may be
+                                        altered by carrier in case of necessity) are those places, except the place of
+                                        departure and the place of destination, set forth on the face hereof or shown in
+                                        carrier's timetables as scheduled stopping places for the foute. Carriage to be
+                                        performed hereunder by several successive carriers is regarded as a single
+                                        operation.4. Except as otherwise provided in carrier's tariffs or conditions of
+                                        carriage, in carriage to which the Warsaw Convention does not apply carriers'
+                                        liability shall not exceed USD 20.00 or the equivalent per kilogramme of goods
+                                        lost, damaged or delayed, unless a higher value is declared by the shipper and a
+                                        supplementary charge paid.<br/>5. If the sum entered on the face of the air
+                                        waybill as 'Declared Value for Carriage! represents an amount in excess of the
+                                        applicable limits of liability referred to in the above Notice and in these
+                                        Conditions and if the shipper has paid any supplementary charge that may be
+                                        required by the carrier's tariffs, conditions of carriage or regulations, this
+                                        shall constitute a special declaration of value and in this case carrier's limit
+                                        of liability shall be the sum so declared. Payment of claims shall be subject to
+                                        proof of actual damages suffered.<br/>6. In cases of loss, damage or delay of
+                                        part of the consignment, the weight to be taken into account in determining
+                                        carrier's limit of liability shall be only the weight of the package or packages
+                                        concerned.<br/>Note:<br/>Notwithstanding any other provision, for foreign air
+                                        transportation as defined in the U. S. Federal Aviation Act as amended, in case
+                                        of loss or damage or delay of a shipment or part thereof, the weight to be used
+                                        in determining the carrier's limit of liability shall be the weight which is
+                                        used (or a pro rata share in the case of a part shipment loss damage or delay)
+                                        to determine the transportation charge for such shipment.<br/>7. Any exclusion
+                                        or limitation of liability applicable to carrier shall apply to and be for the
+                                        benefit of carrier's agents, servants and representatives and any person whose
+                                        aircraft is used by carrier for carriage and its agents, servants and
+                                        representatives. For purpose of this provision carrier acts herein as agent for
+                                        all such persons.<br/>8. 8.1 Carrier undertakes to complete the carriage
+                                        hereunder with reasonable dispatch. Carrier may use alternate carriers or
+                                        aircraft and may without notice and with due regard to the interests of the
+                                        shipper use other means of transportation. Carrier is authorized by shipper to
+                                        select the routing and all intermediate stopping places that it deems
+                                        appropritate or to change or deviate from the routing shown on the face hereof.
+                                        This Sub- paragraph is not applicable to/from USA.
+                                        <br/>
+                                    </td>
+                                    <td class="box_boarder_50" style="text-align: justify;">8.2 Carrier undertakes
+                                        to complete the carriage hereunder with reasonable
+                                        dispatch. Except within USA where carrier tariffs will apply, carrier may use
+                                        alternate carriers or aircraft and may without notice and with due regard to the
+                                        interests of the shipper use other means of transportation. Carrier is
+                                        authorized by shipper to<br/>select the routing and all intermediate stopping
+                                        places that it deems appropriate PA or to change or deviate from the routing
+                                        shown on the face hereof. This Sub - paragraph is applicable only to/from USA.
+                                        <br/>9. Subject to the conditions herein, the carrier shall be liable for the
+                                        goods during the period they are in its charge or the charge of its agent.
+                                        <br/>
+                                        10. 10.1 Except when the carrier has extended credit to the consignee without
+                                        the written consent of the shipper, the shipper guarantees payment of all
+                                        charges for carriage due in accordance with carrier's fariffs, conditions of
+                                        caaiage and related regulations, applicable laws (including national laws
+                                        implementing the Convention), government regulations, orders and requirements.
+                                        <br/>10.2 When no part of the consignment is
+                                        delivered, a claim with respect to such consignment will be entertained even
+                                        though transportation charges thereon are unpaid.<br/>11. Notice of arrival of
+                                        goods will be given promptly to the consignee or to the person indicated on the
+                                        face hereof as the person to be notified. On arrival of the goods at the place
+                                        of destination, subject to the acceptance of other instructions from the shipper
+                                        prior to arrival of the goods at the place of destination, delivery will be made
+                                        to, or in accordance with the instructions of the cosignee. If the consignee
+                                        declines to accept the goods or cannot be communicated with, disposition will be
+                                        in accordance with instructions of the shipper.<br/>12. 12.1 The person entitied
+                                        to delivery must make a complaint to the carrier in writing<br/>in the case:
+                                        <br/>12.1.1 of visible damage to the goods,
+                                        immediately after discovery of the damage and at the latest within fourteen (14)
+                                        days from receipt of the goods;<br/>12.1.2
+                                        of other damage to the goods, within foruteen (14) days from the date of receipt
+                                        of the goods;<br/>12.1.3 of delay, within
+                                        twenty-one (21) days of the date the goods are placed at his disposal; and
+                                        <br/>
+                                        12.1.4
+                                        of non-delivery of the goods, within one hundred and twenty (120) days from the
+                                        date of the issue of the air waybill.<br/>12.2
+                                        For the purpose of 12.1 complaint in writing may be made to the carrier whose
+                                        air waybill was used, or to the first carrier or to the last carrier or to the
+                                        carrier who performed the transportation during which the loss, damage or delay
+                                        took place.<br/>12.3 Any rights to damages
+                                        against carrier shall be extinguished unless an action is brought within two
+                                        years from the date of arrival at the destination, or from the date on which the
+                                        aircraft ought to have arrived, or from the date on which the transportation
+                                        stopped.<br/>13. The shipper shall comply with all applicable laws and
+                                        government regulations of any country to, from, through or over which the goods
+                                        may be carried, including those relating to the packing, carriage or delivery of
+                                        the goods, and shall furnish such information and attach such documents to this
+                                        air waybill as may be necessary to comply with such laws and regulations.
+                                        Carrier is not liable to the shipper for loss or expense due to the shipper's
+                                        failure to comply with this provision.<br/>14. No agent servant or
+                                        representative of Carrier has authority to after, modify or waive any provisions
+                                        of this contract.<br/>15. If carrier offers insurance and such insurance is
+                                        requested, and if the appropriate premium is paid and the fact recorded on the
+                                        face hereof, the goods covered by this air waybill are insured under an open
+                                        policy for the amount requested as set out on the face hereof (recovery being
+                                        limited to the actual value of goods lost or damaged provided that such amount
+                                        does not exceed the insured value), The insurance is subject to the terms,
+                                        conditions and coverage (from which certain risks are excluded) of the open
+                                        policy, which is available for inspection at an office of the issuing carrier by
+                                        the interested party. Claims under such policy must be reported immediately to
+                                        an office of carrier.
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">Carrier maintains cargo liability insurance to
+                                        protect ifself against claims for which it is legally liable.<br/>NOTE
+                                        <br/>
+                                        <br/>WHEN USED AS AN AIR
+                                        WAYBILL ISSUED BY A FORWARDER IN A CAPATITY AS CONTRACTING CARRIER FOR AIR
+                                        TRANSPORTATION IT SHALL BE AGREED, THAT TRANSPORTATION TO THE AIRPORT OF
+                                        DEPARTURE (AS SHOWN ON THE FACE HEREOF) DOES NOT CONSTITUTE PART OF THIS
+                                        CONTRACT OF AIR CARRIAGE, AS FAR AS THE ISSUER OF THIS AIR WAYBILL TAKES OVER
+                                        THE ARRANGEMENT OR PERFORMANCE OF SUCH SERVICES. THIS IF BONE UNDER A SEPARATE
+                                        CONTRACT WHICH IS SUBJECT TO THE APPLICABLE CONDITIONS OF NATIONAL FORWARDERS
+                                        ASSOCIATIONS ONLY: WHERE SUCH CONDITIONS DO NOT EXIST, COMPANY'S CONDITIONS AND
+                                        THE RESPECTIVE NATIONAL AIR TRANSPORT LEGISLATION APPLY."
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                    </t>
+                </div>
+            </t>
+        </template>
+
+        <template id="airway_bill_v2_bis">
+            <t t-call="web.basic_layout">
+                <link href="/dr_asi_freight/static/src/css/report_style.css" rel="stylesheet" type="text/css"/>
+                <div class="page">
+                    <t t-foreach="docs" t-as="doc">
+                        <div class="oe_structure"/>
+                        <h2>HAWB NO:
+                            <span t-field="doc.name"/>
+                        </h2>
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px;">
+                            <tr>
+                                <tr>
+                                    <td rowspan="2" class="box_boarder_50">
+                                        <p>Shippers Name and Address</p>
+                                    </td>
+                                    <td class="box_boarder_50">
+                                        Not Negotiable
+                                        <br/>
+                                        <h3>Air Waybill</h3>
+                                        <br/>
+                                        Issued by
+                                        <img src="/dr_asi_freight/static/description/asi_logo.png" width="300"
+                                             height="100" alt="Air Waybill"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">
+                                        Copies 1, 2 and 3 of this Air Waybill are orginials and have the same validity.
+                                    </td>
+                                </tr>
+                            </tr>
+                            <tr>
+                                <td class="box_boarder_50">
+                                    <p>Consignee's Name and Address</p>
+                                </td>
+                                <td class="box_boarder_50">
+                                    It is agreed that the goods described herein are accepted good order and condition
+                                    (except as noted) for carriage SUBJECT TO THE CONDITIONS OF CONTRACT ON THE REVERSE
+                                    HEREOF. ALL GOODS MAY BE CARRIED BY ANY OTHER MEANS INCLUDING ROAD OR ANY OTHER
+                                    CARRIER UNLESS SPECIFIC CONTRARY INSTRUCTIONS ARE GIVEN HEREON BY THE SHIPPER, AND
+                                    SHIPPER AGREES THAT THE SHIPMENT MAY BE CARRIED VIA INTERMEDIATE STOPPING PLACES
+                                    WHICH THE CARRIER DEEMS APPROPRIATE. THE SHIPPER'S ATTENTION IS DRAWN TO THE NOTICE
+                                    CONCERNING CARRIER'S LIMITATION OF LIABILITY, Shipper may increase such limitation
+                                    of liability by declaring a higher value for carriage and paying a supplemental
+                                    charge if required.
+                                </td>
+                            </tr>
+                            <tr>
+                                <tr>
+                                    <td class="box_boarder_50">
+                                        <p style="margin-bottom: 100px;">Also notify</p>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder_50">
+                                        Accounting Information
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder_50">
+                                        <p>Airport of Departure (Addr. of First Carrier) and Requested Routing</p>
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px; text-align: center;">
+                            <tr>
+                                <tr>
+                                    <td rowspan="2" class="box_boarder">To
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">By First Carrier (Routing and Destination)
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">to
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">by
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">to
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">by
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">Currency
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">CHGS Code
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                    <td colspan="2" class="box_boarder">WT/VAL</td>
+                                    <td colspan="2" class="box_boarder">Other</td>
+                                    <td rowspan="2" class="box_boarder">Declared Value for Carriage
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">Declared Value for Customs
+                                        <p style="margin-bottom: 10px;"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">PPD
+                                        <p style="margin-bottom: 10px;">123</p>
+                                    </td>
+                                    <td class="box_boarder">COLL
+                                        <p style="margin-bottom: 10px;">123</p>
+                                    </td>
+                                    <td class="box_boarder">PPD
+                                        <p style="margin-bottom: 10px;">123</p>
+                                    </td>
+                                    <td class="box_boarder">COLL
+                                        <p style="margin-bottom: 10px;">123</p>
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px;">
+                            <tr>
+                                <tr>
+                                    <td rowspan="2" class="box_boarder">Airport of Destination
+                                        <p style="margin-bottom: 50px;"/>
+                                    </td>
+                                    <td colspan="2" class="box_boarder" style="text-align: center">For Carrier Use
+                                        Only
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">Amount of Insurance
+                                        <p style="margin-bottom: 50px;"/>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder_50">INSURANCE- if carrier offers insurance, and
+                                        such insurance is requested in accordance with conditions on reverse hereof,
+                                        indicate amount to be insured in figures in box marked "Amount of Insurance".
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">Flight/Date
+                                        <p style="margin-bottom: 50px;"/>
+                                    </td>
+                                    <td class="box_boarder">Flight/Date
+                                        <p style="margin-bottom: 50px;"/>
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px;">
+                            <tr>
+                                <tr>
+                                    <td class="box_boarder">
+                                        <div class="row">
+                                            <div class="col-2">
+                                                Handing Information
+                                            </div>
+                                            <div class="col-10">
+                                                <div class="data" t-field="doc.logistic_agent_address" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                (For U.S.A. use only) These commodities licensed by USA for ultimate
+                                                destination.........................................................
+                                                Diversion contrary to USA law prohibited.
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="box_boarder" style="width: 20%; text-align: center">SCI</td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px; text-align: center;">
+                            <tr>
+                                <td class="box_boarder">No. of Pieces RCP</td>
+                                <td class="box_boarder">Gross Weight</td>
+                                <td class="box_boarder">kg / lb</td>
+                                <td class="box_boarder">Rate Class
+                                    <br/>
+                                    <br/>Commodity Item No.
+                                </td>
+                                <td class="box_boarder">Chargeable Weight</td>
+                                <td class="box_boarder">Rate / Charge</td>
+                                <td class="box_boarder">Total</td>
+                                <td class="box_boarder">Nature and Quantity of Goods (incl. Dimensions or Volume)</td>
+                            </tr>
+                            <tr>
+                                <td class="box_boarder">
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                                <td class="box_boarder">
+                                    <p style="margin-bottom: 300px;"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px; text-align: center;">
+                            <tr>
+                                <tr>
+                                    <td class="box_boarder">Prepaid</td>
+                                    <td class="box_boarder">Weight Charge</td>
+                                    <td class="box_boarder">Collect</td>
+                                    <td rowspan="2" class="box_boarder" style="width: 70%; text-align: left">Other
+                                        Charges
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">xx</td>
+                                    <td class="box_boarder">yy</td>
+                                    <td class="box_boarder">zz</td>
+                                </tr>
+                            </tr>
+                            <tbody>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Valuation Charge</td>
+                                    <td rowspan="2" class="box_boarder">11</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">aa</td>
+                                    <td class="box_boarder">bb</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Tax</td>
+                                    <td rowspan="2" class="box_boarder">22</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">cc</td>
+                                    <td>dd</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Total Other Charges Due Agent</td>
+                                    <td rowspan="4" class="box_boarder" style="width: 60%; text-align: Left">
+                                        Shipper certifies that the particulars on the face hereof are
+                                        correct and that insofar as any part of the consignment contains dangerous
+                                        goods, such part is properly described by name and is in proper condition for
+                                        carriage by air according to the applicable Dangerous Goods Regulations.
+                                        <p style="margin-bottom: 40px;"/>
+                                        ..............................................................................
+                                        <br/>
+                                        Signature of Shipper or his Agent
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">ee</td>
+                                    <td>ff</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Total Other Charges Due Carrier</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">gg</td>
+                                    <td>hh</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">Total Prepaid</td>
+                                    <td class="box_boarder">Total Collect</td>
+                                    <td rowspan="4" class="box_boarder" style="width: 60%; text-align: bottom">
+                                        ................................................................................
+                                        <br/>Executed on (date) at (place)
+                                        <p style="margin-bottom: 30px;"/>
+                                        ................................................................................
+                                        <br/>Signature of Issuing Carrier or its Agent
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">ii</td>
+                                    <td>jj</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">Currency Conversion Rates</td>
+                                    <td class="box_boarder">CC Charges in Dest. Currency</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">kk</td>
+                                    <td class="box_boarder">ll</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" rowspan="2" class="box_boarder">For Carrier's Use only at
+                                        Destination
+                                    </td>
+                                    <td class="box_boarder" style="width: 20%;">Charges at Destination</td>
+                                    <td class="box_boarder">Total Collect Charges</td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder" style="width: 20%;">mm</td>
+                                    <td class="box_boarder">nn</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table class="table table-condensed" style="border: none; line-height: 1.2;">
+                            <tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">
+                                        <p style="font-weight: bold; text-align: center;">
+                                            NOTICE CONCERNING CARRIER'S LIMITATION OF LIABILITY
+                                        </p>
+                                        IF THE CARRIAGE INVOLVES AN ULTIMATEDESTINATION OR STOP IN A COUNTRY OTHER THAN
+                                        THE COUNTRY OF DEPARTURE, THE WARSAW CONVENTION MAY BE APPLICABLE AND THE
+                                        CONVENTION GOVERNS AND IN MOST CASES LIMITS THE LIABILITY OF THE CARRIER IN
+                                        RESPECT OF LOSS, DAMAGE OR DELAY TO CARGO TO 250 FRENCH GOLD FRANCS PER
+                                        KILOGRAMME, UNLESS
+                                        A HIGHER VALUE IS DECLARED IN ADVANCE BY THE SHIPPER AND A SUPPLEMENTARY CHARGE
+                                        PAID IF REQUIRED.<br/>THE LIABILITY LIMIT OF 250 FRENCH GOLD FRANCS PER
+                                        KILOGRAMME IS APPROXIMATELY USD 20.00 PER KILOGRAMME ON THE BASIS OF USD 42.22
+                                        PER OUNCE OF GOLD.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="font-weight: bold; text-align: center;">
+                                        CONDITIONS OF CONTRACT
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder_50" style="text-align: justify;">1. As used in this contract
+                                        "Carrier" means all air carriers that carry or
+                                        undertake to carry the goods hereunder or perform any other services incidental
+                                        to such air carriage, tot "Warsaw Convention" means the Convention for the
+                                        Unification of certain Rules relating to International Carriage by Air, signed
+                                        at Warsaw, 12 October 1929, or that Convention as amended at The Hague, 28
+                                        September 1955, which ever may be applicable, and "Frenchgold francs" means
+                                        france consisting of 65, 1/2 milligrams of gold with a fineness of nine hundred
+                                        thousandths.<br/>2. 2.1 Carriage hereunder is subject to the rules relating to
+                                        liability established by the Warsaw Convention unless such carriage is not
+                                        "international carriage" as defined by that Convention.
+                                        <br/>
+                                        2.2 To the extent not in conflict with the foregoing, carriage hereunder and
+                                        other services performed by each carrier are subject to:
+                                        <br/>
+                                        2.2.1 applicable laws (including national laws implementing the Convention),
+                                        government regulations, orders and requirements;
+                                        <br/>
+                                        2.2.2 provisions herein set forth, and
+                                        <br/>
+                                        2.2.3 applicable tariffs, rules, conditions of carriage, regulations and
+                                        timetables (but not the times of departure and arrival therein) of such carrier,
+                                        which are made part hereof and which may be inspected at any of its offices and
+                                        at airports from which it operates regular services. In transportation between a
+                                        edar place in the United States or Canada and any place outside thereof the
+                                        applicable tariffs are the tariffs in force in those countries.<br/>3. The first
+                                        carrier's name may be abbreviated on the face hereof, the full name and its
+                                        abbreviation being set forth in such carrier's tariffs, conditions of carriage,
+                                        regulations and timetables. The first carrier's address is the airport of
+                                        departure shown on the face hereof. The agreed stopping places (which may be
+                                        altered by carrier in case of necessity) are those places, except the place of
+                                        departure and the place of destination, set forth on the face hereof or shown in
+                                        carrier's timetables as scheduled stopping places for the foute. Carriage to be
+                                        performed hereunder by several successive carriers is regarded as a single
+                                        operation.4. Except as otherwise provided in carrier's tariffs or conditions of
+                                        carriage, in carriage to which the Warsaw Convention does not apply carriers'
+                                        liability shall not exceed USD 20.00 or the equivalent per kilogramme of goods
+                                        lost, damaged or delayed, unless a higher value is declared by the shipper and a
+                                        supplementary charge paid.<br/>5. If the sum entered on the face of the air
+                                        waybill as 'Declared Value for Carriage! represents an amount in excess of the
+                                        applicable limits of liability referred to in the above Notice and in these
+                                        Conditions and if the shipper has paid any supplementary charge that may be
+                                        required by the carrier's tariffs, conditions of carriage or regulations, this
+                                        shall constitute a special declaration of value and in this case carrier's limit
+                                        of liability shall be the sum so declared. Payment of claims shall be subject to
+                                        proof of actual damages suffered.<br/>6. In cases of loss, damage or delay of
+                                        part of the consignment, the weight to be taken into account in determining
+                                        carrier's limit of liability shall be only the weight of the package or packages
+                                        concerned.<br/>Note:<br/>Notwithstanding any other provision, for foreign air
+                                        transportation as defined in the U. S. Federal Aviation Act as amended, in case
+                                        of loss or damage or delay of a shipment or part thereof, the weight to be used
+                                        in determining the carrier's limit of liability shall be the weight which is
+                                        used (or a pro rata share in the case of a part shipment loss damage or delay)
+                                        to determine the transportation charge for such shipment.<br/>7. Any exclusion
+                                        or limitation of liability applicable to carrier shall apply to and be for the
+                                        benefit of carrier's agents, servants and representatives and any person whose
+                                        aircraft is used by carrier for carriage and its agents, servants and
+                                        representatives. For purpose of this provision carrier acts herein as agent for
+                                        all such persons.<br/>8. 8.1 Carrier undertakes to complete the carriage
+                                        hereunder with reasonable dispatch. Carrier may use alternate carriers or
+                                        aircraft and may without notice and with due regard to the interests of the
+                                        shipper use other means of transportation. Carrier is authorized by shipper to
+                                        select the routing and all intermediate stopping places that it deems
+                                        appropritate or to change or deviate from the routing shown on the face hereof.
+                                        This Sub- paragraph is not applicable to/from USA.
+                                        <br/>
+                                    </td>
+                                    <td class="box_boarder_50" style="text-align: justify;">8.2 Carrier undertakes
+                                        to complete the carriage hereunder with reasonable
+                                        dispatch. Except within USA where carrier tariffs will apply, carrier may use
+                                        alternate carriers or aircraft and may without notice and with due regard to the
+                                        interests of the shipper use other means of transportation. Carrier is
+                                        authorized by shipper to<br/>select the routing and all intermediate stopping
+                                        places that it deems appropriate PA or to change or deviate from the routing
+                                        shown on the face hereof. This Sub - paragraph is applicable only to/from USA.
+                                        <br/>9. Subject to the conditions herein, the carrier shall be liable for the
+                                        goods during the period they are in its charge or the charge of its agent.
+                                        <br/>
+                                        10. 10.1 Except when the carrier has extended credit to the consignee without
+                                        the written consent of the shipper, the shipper guarantees payment of all
+                                        charges for carriage due in accordance with carrier's fariffs, conditions of
+                                        caaiage and related regulations, applicable laws (including national laws
+                                        implementing the Convention), government regulations, orders and requirements.
+                                        <br/>10.2 When no part of the consignment is
+                                        delivered, a claim with respect to such consignment will be entertained even
+                                        though transportation charges thereon are unpaid.<br/>11. Notice of arrival of
+                                        goods will be given promptly to the consignee or to the person indicated on the
+                                        face hereof as the person to be notified. On arrival of the goods at the place
+                                        of destination, subject to the acceptance of other instructions from the shipper
+                                        prior to arrival of the goods at the place of destination, delivery will be made
+                                        to, or in accordance with the instructions of the cosignee. If the consignee
+                                        declines to accept the goods or cannot be communicated with, disposition will be
+                                        in accordance with instructions of the shipper.<br/>12. 12.1 The person entitied
+                                        to delivery must make a complaint to the carrier in writing<br/>in the case:
+                                        <br/>12.1.1 of visible damage to the goods,
+                                        immediately after discovery of the damage and at the latest within fourteen (14)
+                                        days from receipt of the goods;<br/>12.1.2
+                                        of other damage to the goods, within foruteen (14) days from the date of receipt
+                                        of the goods;<br/>12.1.3 of delay, within
+                                        twenty-one (21) days of the date the goods are placed at his disposal; and
+                                        <br/>
+                                        12.1.4
+                                        of non-delivery of the goods, within one hundred and twenty (120) days from the
+                                        date of the issue of the air waybill.<br/>12.2
+                                        For the purpose of 12.1 complaint in writing may be made to the carrier whose
+                                        air waybill was used, or to the first carrier or to the last carrier or to the
+                                        carrier who performed the transportation during which the loss, damage or delay
+                                        took place.<br/>12.3 Any rights to damages
+                                        against carrier shall be extinguished unless an action is brought within two
+                                        years from the date of arrival at the destination, or from the date on which the
+                                        aircraft ought to have arrived, or from the date on which the transportation
+                                        stopped.<br/>13. The shipper shall comply with all applicable laws and
+                                        government regulations of any country to, from, through or over which the goods
+                                        may be carried, including those relating to the packing, carriage or delivery of
+                                        the goods, and shall furnish such information and attach such documents to this
+                                        air waybill as may be necessary to comply with such laws and regulations.
+                                        Carrier is not liable to the shipper for loss or expense due to the shipper's
+                                        failure to comply with this provision.<br/>14. No agent servant or
+                                        representative of Carrier has authority to after, modify or waive any provisions
+                                        of this contract.<br/>15. If carrier offers insurance and such insurance is
+                                        requested, and if the appropriate premium is paid and the fact recorded on the
+                                        face hereof, the goods covered by this air waybill are insured under an open
+                                        policy for the amount requested as set out on the face hereof (recovery being
+                                        limited to the actual value of goods lost or damaged provided that such amount
+                                        does not exceed the insured value), The insurance is subject to the terms,
+                                        conditions and coverage (from which certain risks are excluded) of the open
+                                        policy, which is available for inspection at an office of the issuing carrier by
+                                        the interested party. Claims under such policy must be reported immediately to
+                                        an office of carrier.
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">Carrier maintains cargo liability insurance to
+                                        protect ifself against claims for which it is legally liable.<br/>NOTE
+                                        <br/>
+                                        <br/>WHEN USED AS AN AIR
+                                        WAYBILL ISSUED BY A FORWARDER IN A CAPATITY AS CONTRACTING CARRIER FOR AIR
+                                        TRANSPORTATION IT SHALL BE AGREED, THAT TRANSPORTATION TO THE AIRPORT OF
+                                        DEPARTURE (AS SHOWN ON THE FACE HEREOF) DOES NOT CONSTITUTE PART OF THIS
+                                        CONTRACT OF AIR CARRIAGE, AS FAR AS THE ISSUER OF THIS AIR WAYBILL TAKES OVER
+                                        THE ARRANGEMENT OR PERFORMANCE OF SUCH SERVICES. THIS IF BONE UNDER A SEPARATE
+                                        CONTRACT WHICH IS SUBJECT TO THE APPLICABLE CONDITIONS OF NATIONAL FORWARDERS
+                                        ASSOCIATIONS ONLY: WHERE SUCH CONDITIONS DO NOT EXIST, COMPANY'S CONDITIONS AND
+                                        THE RESPECTIVE NATIONAL AIR TRANSPORT LEGISLATION APPLY."
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                    </t>
+                </div>
+            </t>
+        </template>

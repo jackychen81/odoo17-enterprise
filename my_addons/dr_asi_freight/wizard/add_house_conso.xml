@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="add_house_conso_form" model="ir.ui.view">
+            <field name="name">add.house.conso.wizard.form</field>
+            <field name="model">add.house.conso.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Add House Conso">
+                    <sheet>
+                        <field name="id" invisible="1"/>
+                            <group>
+                                <field name="master_operation_id" readonly="True" force_write="True" />
+                                <field name="freight_package_id" readonly="True" force_write="True" />
+                                <field name="available_conso_lines" invisible="False">
+                                    <tree>
+                                        <field name="name" />
+                                        <field name="operation_id" />
+                                        <field name="volume" />
+                                        <field name="gross_weight" />
+                                        <field name="qty" />
+                                    </tree>
+                                </field>
+                                <field name="conso_line_to_add_ids" domain="[('id', 'in', available_conso_lines)]" options="{'no_create': True, 'no_create_edit': True}">
+                                    <tree>
+                                        <field name="operation_id" />
+                                        <field name="name" />
+                                        <field name="qty" />
+                                        <field name="gross_weight" />
+                                        <field name="volume" />
+                                    </tree>
+                                </field>
+                            </group>
+                    </sheet>
+                    <footer>
+                        <button string='Add Conso Lines' name="add_conso_lines" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="add_house_conso_wizard_action" model="ir.actions.act_window">
+            <field name="name">Add House Conso</field>
+            <field name="res_model">add.house.conso.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="add_house_conso_form"/>
+            <field name="target">new</field>
+        </record>
+
+</odoo>

@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="bill_of_lading_report" model="ir.actions.report">
+            <field name="name">Bill Of Lading</field>
+            <field name="model">freight.operation</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">dr_asi_freight.bill_of_lading</field>
+            <field name="report_file">dr_asi_freight.bill_of_lading</field>
+            <field name="binding_model_id" ref="model_freight_operation"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="bill_of_lading">
+            <t t-foreach="docs" t-as="doc">                
+                <t t-call="web.basic_layout">
+                    <!-- <t t-set="page_title" t-value="'ORIGINAL 1'" /> -->
+                    <t t-set="page_title" t-value="" />
+                    <t t-call="dr_asi_freight.bill_of_lading_page">
+                    </t>
+                    <t t-call="dr_asi_freight.bill_of_lading_tc"/>
+                </t>
+            </t>
+        </template>
+
+        <template id="bill_of_lading_tc">
+            <div class="page bl_tc" style="page-break-after: always; margin: auto;">
+                <!-- <img src="/dr_asi_freight/static/images/tc.png" style="width: 820px; height: 1200px; margin: auto;" /> -->
+                <style>
+                    .bl_tc { 
+                        text-align: left;
+                        font-size: 6px;
+                        font-weight: 200;
+                    }
+                    .bl_tc p {
+                        max-width: 400px;
+                    }
+                </style>
+                <div class="row">
+                    <div class="col-6" style="width: 400px">
+                        <div t-field="doc.company_id.bl_tc_col1" style="padding-right: 20px;" />
+                    </div>
+                    <div class="col-6" style="width: 400px">
+                        <div t-field="doc.company_id.bl_tc_col2" />
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template id="bill_of_lading_page">
+            <div class="page" style="page-break-after: always;">
+                <style>
+                    div {
+                        margin: 0px;
+                        padding: 0px;
+                    }
+                    table {
+                        border: 0px solid red !important;
+                        border-collapse: collapse !important;
+                        padding: 0px !important;
+                        margin: 0px;
+                        max-width: 820px !important;
+                        width: 820px !important;
+                    }
+                    td {
+                        vertical-align: top;
+                        border: 0px !important;
+                        border-style : hidden !important;
+                    }
+                    td div, td p, td span {
+                        font-size: 12px;
+                        line-height: 14px;
+                        font-weight: bold;
+                    }
+
+                    .original_stamp {
+                        background-size: cover; 
+                        background-image: url('/dr_asi_freight/static/images/original_stamp.png');
+                    }
+
+                    .copy_stamp {
+                        background-size: cover; 
+                        background-image: url('/dr_asi_freight/static/images/copy_stamp.png');
+                    }
+
+                    .draft_stamp {
+                        background-size: cover; 
+                        background-image: url('/dr_asi_freight/static/images/draft_stamp.png');
+                    }
+
+                    .surrendered_stamp {
+                        background-size: cover; 
+                        background-image: url('/dr_asi_freight/static/images/surrendered_stamp.png');
+                    }
+                </style>
+                <div style="padding: 0px; margin: auto; max-width: 820px; width: 820px; height: 1200px; max-height: 1200px; background-size: cover; background-image: url('/dr_asi_freight/static/images/bl.png');">
+                    <table style="width: 100%; height: 250px;">
+                        <tr>
+                            <td style="width: 55%; height: 130px;">
+                                <div style="height: 50px; padding-top: 40px;">
+                                    <!-- use context is_onboard -->
+                                    <!-- <div t-out="is_telex" />
+                                    <div t-out="is_onboard" />
+                                    <div t-out="is_signature" /> -->
+                                    <div t-if="doc.shipper_address" t-raw="doc.shipper_address.replace('\n','&lt;br/&gt;').upper()"/>
+                                </div>
+                            </td>
+                            <td rowspan="2" style="width: 25%;">
+                               <img t-if="doc.company_id.logo" t-attf-src="data:image/*;base64,{{doc.company_id.company_print_logo}}" style="max-width: 200px;"/>
+                            </td>
+                            <td rowspan="2" style="width: 20%;">
+                                <div t-out="doc.booking_hbl_number" style="padding-left: 40px; padding-top:40px;"/>
+                            </td>
+                        </tr>
+                        <tr>
+                        <td>
+                            <div style="height: 50px; padding-top: 20px;">
+                                <div t-if="doc.consignee_address" t-raw="doc.consignee_address.replace('\n','&lt;br/&gt;').upper()"/>
+                            </div></td>
+                        </tr>
+                    </table>
+                    <table style="width: 100%; height: 125px;">
+                        <tr>
+                            <td style="width: 55%; padding-top: 35px;">
+                            <div style="height: 50px;">
+                                <t t-if="doc.notify_same_as_consignee">
+                                    <div><br/>SAME AS CONSIGNEE</div>
+                                </t>
+                                <t t-else="">
+                                    <div t-if="doc.notify_address" t-raw="doc.notify_address.replace('\n','&lt;br/&gt;').upper()"/>
+                                </t>
+                            </div>
+                            </td>
+                            <td style="width: 45%;">
+                              
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width: 100%; height: 70px;">
+                        <tr>
+                            <td style="width: 30%; height: 35px;">
+                                <span t-if="doc.precarriage_details" t-out="doc.precarriage_details.upper()"/>
+                            </td>
+                            <td style="width: 30%;">
+                                <span t-out="doc.cargo_receiving_location_print"/>
+                            </td>
+                            <td style="width: 40%;">
+                                
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%; height: 35px;">
+                                <t t-if="doc.booking_feeder_print_bl and doc.booking_feeder_vessel_id and doc.booking_feeder_voyage_no">
+                                    <span t-out="doc.booking_feeder_vessel_id.name"/> / <span t-out="doc.booking_feeder_voyage_no"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-out="doc.vessel_id.name"/> / <span t-out="doc.voyage_no"/>
+                                </t>
+                            </td>
+                            <td style="width: 30%;">
+                                <t t-if="doc.booking_feeder_print_bl">
+                                    <t t-if="doc.booking_feeder_port_of_loading_print">
+                                        <span t-out="doc.booking_feeder_port_of_loading_print and doc.booking_feeder_port_of_loading_print.upper() or ''"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span t-out="doc.booking_feeder_port_of_loading_id.name and doc.booking_feeder_port_of_loading_id.name.upper() or ''"/>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <span t-out="doc.source_location_print"/>
+                                </t>
+                            </td>
+                            <td style="width: 40%;">
+                                
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width: 100%; height: 30px;">
+                        <tr>
+                            <td style="width: 30%;">
+                                <span t-out="doc.port_of_transshipment_print"/>
+                            </td>
+                            <td style="width: 20%;">
+                                <span t-out="doc.destination_location_print"/>
+                            </td>
+                            <td style="width: 25%;">
+                                <span t-out="doc.final_destination_print"/>
+                            </td>
+                            <td style="width: 25%;">
+                                <span t-if="doc.no_of_bl" t-out="doc.no_of_bl"/>
+                            </td>
+                        </tr>
+                    </table>
+                    <!-- use origina_stamp.png as background -->
+                    <table style="width: 100%; height: 340px;" t-attf-class="#{wizard and wizard.tableclass or ''}">
+                        <tr>
+                            <td style="width: 220px; padding-top: 25px; font-size: 10px; line-height: 10px;" rowspan="3">
+                                <style>
+                                    
+.marks div span {
+font-size: 11px;
+line-height: 11px;
+}
+.marks p, .marks div {
+font-size: 11px;
+line-height: 10px;
+}
+                                </style>
+                                <div style="height: 350px; overflow: hidden;" class="marks">
+                                    <div t-out="doc.shipping_mark_text"/>
+                                    <div t-if="doc.container_list_print" t-raw="doc.container_list_print.replace('\n','&lt;br/&gt;')"/>
+                                </div>
+                            </td>
+                            <td style="width: 380px; height: 335px;" rowspan="2">
+                                <div style="padding-top: 20px; text-align: center;"><span t-out="round(doc.package_count)"/> <span t-if="doc.package_type.name" t-out="doc.package_type.name.upper()"/></div>
+                                <div t-out="doc.commodities_en" class="commodities" style="height: 270px;"/>
+                            </td>
+                            <td style="width: 130px; padding-top: 20px; height: 70px;">
+                                <span t-out="'{:.2f}'.format(doc.gross_weight)"/> <span>KGS</span>
+                            </td>
+                            <td style="padding-top: 20px;">
+                                <span t-out="'{:.3f}'.format(doc.volume)"/> <span>CBM</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="vertical-align: bottom; padding-bottom: 10px;">
+                                <div t-if="doc.display_note_print" t-field="doc.note_print"/>
+                                <br/>
+                                <div>
+                                    <span t-if="doc.total_container_list" t-raw="doc.total_container_list.replace('\n','&lt;br/&gt;')"/>
+                                </div>
+                                <div>
+                                    <span t-if="doc.requirements_terms_selection" t-out="dict(doc.fields_get(allfields=['requirements_terms_selection'])['requirements_terms_selection']['selection'])[doc.requirements_terms_selection]"/>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="height: 50px; width:">
+                                <div style="padding-top: 7px; padding-left: 260px;">
+                                    <span t-if="doc.insurance_goods_value" t-out="doc.insurance_goods_value"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width: 100%; height: 45px;">
+                        <tr>
+                            <td style="width: 30%;">
+                                
+                            </td>
+                            <td style="width: 50%;">
+                                <span t-out="doc.total_package_in_words"/>
+                            </td>
+                            <td style="width: 20%;">
+                                
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width: 100%; height: 60px; max-height: 60px;">
+                        <tr>
+                            <td style="width: 260px; height: 55px; max-height: 55px; padding-top: 20px; padding-bottom: 0px;">
+                                <!-- PREPAID -->
+                                <t t-if="doc.requirements_payment_type == 'freight_prepaid'">
+                                    <div t-out="doc.requirements_payment_print"/>
+                                    <div t-out="doc.requirements_payment_detail"/>
+                                </t>
+                            </td>
+                            <td style="width: 260px; height: 55px; max-height: 55px;  padding-top: 20px; padding-bottom: 0px;">
+                                <!-- COLLECT -->
+                                <t t-if="doc.requirements_payment_type == 'freight_collect'">
+                                    <div t-out="doc.requirements_payment_print"/>
+                                    <div t-out="doc.requirements_payment_detail"/>
+                                </t>
+                            </td>
+                            <td style="height: 55px;">
+                                <div>
+                                    <t t-if="doc.booking_feeder_atd and doc.booking_feeder_print_bl">
+                                        <span t-out="doc.booking_feeder_atd.date()" />
+                                    </t>
+                                    <t t-else="">
+                                        <span t-out="doc.atd"/>
+                                    </t>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width: 100%; height: 35px;">
+                        <tr>
+                            <td style="width: 60%;">
+                            </td>
+                            <td style="width: 40%; height: 35px;">
+                                <div t-if="doc.place_and_date_of_issue_manual">
+                                    <span t-field="doc.place_and_date_of_issue_manual" />
+                                </div>
+                                <div t-else="">
+                                    <span t-out="doc.company_id.city_english and doc.company_id.city_english.upper() or ''"/> <span> &amp;nbsp; </span> 
+                                    <t t-if="doc.booking_feeder_atd and doc.booking_feeder_print_bl">
+                                        <span t-out="doc.booking_feeder_atd.date()" />
+                                    </t>
+                                    <t t-else="">
+                                        <span t-out="doc.atd"/>
+                                    </t>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <table style="width: 100%; height: 155px;">
+                        <tr>
+                            <td style="width: 60%; padding-top: 30px; height: 155px;">
+                                <div t-if="doc.logistic_agent_address" t-raw="doc.logistic_agent_address.replace('\n','&lt;br/&gt;')"/>
+                            </td>
+                            <td style="width: 40%;">
+                                <div t-if="doc.on_behalf_of_manual">
+                                    <div style="padding-top: 30px;"><span t-out="doc.on_behalf_of_manual"/></div>
+                                </div>
+                                <div t-else="">
+                                    <div style="padding-top: 30px;"><span t-out="doc.company_id.name and doc.company_id.name.upper() or ''"/></div>
+                                    
+                                    <br/><div t-if="doc.display_as_carrier" t-out="doc.as_carrier_print"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div style="text-align: center;">
+                    <span t-out="page_title"/>
+                </div>
+            </div>
+        </template>
+        <!--
+        <template id="bill_of_lading">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.internal_layout">
+                    <div class="page">
+                        <h2 align="center">Bill Of Lading</h2>
+                    </div>
+                    <div class="row mt32">
+                        <div>
+                        <table class="table table-condensed" style="border-bottom: 0px solid white !important;width: 3in;">
+                            <div class="col-xs-4" style="padding:0;">
+                               <tr style="width: 1in;">
+                                    <td style="border: 2px solid black;text-align: center; vertical-align: middle;" class="col-xs-5">
+                                        <img t-if="o.barcode" t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('EAN13', o.barcode, 600, 150)" style="width:100%;height:30%;"/><br/>
+                                        <span t-field="o.barcode"/>
+                                    </td>
+                                </tr>
+                            </div>
+                        </table>
+                            <table width="100%" style="margin-top:25px" class="table table-bordered">
+                                <tr>
+                                    <td><strong>Shipper:</strong><br/>
+                                        <span t-esc="o.shipper_id.name"/><br/>
+                                        <span t-esc="o.shipper_id.street"/><br/>
+                                        <span t-esc="o.shipper_id.city"/><br/>
+                                        <span t-esc="o.shipper_id.state_id.name"/>
+                                        <span t-esc="o.shipper_id.country_id.name"/><br/>
+                                    </td>
+                                    <td><strong>Consignee:</strong><br/>
+                                        <span t-esc="o.consignee_id.name"/><br/>
+                                        <span t-esc="o.consignee_id.street"/><br/>
+                                        <span t-esc="o.consignee_id.city"/><br/>
+                                        <span t-esc="o.consignee_id.state_id.name"/>
+                                        <span t-esc="o.consignee_id.country_id.name"/><br/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                        <table width="100%" style="margin-top:25px" class="table table-bordered">
+                                <tr>
+                                    <td colspan="5" align="center">Order Information</td>
+                                </tr>
+                                <tr>
+                                    <th style="padding:10px;">Description</th>
+                                    <th style="padding:10px;">Packages</th>
+                                    <th style="padding:10px;">Qty</th>
+                                    <th style="padding:10px;">Volume</th>
+                                    <th style="padding:10px;">Gross Weight</th>
+                                </tr>
+                            <tbody>
+                                <tr t-foreach="o.freight_packages" t-as="aml">
+                                    <td style="padding:10px">
+                                        <span t-esc="aml.name"></span>
+                                    </td>
+                                    <td style="padding:10px">
+                                        <span t-field="aml.package.name"></span>
+                                    </td>
+                                    <td style="padding:10px">
+                                        <span t-esc="aml.qty"></span>
+                                    </td>
+                                    <td style="padding:10px">
+                                        <span t-field="aml.volume"></span>
+                                    </td>
+                                    <td style="padding:10px">
+                                        <span t-esc="aml.gross_weight"></span>
+                                    </td>
+                                </tr>
+							</tbody>
+                    </table>
+                            <span>I hereby declare that the contents of this consignment are fully and accurately described above by the proper shipping name and are classified, packaged, marked and labeled/placarded and are in all respects in proper condition
+                                for transport according to applicable international and national governmental regulations.</span>
+                    </t>
+                </t>
+            </t>
+        </template>
+        -->
+    </data>
+</odoo>

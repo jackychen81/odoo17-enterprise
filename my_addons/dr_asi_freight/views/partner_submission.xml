@@ -1,0 +1,142 @@
+<odoo>
+    <data>
+        <record id="partner_submission_tree_view" model="ir.ui.view">
+            <field name="name">partner.submission.tree</field>
+            <field name="model">partner.submission</field>
+            <field name="arch" type="xml">
+                <tree string="New Contact Application">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="status"/>
+                    <field name="create_uid"/>
+                    <field name="create_date"/>
+                    <field name="from_system"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="partner_submission_form_view" model="ir.ui.view">
+            <field name="name">partner.submission.form</field>
+            <field name="model">partner.submission</field>
+            <field name="arch" type="xml">
+                <form string="New Contact Application" >
+                    <header>
+                            <!--<field name="stage_id" widget="statusbar"/>-->
+                            <button type='object' name='action_reset_to_draft' string='Reset to draft' class="oe_highlight" invisible="status in ['draft','approved']"/>
+                            <button type='object' name='action_submit_to_manager' string='Submit to Manager' class="oe_highlight" invisible="status != 'draft'"/>
+                            <button type='object' name='action_submit_to_finance' string='Submit to Finance' class="oe_highlight" invisible="(status != 'submitted_bm') or (status == 'submitted_bm' and need_finance_approval == False)"/>
+                            <button type='object' name='action_approve' string='Approve' class="oe_highlight" invisible="(status != 'submitted_finance' and need_finance_approval != False) or (status == 'submitted_bm' and need_finance_approval == True) or status == 'draft' or status == 'approved'" confirm="Are you sure to approve this partner?"/>
+                            <field name="status" widget="statusbar"/>
+                    </header>
+                    <sheet>
+
+                <!-- fields:
+    manager_approve_date = fields.Date(readonly=True)
+    finance_approve_date = fields.Date(readonly=True)
+    approve_date = fields.Date(readonly=True)
+    manager_approve_user_id = fields.Many2one('res.users', readonly=True)
+    finance_approve_user_id = fields.Many2one('res.users', readonly=True)
+    approve_user_id = fields.Many2one('res.users', readonly=True)
+    -->
+                        <group>
+                            <group colspan="2">
+                                <field name="partner_id" />
+                                <field name="create_uid" />
+                            </group>
+                            <group string="Basic Info (1)">
+                                <field name="is_business" readonly="status != 'draft'" />
+                                <field name="name" readonly="status != 'draft'" />
+                                <field name="name_short" readonly="status != 'draft'" />
+                                <field name="address" readonly="status != 'draft'"/>
+                                <field name="city" readonly="status != 'draft'"/>
+                                <field name="country_id" options="{'no_open': True, 'no_create': True}" readonly="status != 'draft'"/>
+                                <field name="state_id" domain="[('country_id', '=?', country_id)]" options="{'no_open': True, 'no_create': True}" readonly="status != 'draft'"/>
+                                <field name="zip" readonly="status != 'draft'"/>
+                                <field name="phone" readonly="status != 'draft'" required="is_business"/>
+                                <field name="mobile" readonly="status != 'draft'"/>
+                            </group>
+                            <group string="Basic Info (2)">
+                                <field name="preferred_language_id" readonly="status != 'draft'"/>
+                                <field name="email" readonly="status != 'draft'"/>
+                                <field name="website" readonly="status != 'draft'"/>
+
+                                <field name="invoice_name" readonly="status != 'draft'"/>
+                                <!-- <field name="currency_id" options="{'no_open': True, 'no_create': True}" readonly="status != 'draft'"/> -->
+                                <field name="vat" readonly="status != 'draft'"/>
+                                <field name="eori" readonly="status != 'draft'"/>
+                                <field name="vat_rate" readonly="status != 'draft'"/>
+                                <field name="ufida_code"/>
+                                <field name="remarks" readonly="status != 'draft'"/>
+                                <field name="from_system" />
+                                <field name="sedis_code" invisible="from_system != 'SEDIS'"/>
+
+                            </group>
+                            <group string="Partner Types">
+                                <field name="is_consignee" readonly="status != 'draft'"/>
+                                <field name="is_shipper" readonly="status != 'draft'"/>
+                                <field name="is_notify" readonly="status != 'draft'"/>
+                                <field name="is_agent" readonly="status != 'draft'"/>
+                                <field name="is_carrier" readonly="status != 'draft'"/>
+                                <field name="is_customs_broker" readonly="status != 'draft'"/>
+                                <field name="is_booking_agent" readonly="status != 'draft'"/>
+                                <field name="is_destination_agent" readonly="status != 'draft'"/>
+                                <field name="is_consignor" readonly="status != 'draft'"/>
+                                <field name="is_local" readonly="status != 'draft'"/>
+                                <field name="is_insurer" readonly="status != 'draft'"/>
+                                <field name="is_stock" readonly="status != 'draft'"/>
+                                <field name="is_others" readonly="status != 'draft'"/>
+                                <field name="is_sedis_api" readonly="status != 'draft'"/>
+                                <field name="is_salesperson" readonly="status != 'draft'"/>
+                            </group>
+                            <group string="Customer Credit Information">
+                                <field name="credit_date_type" readonly="status != 'draft'"/>
+                                <field name="credit_before_after" readonly="status != 'draft'"/>
+                                <field name="credit_days_limited" readonly="status != 'draft'"/>
+                                <field name="credit_limit_currency_id" options="{'no_open': True, 'no_create': True}" readonly="status != 'draft'"/>
+                                <field name="credit_limit_amount" readonly="status != 'draft'"/>
+                                <field name="salesperson_partner_id" options="{'no_open': True, 'no_create': True}" domain="[('is_salesperson', '=', True)]" readonly="status != 'draft'"/>
+                                <field name="need_finance_approval" />
+                            </group>
+                            <group string="Contact Information">
+                                <field name="contact_name" readonly="status != 'draft'" required="is_business"/>
+                                <field name="contact_title_id" options="{'no_open': True, 'no_create': True}" readonly="status != 'draft'"/>
+                                <field name="contact_phone" readonly="status != 'draft'" required="is_business"/>
+                                <field name="contact_fax" readonly="status != 'draft'"/>
+                                <field name="contact_mobile" readonly="status != 'draft'"/>
+                                <field name="contact_mail" readonly="status != 'draft'"/>
+                            </group>
+                            <group string="Finance Contact Information">
+                                <field name="finance_contact_name" readonly="status != 'draft'"/>
+                                <field name="finance_contact_phone" readonly="status != 'draft'"/>
+                                <field name="finance_contact_mail" readonly="status != 'draft'"/>
+                            </group>
+                            <group string="BL Address">
+                                <field name="shipping_contact_name" readonly="status != 'draft'"/>
+                                <field name="shipping_address" readonly="status != 'draft'"/>
+                                <field name="shipping_city" readonly="status != 'draft'"/>
+                                <field name="shipping_country_id" options="{'no_open': True, 'no_create': True}"  readonly="status != 'draft'"/>
+                                <field name="shipping_state_id" domain="[('country_id', '=', shipping_country_id)]" options="{'no_open': True, 'no_create': True}"  readonly="status != 'draft'"/>
+                                <field name="shipping_zip" readonly="status != 'draft'"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <!-- add chatter -->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="partner_submission_action" model="ir.actions.act_window">
+            <field name="name">New Contact Application</field>
+            <field name="res_model">partner.submission</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="partner_submission_tree_view"/>
+        </record>
+
+        <menuitem id="menu_partner_submission" name="New Contact Application" parent="contacts.menu_contacts" action="partner_submission_action" sequence="10"/>
+    </data>
+</odoo>

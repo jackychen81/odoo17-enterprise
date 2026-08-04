@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record model="res.groups" id="cash_advance_manager">
+            <field name="name">Cash Advance Manager</field>
+        </record>
+        <record model="res.groups" id="technical_contact_manager">
+            <field name="name">Technical Contact Manager</field>
+        </record>
+    </data>
+</odoo>

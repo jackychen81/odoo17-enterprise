@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+office_read,office_read,model_office,base.group_user,1,0,0,0
+office_write,office_write,model_office,base.group_system,1,1,1,1
+appraisal_kpi_user,appraisal_kpi_user,model_hr_appraisal_kpi,base.group_user,1,1,0,0
+appraisal_kpi_manager,appraisal_kpi_manager,model_hr_appraisal_kpi,hr.group_hr_manager,1,1,1,1
+payroll_import_user,payroll_import_user,model_payroll_import_wizard,hr_payroll.group_hr_payroll_user,1,1,1,1
+hr_employee_data_history_manager,hr_employee_data_history_manager,model_hr_employee_data_history,hr.group_hr_manager,1,1,1,1
+hr_personal_document_user,hr_personal_document_user,model_hr_personal_document,base.group_user,1,1,1,1
+hr_personal_document_hr,hr_personal_document_hr,model_hr_personal_document,hr.group_hr_user,1,1,1,1

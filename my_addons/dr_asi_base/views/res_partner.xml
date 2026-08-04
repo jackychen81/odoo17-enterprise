@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="eori" />
+                <field name="is_business" />
+                <field name="is_consignee" />
+                <field name="is_shipper" />
+                <field name="is_notify" />
+                <field name="is_agent" />
+                <field name="is_carrier" />
+                <field name="is_salesperson" />
+                <field name="is_customs_broker" />
+                <field name="is_booking_agent" />
+                <field name="is_destination_agent" />
+                <field name="is_consignor" />
+                <field name="is_local" />
+                <field name="is_insurer" />
+                <field name="is_stock" />
+                <field name="is_others" />
+                <field name="is_buy_bill_vendor" />
+                <field name="is_sedis_api" />
+                <field name="sedis_agence_code" invisible="not is_sedis_api" />
+                <field name="company_localized_name" />
+                <field name="salesperson_partner_id" domain="[('is_salesperson', '=', True)]" options="{ 'no_create': True }" />
+                <field name="import_ref" />
+                <field name="is_db_company_partner" />
+                
+            </xpath>
+            <xpath expr="//field[@name='property_account_receivable_id']" position="before">
+                <field name="ufida_code" />
+                <field name="vat_rate" />
+            </xpath>
+            <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='child_ids']/form[1]/sheet[1]//field[@name='name']" position="before">
+                <field name="is_prealert_contract" invisible="type != 'contact'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_knphde_res_partner_inherit" model="ir.ui.view">
+        <field name="name">view.knphde.res.partner.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='property_payment_term_id']" position="before">
+                <field name="customer_payment_method"/>
+            </xpath>
+            <xpath expr="//field[@name='property_supplier_payment_term_id']" position="before">
+                <field name="vendor_payment_method"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_knphde_res_company_inherit" model="ir.ui.view">
+		<field name="name">view.knphde.res.company.inherit</field>
+		<field name="model">res.company</field>
+		<field name="inherit_id" ref="base.view_company_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//field[@name='parent_id']" position="after">
+				<field name="discount_account_id"/>
+			</xpath>
+		</field>
+	</record>
+    
+</odoo>

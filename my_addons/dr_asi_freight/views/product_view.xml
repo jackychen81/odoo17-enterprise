@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="product_template_sale_form_view_inherit_canbe_shipped">
+            <field name="name">product.template.form.inherit.can_shipped</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='options']" position="inside">
+                    <span class="d-inline-block">
+                        <field name="shipment_ok"/>
+                        <label for="shipment_ok"/>
+                    </span>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_product_template_only_form_inherit" model="ir.ui.view">
+            <field name="name">product.template.product.form.inherit</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='detailed_type']" position="before">
+                    <field name="chinese_name" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

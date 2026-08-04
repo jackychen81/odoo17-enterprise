@@ -1,0 +1,1598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem name="Operations" parent="freight_root" id="freight_operations" sequence="1"/>
+
+        <record model="ir.ui.view" id="view_freight_operation_tree">
+            <field name="name">freight.operation.tree</field>
+            <field name="model">freight.operation</field>
+            <field name="arch" type="xml">
+                <tree string="Operations" expand="1">
+                    <field name="name" string="Job#" />
+                    <field name="file_number" string="File#" optional="hide" />
+                    <field name="operation" string="Job Type" />
+                    <field name="operation_status" string="OP Status"  />
+                    <field name="operation_ready_to_audit" />
+                    <field name="direction"/>
+                    <field name="operation_user_id" optional="show" string="OP User" />
+                    <field name="customer_service_user_id" optional="show" string="CS User" />
+                    <field name="sale_agent_id" optional="show" />
+                    <field name="customer_id" optional="show" />
+                    <field name="shipper_id" optional="show" />
+                    <field name="consignee_id" optional="show"/>
+                    <field name="notify_id" optional="show"/>
+                    <field name="agent_id" optional="show"/>
+                    <field name="source_location_id" optional="show" string="POL" />
+                    <field name="destination_location_id" optional="show" string="POD" />
+                    <field name="etd" optional="show"/>
+                    <field name="eta" optional="show"/>
+                    <field name="atd" optional="show"/>
+                    <field name="ata" optional="show"/>
+                    <field name="container_list" optional="show"/>
+                    <field name="container_list_front_page" optional="show"/>
+                    <field name="total_teu" optional="show"/>
+                    <field name="shipping_line_id" optional="show"/>
+                    <field name="airline_id" optional="show"/>
+                    <field name="vessel_id" optional="show"/>
+                    <field name="voyage_no" optional="show" string="Voy/Flt No" />
+                    <field name="gross_weight" optional="show" string="Bill GW" />
+                    <field name="volume" optional="show" string="Bill VOL" />
+                    <field name="real_gross_weight" optional="show" string="Real GW" />
+                    <field name="real_volume" optional="show" string="Real VOL" />
+                    <field name="ar_chargeable_weight" optional="show" string="AR CW" />
+                    <field name="ap_chargeable_weight" optional="show" string="AP CW" />
+                    <field name="package_count" optional="show" string="Pkg Cnt" />
+                    <field name="package_type" optional="show" string="Bill Pkg Type"/>
+                    <field name="booking_mbl_number" optional="show"/>
+                    <field name="shipment_canceled" string="Shipment Canceled" />
+                    <field name="requirements_payment_print" optional="show" string="Payment Details" />
+                    <field name="incoterm" optional="show"/>
+                    <field name="incoterm_place" optional="show"/>
+                    <field name="booking_feeder_vessel_id" optional="show"/>
+                    <field name="booking_feeder_etd" optional="show" widget="date"/>
+                    <field name="booking_feeder_eta" optional="show" widget="date"/>
+                    <field name="booking_agent_id" optional="show"/>
+                    <field name="booking_date" optional="show"/>
+                    <field name="sale_order_id" optional="show"/>
+                    <field name="total_invoiced" string="Expected Receivable" optional="show"/>
+                    <field name="total_bills" string="Expected Payable" optional="show"/>
+                    <field name="margin" string="Expected Margin" optional="show"/>
+                    <field name="invoice_paid_amount" string="Actual Receivable" optional="show"/>
+                    <field name="bills_paid_amount" string="Actual Payable" optional="show"/>
+                    <field name="actual_margin" string="Actual Margin" optional="show"/>
+                    <field name="invoice_residual" string="Receivable Due" optional="show"/>
+                    <field name="bills_residual" string="Payable Due" optional="show"/>
+                    <field name="company_id" optional="show"/>
+                    <field name="from_company_id" optional="show"/>
+                    <field name="transport" optional="show"/>
+                    <field name="shipment_type" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_freight_operation_filter" model="ir.ui.view">
+            <field name="name">freight.operation.view.search</field>
+            <field name="model">freight.operation</field>
+            <field name="arch" type="xml">
+                <search string="Search Operations">
+                    <field name="name" string="All" filter_domain="['|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|',('file_number','ilike',self),('master_bill_id','ilike',self),('name','ilike',self),('consignee_id','ilike',self),('customer_id','ilike',self),('shipper_id','ilike',self),('notify_id','ilike',self),('consignee_id','ilike',self),('source_location_id','ilike',self),('destination_location_id','ilike',self),('commodities_en','ilike',self),('etd','ilike',self),('customer_service_user_id','ilike',self),('operation_user_id','ilike',self),('customer_id','ilike',self),('container_list','ilike',self),('shipping_line_id','ilike',self),('airline_id','ilike',self),('vessel_id','ilike',self)]"/>
+                    <field name="name" string="All(1)" filter_domain="['|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|',('file_number','ilike',self),('master_bill_id','ilike',self),('name','ilike',self),('consignee_id','ilike',self),('customer_id','ilike',self),('shipper_id','ilike',self),('notify_id','ilike',self),('consignee_id','ilike',self),('source_location_id','ilike',self),('destination_location_id','ilike',self),('commodities_en','ilike',self),('etd','ilike',self),('customer_service_user_id','ilike',self),('operation_user_id','ilike',self),('customer_id','ilike',self),('container_list','ilike',self),('shipping_line_id','ilike',self),('airline_id','ilike',self),('vessel_id','ilike',self)]"/>
+                    <field name="name" string="All(2)" filter_domain="['|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|',('file_number','ilike',self),('master_bill_id','ilike',self),('name','ilike',self),('consignee_id','ilike',self),('customer_id','ilike',self),('shipper_id','ilike',self),('notify_id','ilike',self),('consignee_id','ilike',self),('source_location_id','ilike',self),('destination_location_id','ilike',self),('commodities_en','ilike',self),('etd','ilike',self),('customer_service_user_id','ilike',self),('operation_user_id','ilike',self),('customer_id','ilike',self),('container_list','ilike',self),('shipping_line_id','ilike',self),('airline_id','ilike',self),('vessel_id','ilike',self)]"/>
+                    <field name="name" string="All(3)" filter_domain="['|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|','|',('file_number','ilike',self),('master_bill_id','ilike',self),('name','ilike',self),('consignee_id','ilike',self),('customer_id','ilike',self),('shipper_id','ilike',self),('notify_id','ilike',self),('consignee_id','ilike',self),('source_location_id','ilike',self),('destination_location_id','ilike',self),('commodities_en','ilike',self),('etd','ilike',self),('customer_service_user_id','ilike',self),('operation_user_id','ilike',self),('customer_id','ilike',self),('container_list','ilike',self),('shipping_line_id','ilike',self),('airline_id','ilike',self),('vessel_id','ilike',self)]"/>
+                    <field name="shipper_id"/>
+                    <field name="consignee_id"/>
+                    <field name="agent_id"/>
+                    <field name="stage_id" domain="[]"/>
+                    <field name="operation"/>
+                    <field name="customer_id"/>
+                    <field name="source_location_id"/>
+                    <field name="destination_location_id"/>
+                    <field name="eta"/>
+                    <field name="etd"/>
+                    <field name="shipping_line_id"/>
+                    <field name="airline_id"/>
+                    <field name="vessel_id"/>
+                    <field name="container_list"/>
+                    <field name="commodities_en"/>
+                    <field name="customer_service_user_id"/>
+                    <field name="operation_user_id"/>
+                    <field name="customer_id"/>
+                    <filter string="ETD" name="etd" domain="[]" context="{'group_by':'etd'}"/>
+                    <separator />
+                    <filter string="Direct" domain="[('operation', '=', 'direct')]" name="direct"/>
+                    <filter string="House" domain="[('operation', '=', 'house')]" name="house"/>
+                    <filter string="Master" domain="[('operation', '=', 'master')]" name="master"/>
+                    <filter string="House+Master" domain="[('operation', '=', 'house_master')]" name="master"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Shipper" name="shipper" domain="[]" context="{'group_by':'shipper_id'}"/>
+                        <filter string="Consignee" name="job" domain="[]" context="{'group_by':'consignee_id'}"/>
+                        <filter string="Agent" name="degree" domain="[]" context="{'group_by':'agent_id'}"/>
+                        <filter string="Master Bill" name="master" domain="[]" context="{'group_by':'master_bill_id'}"/>
+                        <filter string="JOB#" name="main_job_id" domain="[]" context="{'group_by':'main_job_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_freight_operation_form">
+            <field name="name">freight.operation.form</field>
+            <field name="model">freight.operation</field>
+            <field name="arch" type="xml">
+                <form string="Operations">
+                    <sheet>
+                    <header>
+                        <!--<field name="stage_id" widget="statusbar"/>-->
+                        <field name="operation_status" widget="statusbar"/>
+                        <!-- button to validate:
+                            to confirm: operation
+                            to audit: operation manager (jojo in SH) (and can go back to confirm)
+                            to complete: finance
+                            -->
+                        <button name="action_ready" type="object" string="Ready" class="btn-primary" invisible="operation_status != 'confirmed'" />
+                        <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="operation_status in ['confirmed','completed']" />
+                        <button name="action_audit" type="object" string="Audit" class="btn-primary" invisible="operation_status in ['ready','audit']" />
+                        <button name="action_complete" type="object" string="Complete" class="btn-primary" invisible="operation_status in ['ready','confirmed','completed']" />
+                    </header>
+                    <!-- <header>
+                        <field name="stage_id" widget="statusbar"/>
+                    </header> -->
+                        <div class="oe_button_box" name="button_box">
+                            <!--
+                            <button type="object" name="action_view_freight_stock_move_lines" class="oe_stat_button" icon="fa-exchange" groups="stock.group_stock_user">
+                                <div class="o_field_widget o_stat_info mr4">
+                                    <span class="o_stat_text">In:</span>
+                                    <span class="o_stat_text">Out:</span>
+                                </div>
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="freight_nbr_moves_in"/>
+                                    </span>
+                                    <span class="o_stat_value">
+                                        <field name="freight_nbr_moves_out"/>
+                                    </span>
+                                </div>
+                            </button>
+                            -->
+                            <button class="oe_stat_button" name="button_services_quotes" type="object" icon="fa-bars">
+                                <field name="service_quote_count" string="Quotations" widget="statinfo" icon="fa-usd"/>
+                            </button>
+                            <!--
+                            <button class="oe_stat_button" name="button_services_bookings" type="object" icon="fa-bars">
+                                <field name="service_booking_count" string="Booking" widget="statinfo" icon="fa-usd"/>
+                            </button>
+                            <button class="oe_stat_button" name="button_services" type="object" icon="fa-bars">
+                                <field name="service_count" string="Services" widget="statinfo" icon="fa-usd"/>
+                            </button>
+                            -->
+                            <button class="oe_stat_button" name="button_customer_invoices" type="object" icon="fa-money">
+                                <field name="invoice_count" string="Invoices" widget="statinfo" icon="fa-usd"/>
+                            </button>
+                            <button class="oe_stat_button" name="button_vendor_bills" type="object" icon="fa-money">
+                                <field name="vendor_bill_count" string="Vendor Bills" widget="statinfo" icon="fa-usd"/>
+                            </button>
+                        </div>
+                        <h1>
+                            <div>
+                                <field name="name" readonly="1"/>
+                            </div>
+                        </h1>
+                        <notebook>
+                            <page string="Basic Information">
+                                <group string="Operation">
+                                    <group>
+                                        <field name="company_id" options="{ 'no_create': True }" readonly="name not in [False, '']" />
+                                        <field name="from_company_id" options="{ 'no_create': True }" readonly="name not in [False, '']" invisible="not company_id_extended_job_no" />
+                                        <field name="company_id_extended_job_no" invisible="True" />
+                                        <field name="create_uid" />
+                                        <field name="shipping_for" />
+                                        <field name="operation" readonly="1" force_write="1" />
+                                        <field name="master_bill_id" domain="[('operation', '=', 'master')]" options="{ 'no_create': True }" invisible="operation != 'house'" />
+                                        <field name="shipment_type" required="1" />
+                                        <field name="customer_id" required="1" options="{ 'no_create': True }" />
+                                        <field name="customer_contact_id" required="1" domain="['|',('id', '=', customer_id),('parent_id', '=', customer_id)]" options="{ 'no_create': True }" />
+                                        <field name="customer_contact_phone" required="1" />
+                                        <field name="po_no" string="PO No. (separate by ';')" />
+                                        <field name="cargo_ready_date" />
+                                        <field name="sale_order_id" />
+                                    <field name="file_number" string="File# (Cambodia)" />
+                                        <hr colspan="2" />
+                                        <field name="prealert_email_status" string="Pre-alert" widget="badge"
+                                               decoration-secondary="prealert_email_status == 'not_sent'"
+                                               decoration-success="prealert_email_status == 'sent'"/>
+                                        <field name="prealert_notes" string="Note" placeholder="Notes..."/>
+                                        <button name="action_send_prealert_email_wizard" type="object"
+                                                string="Send Pre-alert to Client" icon="fa-envelope"
+                                                class="btn-sm btn-primary" colspan="2"
+                                                invisible="not customer_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="direction" widget="radio" readonly="name" />
+                                        <field name="transport" widget="radio" readonly="name" />
+                                        <field name="ocean_shipment_type" widget="radio" invisible="transport not in ['ocean', 'rail']" />
+                                        <field name="inland_shipment_type" widget="radio" invisible="transport not in ['truck']" />
+                                        <field name="default_package_id" invisible='True' />
+                                        <field name="package_domain" invisible='True' />
+                                        <field name="shipment_canceled" string='Shipment Canceled' />
+                                        <field name="operation_ready_to_audit" />
+                                        <hr colspan="2" />
+                                        <field name="can_surrender" invisible="1"/>
+                                        <field name="surrender_request_user_id" />
+                                        <field name="surrendered" />
+                                        <button name="action_request_surrender" colspan="2" type="object" string="Request Surrender" class="btn-primary" invisible="surrendered" />
+                                        <button name="action_approve_surrender" colspan="2" type="object" string="Approve Surrender" class="btn-primary" invisible="not can_surrender or surrendered" />
+                                        <!-- SEDIS API fields moved to freight_api_sedis module -->
+                                    </group>
+                                </group>
+                                <group string="Contacts">
+                                    <group>
+                                        <field name="customer_service_user_id" options="{ 'no_create': True }"/>
+                                        <field name="operation_user_id" options="{ 'no_create': True }" />
+                                    </group>
+                                    <group>
+                                        <field name="agent_id" options="{ 'no_create': True }" />
+                                        <field name="sale_agent_id" options="{ 'no_create': True }" />
+                                        <field name="salesperson_id" domain="[('is_salesperson', '=', True)]" options="{ 'no_create': True }" />
+                                    </group>
+                                </group>
+                                <group colspan="2" col="4">
+                                    <group>
+                                        <hr colspan="2" />
+                                        <h5 colspan="2">Shipper</h5>
+                                        <field colspan="2" name="shipper_id" options="{ 'no_create': True }" nolabel="1" />
+                                        <field colspan="2" name="shipper_address" nolabel="1" />
+                                    </group>
+                                    <group>
+                                        <hr colspan="2" />
+                                        <h5 colspan="2">Consignee</h5>
+                                        <field colspan="2" name="consignee_id" options="{ 'no_create': True }" nolabel="1" />
+                                        <field colspan="2" name="consignee_address" nolabel="1" />
+                                    </group>
+                                    <group>
+                                        <hr colspan="2" />
+                                        <h5 colspan="2">Notify</h5>
+                                        <field colspan="2" name="notify_same_as_consignee" string="Same as consignee" />
+                                        <field invisible="notify_same_as_consignee" colspan="2" name="notify_id" options="{ 'no_create': True }" nolabel="1" />
+                                        <field invisible="notify_same_as_consignee" colspan="2" name="notify_address" nolabel="1" />
+                                        <field invisible="not notify_same_as_consignee" readonly="1" colspan="2" name="notify_id" options="{ 'no_create': True }" nolabel="1" />
+                                        <field invisible="not notify_same_as_consignee" readonly="1" colspan="2" name="notify_address" nolabel="1" style="overflow-wrap: break-word;" />
+                                    </group>
+                                    <group>
+                                        <hr colspan="2" />
+                                        <h5 colspan="2">Agent</h5>
+                                        <field colspan="2" name="logistic_agent_id" options="{ 'no_create': True }" nolabel="1" />
+                                        <field colspan="2" name="logistic_agent_address" nolabel="1" />
+                                        
+                                    </group>
+                                </group>
+                                
+                                <group string="Commodities" colspan="2" col="2">
+                                    <group>
+                                        <field name="commodities_en"/>
+                                    </group>
+                                    <group>
+                                        <field name="commodities_localized"/>
+                                    </group>
+                                </group>
+                                <group colspan="2" col="2">
+                                    <group>
+                                        <field name="shipping_mark_text"/>
+                                        <!-- <field name="shipping_mark_text2" invisible="transport != 'air'" /> -->
+                                    </group>
+                                    <group invisible="transport == 'air'">
+                                        <field name="display_note_print"/>
+                                        <field name="note_print"/>
+                                        <field name="display_as_carrier"/>
+                                        <field name="as_carrier_print"/>
+                                    </group>
+                                </group>
+                                <group colspan="2" col="3">
+                                    <group>
+                                        <field name="package_count"/>
+                                    </group>
+                                    <group>
+                                        <field name="package_type" domain="[['container','=',False]]" options="{ 'no_create': True }" />
+                                    </group>
+                                    <group>
+                                        <field name="package_description"/>
+                                    </group>
+                                </group>
+                                <group colspan="2" col="3">
+                                    <group>
+                                        <field name="gross_weight"/>
+                                    </group>
+                                    <group>
+                                        <field name="net_weight" invisible="transport == 'air'" />
+                                    </group>
+                                    <group>
+                                        <field name="volume"/>
+                                    </group>
+                                </group>
+                                <group colspan="2" col="3" invisible="transport != 'air'">
+                                    <!--
+                                    <group>
+                                        <field name="real_package_count"/>
+                                    </group>
+                                    -->
+                                    <group>
+                                        <field name="real_gross_weight"/>
+                                    </group>
+                                    <group>
+                                        <field name="real_net_weight" invisible="transport == 'air'"/>
+                                    </group>
+                                    <group>
+                                        <field name="real_volume"/>
+                                    </group>
+                                    
+                                </group>
+                                <group colspan="2" col="3" invisible="transport != 'air'">
+                                    <group>
+                                        <field name="air_ratio" widget="percentage" />
+                                    </group>
+                                    <group>
+                                        <field name="ar_chargeable_weight"/>
+                                    </group>
+                                    <group>
+                                        <field name="ap_chargeable_weight"/>
+                                    </group>
+                                </group>
+                                <group colspan="2" col="3">
+                                    <group colspan="2" style="color: red;">
+                                        <field name="basic_information_update_message" />
+                                    </group>
+                                    <group colspan="1" style="color: red;">
+                                        <button class="btn-primary" colspan="2" type="object" name="update_from_loading_plan" string="Update from Loading Plan To Basic Information" invisible="not basic_information_update_message" />
+                                    </group>
+                                </group>
+                                <group colspan="4" col="2">    
+                                    <!-- <button type="object" name="update_data_from_master" string="Update from Master" invisible="not basic_information_update_message or operation != 'house'" /> -->
+                                    <button class="btn-primary" colspan="2" type="object" name="update_data_from_house" string="Copy all houses QTY/VOL/GW/NW to Master" invisible="operation != 'master'" />
+                                    <button class="btn-primary" colspan="2" type="object" name="update_data_to_house" string="Copy vessel/flight and booking information from master to house" invisible="operation != 'master'" />
+                                    <button class="btn-primary" colspan="2" type="object" name="update_loading_plan_to_house" string="Update loading plan to house" invisible="operation != 'master'" />
+                                </group>
+
+                                <group colspan="2" col="2">
+                                    <!--
+                                        final_destination = fields.Char()
+        estimated_time_departure = fields.Date()
+        requirements_terms_text = fields.Char(string="Terms (t)")
+        requirements_payment_type = fields.Selection(
+            [('freight_collect', 'FREIGHT COLLECT')],
+            string='Payment'
+        )
+        
+
+        #SEA
+        carrier_contract_no = fields.Char('Carrier Contract No')
+        shipping_line_id = fields.Many2one('res.partner','Shipping Line')
+        voyage_no = fields.Char('Voyage No')
+        vessel_id = fields.Many2one('freight.vessel', 'Vessel')
+        delivery_date = fields.Date()
+        -->
+                                    <group string="Service Requirements">
+                                        <field name="cargo_receiving_location_id" options="{ 'no_create': True }" />
+                                        <field name="cargo_receiving_location_print" />
+                                        <field name="source_location_id" options="{ 'no_create': True }" />
+                                        <field name="source_location_print" />
+                                        <field name="port_of_transshipment_id" options="{ 'no_create': True }" invisible="transport != 'ocean'" />
+                                        <field name="port_of_transshipment_print" invisible="transport != 'ocean'" />
+                                        <field name="port_of_transshipment_id" string="Transit Airport (To1)" options="{ 'no_create': True }" invisible="transport != 'air'" />
+                                        <field name="port_of_transshipment_print" string="Transit Airport (To1) Print" invisible="transport != 'air'" />
+                                        <field name="transhipment_arrival_date" string="Transshipment Arrival Date" />
+                                        <field name="transhipment_departure_date" string="Transshipment Departure Date" />
+                                        <field name="destination_location_id" options="{ 'no_create': True }" />
+                                        <field name="destination_location_print" />
+                                        <field name="final_destination_id"/>
+                                        <field name="final_destination_print"/>
+                                        <field name="etd"/>
+                                        <field name="eta"/>
+                                        <field name="customs_office_of_first_entry" />
+                                        <field name="requirements_terms_selection" invisible="transport == 'air'"/>
+                                        <field name="requirements_payment_type"/>
+                                        <field name="requirements_payment_print"/>
+                                        <field name="requirements_payment_detail"/>
+                                        <field name="insurance_terms_selection" />
+                                        <field name="insurance_goods_value"/>
+                                        <field name="insurance_goods_currency_id" />
+                                        <field name="insurance_ratio_client" widget="percentage" />
+                                        <field name="manual_package_count_in_words" />
+                                        <field name="total_package_in_words" readonly="not manual_package_count_in_words" force_save="1" />
+                                    </group>
+                                    <group string="Shipping Services">
+                                        <field name="booking_mbl_number" string="MBL" invisible="transport != 'ocean'"/>
+                                        <field name="booking_mbl_number" string="MAWB" invisible="transport != 'air'"/>
+                                        <field name="carrier_contract_no" invisible="transport != 'ocean'" />
+                                        <field name="shipping_line_id" invisible="transport != 'ocean'" options="{ 'no_create': True }" />
+                                        <field name="shipping_line_service_code" invisible="transport != 'ocean'" options="{ 'no_create': True }" />
+                                        <field name="airline_id" string="Airline (By1)" invisible="transport != 'air'" options="{ 'no_create': True }" />
+                                        <field name="vessel_id" invisible="transport != 'ocean'" options="{ 'no_create': True }" />
+                                        <field name="voyage_no" string="Voyage Number" invisible="transport != 'ocean'" />
+                                        <field name="voyage_no" string="Flight No" invisible="transport != 'air'" />
+                                        <field name="precarriage_details" invisible="transport != 'ocean'" />
+                                        <field name="no_of_bl" invisible="transport != 'ocean'" />
+                                        <field name="cargo_receive_date"/>
+                                        <field name="atd"/>
+                                        <field name="ata"/>
+                                        <field name="incoterm" options="{ 'no_create': True }"/>
+                                        <field name="incoterm_place" options="{ 'no_create': True }"/>
+                                        <field name="planning_container_ids" invisible="operation == 'house' or transport == 'air'">
+                                            <tree editable="bottom">
+                                                <field name="freight_operation_id" column_invisible="True" />
+                                                <field name="package_type_id" options="{ 'no_create': True }" />
+                                                <field name="quantity"/>
+                                            </tree>
+                                        </field>
+                                        <field name="place_and_date_of_issue_manual"/>
+                                        <field name="on_behalf_of_manual"/>
+                                    </group>
+                                    <group invisible="transport != 'air'">
+                                        <field name="air_to_2" options="{ 'no_create': True }" />
+                                        <field name="air_to_3" options="{ 'no_create': True }" />
+                                        <field name="air_currency_id" />
+                                        <field name="val_sel" />
+                                        <field name="other_sel" />
+                                        <field name="prepaid_weight_charge" />
+                                        <field name="prepaid_valuation_charge" />
+                                        <field name="prepaid_tax" />
+                                        <field name="prepaid_charge_due_agent" />
+                                        <field name="prepaid_charge_due_carrier" />
+                                        <field name="currency_conversion_rate" />
+                                        <field name="total_prepaid" />
+                                        <field name="commodity_item_no" />
+                                        <field name="other_charges" />
+                                    </group>
+                                    <group invisible="transport != 'air'">
+                                        <field name="air_by_2" options="{ 'no_create': True }" />
+                                        <field name="air_by_3" options="{ 'no_create': True }" />
+                                        <field name="charge_code" />
+                                        <field name="declared_value_carriage" />
+                                        <field name="declared_value_customs" />
+                                        <!-- <field name="handling_information" /> -->
+                                        <field name="sci" />
+                                        <field name="collect_weight_charge" />
+                                        <field name="collect_valuation_charge" />
+                                        <field name="collect_tax" />
+                                        <field name="collect_charge_due_agent" />
+                                        <field name="collect_charge_due_carrier" />
+                                        <field name="total_collect" />
+                                        <field name="currency_conversion_charge" />
+                                        <field name="charge_destination" />
+                                        <field name="total_collect_charge" />
+                                        <field name="rate_charge" />
+                                        <field name="air_total" />
+                                    </group>
+                                </group>
+                                <!--
+                                    <field name="etd" string="ETD" />
+                                    <field name="eta" string="ETA" />
+                                    <field name="so_no" />
+                                    -->
+                                <notebook>
+                                    <!--
+                                    <page string="Orders">
+                                        <field name="freight_orders" nolabel="1" widget="one2many_list">
+                                            <tree string="Orders">
+                                                <field name="name"/>
+                                                <field name="package"/>
+                                                <field name="qty"/>
+                                                <field name="type"/>
+                                                <field name="volume" sum="Total Volume"/>
+                                                <field name="gross_weight" sum="Total Gross"/>
+                                            </tree>
+                                            <form string="Orders">
+                                                <group>
+                                                    <group>
+                                                        <field name="name"/>
+                                                        <field name="package"/>
+                                                        <field name="qty"/>
+                                                        <field name="type"/>
+                                                    </group>
+                                                    <group>
+                                                        <field name="volume"/>
+                                                        <field name="gross_weight"/>
+                                                    </group>
+                                                </group>
+                                            </form>
+                                        </field>
+                                    </page>
+                                    -->
+                                    <!--
+                                    <page string="Routes">
+                                        <field name="freight_routes" nolabel="1" widget="one2many_list">
+                                            <form string="Routes">
+                                                <sheet>
+                                                    <group string="Operation">
+                                                        <group>
+                                                            <field name="main_carriage" invisible="1"/>
+                                                            <field name="type" widget="radio" attrs="{'invisible': [('main_carriage','=',True)]}"/>
+                                                        </group>
+                                                        <group>
+                                                            <field name="transport" widget="radio"/>
+                                                        </group>
+                                                    </group>
+                                                    <group>
+                                                        <group string="From">
+                                                            <label for="source_location_id" string="From" attrs="{'invisible': [('transport','!=','land')]}"/>
+                                                            <div attrs="{'invisible': [('transport','!=','land')]}">
+                                                                <field name="source_location_id" attrs="{'readonly': [('type','=','oncarriage')]}"/>
+                                                            </div>
+                                                            <label for="source_location_id" string="Loading Port" attrs="{'invisible': [('transport','!=','ocean')]}"/>
+                                                            <div attrs="{'invisible': [('transport','!=','ocean')]}">
+                                                                <field name="source_location_id" attrs="{'readonly': [('type','=','oncarriage')]}"/>
+                                                            </div>
+                                                            <label for="source_location_id" string="Gateway" attrs="{'invisible': [('transport','!=','air')]}"/>
+                                                            <div attrs="{'invisible': [('transport','!=','air')]}">
+                                                                <field name="source_location_id" attrs="{'readonly': [('type','=','oncarriage')]}"/>
+                                                            </div>
+                                                            <field name="from_warehouse_id" attrs="{'invisible': ['|', ('type','not in', ('from_warehouse')), ('transport', '!=', 'land')], 'required': [('type','in', ('from_warehouse')), ('transport', '=', 'land')]}"/>
+                                                            <field name="partner_id" attrs="{'invisible': ['|', ('type','not in', ('to_warehouse', 'from_warehouse')), ('transport', '!=', 'land')], 'required': [('type','in', ('to_warehouse', 'from_warehouse')), ('transport', '=', 'land')]}"/>
+                                                            <field name="shipping_line_id" attrs="{'invisible': [('transport','!=','ocean')]}"/>
+                                                            <field name="shipping_date" attrs="{'invisible': ['|', ('type','not in', ('to_warehouse', 'from_warehouse')), ('transport', '!=', 'land')], 'required': [('type','in', ('to_warehouse', 'from_warehouse')), ('transport', '=', 'land')]}"/>
+                                                            <field name="voyage_no" attrs="{'invisible': [('transport','!=','ocean')]}"/>
+                                                            <field name="vessel_id" attrs="{'invisible': [('transport','!=','ocean')]}"/>
+                                                            <field name="mawb_no" attrs="{'invisible': [('transport','!=','air')]}"/>
+                                                            <field name="obl" attrs="{'invisible': [('transport','!=','ocean')]}"/>
+                                                        </group>
+                                                        <group string="To">
+                                                            <label for="source_location_id" string="To" attrs="{'invisible': [('transport','!=','land')]}"/>
+                                                            <div attrs="{'invisible': [('transport','!=','land')]}">
+                                                                <field name="destination_location_id" attrs="{'readonly': [('type','=','precarriage')]}"/>
+                                                            </div>
+                                                            <label for="source_location_id" string="Discharge Port" attrs="{'invisible': [('transport','!=','ocean')]}"/>
+                                                            <div attrs="{'invisible': [('transport','!=','ocean')]}">
+                                                                <field name="destination_location_id" attrs="{'readonly': [('type','=','precarriage')]}"/>
+                                                            </div>
+                                                            <label for="source_location_id" string="Destination" attrs="{'invisible': [('transport','!=','air')]}"/>
+                                                            <div attrs="{'invisible': [('transport','!=','air')]}">
+                                                                <field name="destination_location_id" attrs="{'readonly': [('type','=','precarriage')]}"/>
+                                                            </div>
+                                                            <field name="to_warehouse_id" attrs="{'invisible': ['|', ('type','not in', ('to_warehouse')), ('transport', '!=', 'land')], 'required': [('type','in', ('to_warehouse')), ('transport', '=', 'land')]}"/>
+                                                            <field name="airline_id" attrs="{'invisible': [('transport','!=','air')]}"/>
+                                                            <field name="flight_no" attrs="{'invisible': [('transport','!=','air')]}"/>
+                                                            <field name="truck_ref" attrs="{'invisible': [('transport','!=','land')]}"/>
+                                                            <field name="trucker_id" attrs="{'invisible': [('transport','!=','land')]}"/>
+                                                            <field name="trucker_number" attrs="{'invisible': [('transport','!=','land')]}"/>
+                                                        </group>
+                                                    </group>
+                                                    <group string="Follow up">
+                                                        <group>
+                                                            <field name="etd"/>
+                                                            <field name="atd"/>
+                                                        </group>
+                                                        <group>
+                                                            <field name="eta"/>
+                                                            <field name="ata"/>
+                                                            <field name="shipment_id" invisible="1"/>
+                                                        </group>
+                                                    </group>
+                                                    <notebook>
+                                                        <page string="Packages">
+                                                            <field name="package_ids" nolabel="1" widget="many2many" context="{'shipment_id_domain': shipment_id}">
+                                                                <tree string="Items" editable="bottom">
+                                                                    <field name="shipment_id" invisible="1"/>
+                                                                    <field name="route_id" invisible="1"/>
+                                                                    <field name="name"/>
+                                                                    <field name="package"/>
+                                                                    <field name="qty"/>
+                                                                    <field name="type"/>
+                                                                    <field name="volume"/>
+                                                                    <field name="gross_weight"/>
+                                                                </tree>
+                                                            </field>
+                                                        </page>
+                                                        <page string="Services">
+                                                            <field name="freight_services" nolabel="1" widget="one2many_list">
+                                                                <tree>
+                                                                    <field name="partner_id"/>
+                                                                    <field name="service_id"/>
+                                                                    <field name="name"/>
+                                                                    <field name="currency_id"/>
+                                                                    <field name="qty"/>
+                                                                    <field name="cost"/>
+                                                                    <field name="sale"/>
+                                                                </tree>
+                                                                <form>
+                                                                    <sheet>
+                                                                        <group>
+                                                                            <group>
+                                                                                <field name="partner_id"/>
+                                                                                <field name="service_id"/>
+                                                                                <field name="name" required="1"/>
+                                                                                <field name="qty" required="1"/>
+                                                                            </group>
+                                                                            <group>
+                                                                                <field name="currency_id"/>
+                                                                                <field name="sale"/>
+                                                                                <field name="cost"/>
+                                                                            </group>
+                                                                        </group>
+                                                                    </sheet>
+                                                                </form>
+                                                            </field>
+                                                        </page>
+                                                    </notebook>
+                                                </sheet>
+                                            </form>
+                                            <tree>
+                                                <field name="name" string="Route Operation"/>
+                                                <field name="source_location_id"/>
+                                                <field name="destination_location_id"/>
+                                                <field name="transport"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    -->
+                                    <!--
+                                    <page string="Services">
+                                        <field name="freight_services" nolabel="1" widget="one2many_list">
+                                            <tree create="false">
+                                                <field name="partner_id"/>
+                                                <field name="service_id"/>
+                                                <field name="name"/>
+                                                <field name="qty"/>
+                                                <field name="currency_id"/>
+                                                <field name="cost"/>
+                                                <field name="sale"/>
+                                            </tree>
+                                            <form>
+                                                <sheet>
+                                                    <group>
+                                                        <group>
+                                                            <field name="partner_id"/>
+                                                            <field name="service_id"/>
+                                                            <field name="name"/>
+                                                            <field name="qty"/>
+                                                        </group>
+                                                        <group>
+                                                            <field name="currency_id"/>
+                                                            <field name="sale"/>
+                                                            <field name="cost"/>
+                                                        </group>
+                                                    </group>
+                                                </sheet>
+                                            </form>
+                                        </field>
+                                    </page>
+                                    <page string="Shipments" attrs="{'invisible': [('operation', '!=', 'master')]}">
+                                        <field name="shipments_ids" nolabel="1" domain="[('operation', '=', 'house')]" widget="many2many">
+                                            <tree string="House" editable="bottom">
+                                                <field name="direction"/>
+                                                <field name="shipper_id"/>
+                                                <field name="consignee_id"/>
+                                                <field name="source_location_id"/>
+                                                <field name="destination_location_id"/>
+                                                <field name="ocean_shipment_type"/>
+                                                <field name="agent_id"/>
+                                                <field name="transport"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    -->
+                                    <!--
+                                    <page string="Customs">
+                                        <group>
+                                            <field name="declaration_number"/>
+                                            <field name="declaration_date" />
+                                            <field name="custom_clearnce_date"/>
+                                        </group>
+                                    </page>
+                                    -->
+                                    <!--
+                                    <page string="Storage">
+                                        <field name="operation_picking_ids" context="{'form_view_ref':'stock.view_picking_form'}">
+                                            <tree string="Picking list" js_class="lazy_column_list" multi_edit="1" sample="1">
+                                                <header>
+                                                    <button name="do_unreserve" type="object" string="Unreserve"/>
+                                                    <button name="action_assign" type="object" string="Check Availability"/>
+                                                </header>
+                                                <field name="priority" optional="show" widget="priority" nolabel="1"/>
+                                                <field name="name" decoration-bf="1"/>
+                                                <field name="location_id" options="{'no_create': True}" string="From" groups="stock.group_stock_multi_locations" optional="show"/>
+                                                <field name="company_id" invisible="1"/>
+                                                <field name="location_dest_id" options="{'no_create': True}" string="To" groups="stock.group_stock_multi_locations" optional="show"/>
+                                                <field name="partner_id" optional="show"/>
+                                                <field name="is_signed" string="Signed" optional="hide" groups="stock.group_stock_sign_delivery"/>
+                                                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+                                                <field name="scheduled_date" optional="show"/>
+                                                <field name="picking_type_code" invisible="1"/>
+                                                <field name="products_availability_state" invisible="1" options="{&quot;lazy&quot;: true}"/>
+                                                <field name="products_availability" options="{&quot;lazy&quot;: true}" optional="hide" attrs="{'invisible': ['|', ('picking_type_code', '!=', 'outgoing'), ('state', 'not in', ['confirmed', 'waiting', 'assigned'])]}" decoration-success="state == 'assigned' or products_availability_state == 'available'" decoration-warning="state != 'assigned' and products_availability_state in ('expected', 'available')" decoration-danger="state != 'assigned' and products_availability_state == 'late'"/>
+                                                <field name="date_deadline" optional="hide" widget="remaining_days" attrs="{'invisible':[('state', 'in', ('done', 'cancel'))]}"/>
+                                                <field name="date_done" string="Effective Date" optional="hide"/>
+                                                <field name="origin" optional="show"/>
+                                                <field name="backorder_id" optional="hide"/>
+                                                <field name="picking_type_id" optional="hide"/>
+                                                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                                                <field name="state" optional="show" widget="badge" decoration-success="state == 'done'" decoration-info="state not in ('done', 'cancel', 'draft')" decoration-muted="state == 'draft'"/>
+                                                <field name="activity_exception_decoration" widget="activity_exception"/>
+                                                <field name="json_popover" nolabel="1" widget="stock_rescheduling_popover" attrs="{'invisible': [('json_popover', '=', False)]}"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    -->
+                                    
+                                </notebook>
+
+                            </page>
+                            <page string="Booking information">
+                                <group col="2">
+                                    <group colspan="2" string="Booking Status" col="2">
+                                        <group col="1">
+                                            <field colspan="1" name="booking_status" />
+                                        </group>
+                                        <group col="1">
+                                        </group>
+                                    </group>
+                                    <group colspan="2" col="3" string="Booking Header">
+                                        <group>
+                                            <field name="booking_agent_id" options="{ 'no_create': True }" />
+                                            <field name="booking_terms_of_carriage" invisible="transport != 'ocean'"/>
+                                            <!--<field name="booking_sale_id" options="{ 'no_create': True }" />-->
+                                            <field name="booking_so_no" options="{ 'no_create': True }" />
+                                            <field name="airline_id" string="Airline (By1)" invisible="transport != 'air'"/>
+                                            <field name="source_location_id"/>
+                                            <field name="booking_delivery_date"/>
+                                            <field name="booking_mbl_number" string="MBL" invisible="transport != 'ocean'"/>
+                                            <field name="booking_mbl_number" string="MAWB" invisible="transport != 'air'"/>
+                                        </group>
+                                        <group>
+                                            <field name="booking_date"/>
+                                            <field name="booking_delivery_method"/>
+                                            <field name="booking_inbound_number"/>
+                                            <field name="vessel_id" options="{ 'no_create': True }" invisible="transport != 'ocean'" />
+                                            <field name="booking_transit_port_id" options="{ 'no_create': True }" />
+                                            <field name="booking_yard_cutoff_date" string="CY Cutoff Date" invisible="transport != 'ocean'"/>
+                                            <field name="booking_yard_cutoff_date" string="CFS Cutoff Date" invisible="transport != 'air'"/>
+                                            <field name="etd"/>
+                                            <field name="booking_hbl_number" string="HBL" invisible="transport not in ['ocean']"/>
+                                            <field name="booking_hbl_number" string="HAWB" invisible="transport != 'air'"/>
+                                            <field name="booking_hbl_number" string="FCR No." invisible="transport not in ['rail']"/>
+                                        </group>
+                                        <group>
+                                        <field name="booking_payment_method"/>
+                                            <field name="booking_third_party_payment"/>
+                                            <field name="booking_release_date" string="Warehouse Notice" invisible="transport != 'air'" />
+                                            <field name="booking_release_date" string="SO Release Date" invisible="transport == 'air'" />
+                                            <field name="voyage_no" string="Voyage Number" invisible="transport != 'ocean'" />
+                                            <field name="voyage_no" string="Flight No" invisible="transport != 'air'" />
+                                            <field name="booking_port_of_discharge_id" options="{ 'no_create': True }" />
+                                            <field name="booking_document_cutoff_date"/>
+                                            <field name="eta"/>
+                                            <field name="booking_shipping_instruction"/>
+                                        </group>
+                                    </group>
+                                    <group colspan="2" col="3" string="Booking Content">
+                                        <group>
+                                            <field name="booking_shipper_id" options="{ 'no_create': True }"/>
+                                            <field name="booking_shipper_address"/>
+                                        </group>
+                                        <group>
+                                            <field name="booking_consignee_id" options="{ 'no_create': True }"/>
+                                            <field name="booking_consignee_address"/>
+
+                                        </group>
+                                        <group>
+                                            <field name="booking_notify_id" options="{ 'no_create': True }"/>
+                                            <field name="booking_notify_address"/>
+                                        </group>
+                                    </group>
+                                    <group colspan="2" col="3">
+                                        <group>
+                                            <field name="booking_container_summary" invisible="transport != 'ocean'"/>
+                                            <field name="package_count"/>
+                                            <field name="package_type"/>
+                                            <field name="booking_contract_no" invisible="transport != 'ocean'" />
+                                        </group>
+                                        <group>
+                                            <field name="booking_weight_kg"/>
+                                            <field name="booking_un_no"/>
+                                            <field name="booking_un_remark"/>
+                                        </group>
+                                        <group>
+                                            <field name="booking_volume_m3"/>
+                                            <field name="booking_temperature"/>
+                                            <field name="booking_temperature_remarks"/>
+                                        </group>
+                                    </group>
+                                    <group string="Feeder" colspan="2" col="2" invisible="transport != 'ocean'">
+                                        <group>
+                                            <field name="booking_feeder_vessel_id" options="{ 'no_create': True }" />
+                                            <field name="booking_feeder_voyage_no"/>
+                                            <field name="booking_feeder_port_of_loading_id" options="{ 'no_create': True }" />
+                                            <field name="booking_feeder_port_of_loading_print" />
+                                            <field name="booking_feeder_port_of_arrival_id" options="{ 'no_create': True }" />
+                                        </group>
+                                        <group>
+                                            <field name="booking_feeder_print_bl" />
+                                            <field name="booking_feeder_etd" widget="date" />
+                                            <field name="booking_feeder_eta" widget="date"/>
+                                            <field name="booking_feeder_atd" widget="date"/>
+                                            <field name="booking_feeder_ata" widget="date"/>
+                                            <field name="booking_feeder_remarks"/>
+                                        </group>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Loading Plan">
+                                <!-- <button string="Generate from orders" name="generate_from_the_orders" type="object"/> -->
+                                <h2>Loading Plan</h2>
+                                <br/>
+                                <h3 invisible="operation != 'master'">House Bills</h3>
+                                <button invisible="operation != 'master'" type="object" name="action_add_house_bill" string="Add House Bills" />
+                                <field name="house_bill_ids" readonly="1" invisible="operation != 'master'">
+                                    <tree editable="bottom" readonly="1">
+                                        <button type="object" name="action_open" string="Open"  />
+                                        <field name="name"/>
+                                        <field name="customer_id"/>
+                                        <button type="object" name="unlink_from_master_bill" string="Unlink" confirm="Are you sure you want to unlink this House Bill?" />
+                                    </tree>
+                                </field>
+                                <h3 invisible="operation == 'house'">Freight Packages</h3>
+                                <button type="object" name="refresh_from_basic_data" string="Refresh from Basic Data" invisible="operation == 'house'" />
+                                
+                                <field name="freight_packages" nolabel="1"  invisible="operation == 'house'" context="{'default_qty': 1, 'default_package': default_package_id }">
+                                    <tree string="Package">
+                                        <field name="name" string="Container No" />
+                                        <field name="package" domain="[('ocean', '=', True)]" />
+                                        <field name="total_qty" sum="Total Qty"/>
+                                        <field name="qty" column_invisible="True" />
+                                        <!--<field name="type"/>-->
+                                        <field name="gross_weight" sum="Total Gross"/>
+                                        <field name="volume" sum="Total Volume" digits="[16,3]"/>
+                                    </tree>
+                                    <form string="Package">
+                                        <group>
+                                            <group colspan="2">
+                                                <group>
+                                                    <field name="shipment_transport" />
+                                                    <field name="package" string="Container Type" invisible="shipment_transport == 'air'" domain="[('ocean', '=', True)]" />
+                                                    <field name="package" string="Package Type" invisible="shipment_transport != 'air'" domain="[('air', '=', True)]" />
+                                                </group>
+                                            </group>
+                                            <group>
+                                                <field name="name" string="Container #" invisible="shipment_transport == 'air'" />
+                                                <field name="name" string="Description" invisible="shipment_transport != 'air'" />
+                                                <field name="qty" invisible="1" />
+                                                <field name="total_qty" />
+                                                <!--<field name="type"/>-->
+                                                <field name="gross_weight" sum="Total Gross"/>
+                                                <field name="volume" sum="Total Volume" digits="[16,3]"/>
+                                                <field name="dangerous_goods"/>
+                                                <field name="class_number" invisible="not dangerous_goods"/>
+                                                <field name="un_number" invisible="not dangerous_goods"/>
+                                                <field name="Package_group" invisible="not dangerous_goods"/>
+                                                <field name="imdg_code" invisible="not dangerous_goods"/>
+                                                <field name="flash_point" invisible="not dangerous_goods"/>
+                                                <field name="material_description" invisible="not dangerous_goods"/>
+                                            </group>
+                                            <group>
+                                                <field name="carrier_seal" invisible="shipment_transport == 'air'" />
+                                                <field name="tare_weight" invisible="shipment_transport == 'air'" />
+                                                <field name="vgm"/>
+                                            <!--<field name="shipper_seal"/>-->
+                                                <field name="operation_id_operation" invisible="1" />
+                                                <field name="harmonize"/>
+                                                <field name="temperature"/>
+                                                <field name="reference"/>
+                                            </group>
+                                        </group>
+                                        <notebook>
+                                            <page string="Items">
+                                                <button type="object" name="action_add_from_house" string="Add from house" invisible="parent.operation != 'master'"/>
+                                                
+                                                <field name="freight_item_lines" nolabel="1" invisible="operation_id_operation == 'master'">
+                                                    <tree string="Items" editable="bottom">
+                                                        <field name="name"/>
+                                                        <field name="operation_id" optional="hide"/>
+                                                        <field name="house_operation_id" readonly="1" force_write="1" />
+                                                        <field name="package" domain="[['container','=',False]]" />
+                                                        <field name="qty" sum="Total Qty"/>
+                                                        <!--<field name="dimensions"/>-->
+                                                        <field name="gross_weight" sum="Total Gross"/>
+                                                        <field name="volume" sum="Total Volume" digits="[16,3]"/>
+                                                        <field name="marks"/>
+                                                        <field name="hs_code" />
+                                                        <field name="undg_code" />
+                                                        <field name="cus_code" />
+                                                    </tree>
+                                                    <form string="Items">
+                                                        <group>
+                                                            <group>
+                                                                <field name="name"/>
+                                                                <field name="package"/>
+                                                                <field name="qty" />
+                                                            </group>
+                                                            <group>
+                                                                <field name="type"/>
+                                                                <field name="gross_weight"/>
+                                                                <field name="volume" digits="[16,3]"/>
+                                                                <field name="marks"/>
+                                                                <field name="hs_code" />
+                                                                <field name="undg_code" />
+                                                                <field name="cus_code" />
+                                                            </group>
+                                                        </group>
+                                                    </form>
+                                                </field>
+                                                <field name="freight_item_lines" nolabel="1" invisible="operation_id_operation != 'master'">
+                                                    <tree string="Items" create="0" editable="bottom">
+                                                        <field name="name"/>
+                                                        <field name="house_operation_id" readonly="1" force_write="1" />
+                                                        <field name="house_item_line_id" optional="hide" />
+                                                        <!--
+                                                        <field name="operation_id"/>
+                                                        <field name="package"/>
+                                                        -->
+                                                        <field name="qty" sum="Total Qty"/>
+                                                        <field name="package" option="no_create" domain="[('container', '=', False)]" />
+                                                        <!--<field name="dimensions"/>-->
+                                                        <field name="gross_weight" sum="Total Gross"/>
+                                                        <field name="volume" sum="Total Volume" digits="[16,3]"/>
+                                                        <field name="marks"/>
+                                                        <field name="hs_code" />
+                                                        <field name="undg_code" />
+                                                        <field name="cus_code" />
+                                                    </tree>
+                                                    <form string="Items">
+                                                        <group>
+                                                            <group>
+                                                                <field name="name"/>
+                                                                <field name="package"/>
+                                                                <field name="qty"/>
+                                                            </group>
+                                                            <group>
+                                                                <field name="type"/>
+                                                                <field name="gross_weight"/>
+                                                                <field name="volume" digits="[16,3]" />
+                                                                <field name="marks"/>
+                                                                <field name="hs_code" />
+                                                                <field name="undg_code" />
+                                                                <field name="cus_code" />
+                                                            </group>
+                                                        </group>
+                                                    </form>
+                                                </field>
+                                            </page>
+                                        </notebook>
+                                    </form>
+                                </field>
+                                
+                                <!--
+                                <field name="freight_packages_master" invisible="[('operation', '!=', 'house')]">
+                                    <tree>
+                                        <field name="shipment_id"/>
+                                        <field name="name"/>
+                                        <field name="package"/>
+                                        <field name="qty"/>
+                                        <field name="type"/>
+                                        <field name="volume" sum="Total Volume"/>
+                                        <field name="gross_weight" sum="Total Gross"/>
+                                    </tree>
+                                </field>
+                                -->
+                                <h3>Packages Details</h3>
+                                <!-- show in master-->
+                                <field name="freight_operation_item_lines" nolabel="1" invisible="operation != 'master'" >
+                                    <tree string="Items">
+                                        <field name="house_operation_id" string="Job#" />
+                                        <field name="master_package_id" string="Container" />
+                                        <field name="name"/>
+                                        <!-- make sure the sum display with 3 decimals -->
+                                        <field name="qty" sum="Total Quantity" />
+                                        <field name="gross_weight" sum="Total Gross" />
+                                        <field name="volume" sum="Total Volume" digits="[16,3]" />
+                                    </tree>
+                                </field>
+                                <!-- show in house -->
+                                <button invisible="operation != 'house'" type="object" name="house_refresh_from_basic_data" string="House Refresh From Basic Data" />
+                                <field name="freight_operation_item_lines_house" nolabel="1" invisible="operation != 'house'">
+                                    <tree string="Items" editable="bottom">
+                                        <field name="name"/>
+                                        <field name="master_item_line_operation_id" string="Job#" />
+                                        <field name="master_item_line_package_id" string="Container" column_invisible="parent.transport == 'air'" />
+                                        <field name="shipment_transport" column_invisible="1" />
+                                        <field name="qty"/>
+                                        <field name="package" option="no_create" domain="[('container', '=', False)]" />
+                                        <field name="gross_weight" sum="Total Gross" />
+                                        <field name="volume" sum="Total Volume" digits="[16,3]" />
+                                        <field name="marks"/>
+                                        <field name="hs_code" />
+                                        <field name="undg_code" />
+                                        <field name="cus_code" />
+                                    </tree>
+                                </field>
+                                
+                            </page>
+                            <page string="House Bill" invisible="1">
+                                <group string="House Bill">
+                                    <group>
+                                        <!--<field name="barcode"/>-->
+                                        <field name="hbl_no"/>
+                                        <field name="freight_hbl_pc"/>
+                                        <field name="freight_mbl_pc"/>
+                                        <!--<field name="other_pc"/>-->
+                                        <field name="notes"/>
+                                        <field name="house_commodities_en"/>
+                                        <field name="house_commodities_localized"/>
+                                    </group>
+                                    <group>
+                                        <!--
+                                    <field name="dangerous_goods"/>
+                                    <field name="dangerous_goods_notes" invisible="[('dangerous_goods','!=',True)]"/>
+                                    -->
+                                        <!--<field name="move_type"/>-->
+                                        <field name="carrier_contract_no"/>
+                                        <!--<field name="tracking_number"/>-->
+                                        <field name="insurance_terms"/>
+                                        <field name="insurance_goods_value" widget="monetary" />
+                                        <field name="insurance_goods_currency_id"/>
+                                        <field name="insurance_ratio_client" widget="percentage" />
+                                    </group>
+                                    <group colspan="2" col="4">
+                                        <group>
+                                            <hr colspan="2" />
+                                            <h5 colspan="2">Shipper</h5>
+                                            <field colspan="2" name="house_shipper_id" options="{ 'no_create': True }" nolabel="1" />
+                                            <field colspan="2" name="house_shipper_address" nolabel="1" />
+                                        </group>
+                                        <group>
+                                            <hr colspan="2" />
+                                            <h5 colspan="2">Consignee</h5>
+                                            <field colspan="2" name="house_consignee_id" options="{ 'no_create': True }" nolabel="1" />
+                                            <field colspan="2" name="house_consignee_address" nolabel="1" />
+                                        </group>
+                                        <group>
+                                            <hr colspan="2" />
+                                            <h5 colspan="2">Notify</h5>
+                                            <field colspan="2" name="house_notify_id" options="{ 'no_create': True }" nolabel="1" />
+                                            <field colspan="2" name="house_notify_address" nolabel="1" />
+                                        </group>
+                                        <group>
+                                            <hr colspan="2" />
+                                            <h5 colspan="2">Notify (2)</h5>
+                                            <field colspan="2" name="house_notify2_id" options="{ 'no_create': True }" nolabel="1" />
+                                            <field colspan="2" name="house_notify2_address" nolabel="1" />
+                                        </group>
+                                    </group>
+                                </group>
+                            </page>
+                            <!--
+                            <page string="Master Bill" invisible="operation == 'house' or True">
+                                <group string="Master Bill">
+                                    <group>
+                                        <label for="source_location_id" string="From" invisible="transport != 'land'"/>
+                                        <div invisible="[('transport','!=','land')]">
+                                            <field name="source_location_id"/>
+                                        </div>
+                                        <label for="source_location_id" string="Loading Port" invisible="transport != 'ocean'"/>
+                                        <div invisible="[('transport','!=','ocean')]">
+                                            <field name="source_location_id"/>
+                                        </div>
+                                        <label for="source_location_id" string="Gateway" invisible="transport != 'air'"/>
+                                        <div invisible="[('transport','!=','air')]">
+                                            <field name="source_location_id"/>
+                                        </div>
+                                        <field name="shipping_line_id" invisible="transport != 'ocean'"/>
+                                        <field name="vessel_id" invisible="transport != 'ocean'"/>
+                                        <field name="voyage_no" invisible="transport != 'ocean'"/>
+                                        <field name="mawb_no" invisible="transport != 'air'"/>
+                                        <field name="mbl_no" invisible="transport != 'ocean'"/>
+                                        <field name="master_commodities_en"/>
+                                        <field name="master_commodities_localized"/>
+                                        <field name="shipping_mark_text"/>
+                                        <field name="shipping_mark_document"/>
+                                    </group>
+                                    <group>
+
+                                        <field name="airline_id" invisible="transport != 'air'"/>
+                                        <field name="flight_no" invisible="transport != 'air'"/>
+                                        <field name="precarriage_details" />
+                                        <field name="truck_ref" invisible="transport != 'land'"/>
+                                        <field name="trucker" invisible="1"/>
+                                        <field name="trucker_id" invisible="transport != 'land'"/>
+                                        <field name="trucker_number" invisible="transport != 'land'"/>
+                                    </group>
+                                </group>
+                            </page>
+                            -->
+                            <page string="Charges">
+                                <group>
+                                    <group col="2" colspan="2">
+                                        <h4 colspan="2" style="color: red;">
+                                            <field name="operation_charge_message" nolabel="True" />
+                                        </h4>
+                                        <h4 colspan="2" >AR</h4>
+                                        <button colspan="1" name="action_add_charge_plan_in" type="object" string="Add Charges"/>
+                                        <button colspan="1" name="action_invoice_charge_in" type="object" string="Customer Invoice / Customer Credit Note"/>
+
+                                        <field name="ar_ids" nolabel="1" colspan="2" context="{ 'default_direction': 'in' }">
+                                            <tree editable="bottom" >
+                                                <field name="direction" invisible="1" />
+                                                <field name="product_id" options="{'no_create': True}" />
+                                                <field name="description" />
+                                                <button name="action_switch_to_chinese_name" type="object" string="中文" />
+                                                <button name="action_switch_to_english_name" type="object" string="EN" />
+                                                <field name="partner_id" options="{'no_create': True}" />
+                                                <field name="quantity"/>
+                                                <field name="product_uom_id" options="{'no_create': True}" />
+                                                <field name="product_uom_category_id" invisible="1" />
+                                                <field name="amount" />
+                                                <field name="amount_currency_id" options="{'no_create': True}" required="True" />
+                                                <field name="company_id" column_invisible="True" />
+                                                <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}" domain="[['company_id','=',company_id],['type_tax_use','=','sale']]" />
+                                                <field name="price_total" />
+                                                <field name="price_total_usd" optional="hide" />
+                                                <field name="invoice_id" optional="show" />
+                                            </tree>
+                                        </field>
+                                    </group>
+                                    <group col="2"  colspan="2">
+                                        <h4>AP</h4>
+                                        <br/>
+                                        <button colspan="1" name="action_add_charge_plan_out" type="object" string="Add Charges"/>
+                                        <button colspan="1" name="action_invoice_charge_out" type="object" string="Vendor Bill / Vendor Debit Note"/>
+
+                                        <field name="ap_ids" nolabel="1" colspan="2" context="{ 'default_direction': 'out' }">
+                                            <tree editable="bottom" >
+                                                <field name="direction" invisible="1" />
+                                                <field name="product_id"  options="{'no_create': True}" />
+                                                <field name="description" />
+                                                <button name="action_switch_to_chinese_name" type="object" string="中文" />
+                                                <button name="action_switch_to_english_name" type="object" string="EN" />
+                                                <field name="partner_id" options="{'no_create': True}" />
+                                                <field name="quantity"/>
+                                                <field name="product_uom_id" options="{'no_create': True}" />
+                                                <field name="product_uom_category_id" invisible="1" />
+                                                <field name="amount" />
+                                                <field name="amount_currency_id" options="{'no_create': True}"  required="True" />
+                                                <field name="company_id" column_invisible="True" />
+                                                <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}" domain="[['company_id','=',company_id],['type_tax_use','=','purchase']]" />
+                                                <field name="price_total" />
+                                                <field name="price_total_usd" optional="hide" />
+                                                <field name="invoice_id" optional="show" />
+                                            </tree>
+                                        </field>
+                                    </group>
+                                    <group col="2"  colspan="2">
+                                        <h4 colspan="2">PS</h4>
+                                        <button colspan="1" name="action_invoice_ps_charge" type="object" string="Create INV"/>
+                                        <field name="ps_ids" nolabel="1" colspan="2" context="{ 'default_direction': 'ps' }">
+                                            <tree editable="bottom">
+                                                <field name="direction" invisible="1" />
+                                                <field name="product_id" options="{'no_create': True}" />
+                                                <field name="description" />
+                                                <button name="action_switch_to_chinese_name" type="object" string="中文" />
+                                                <button name="action_switch_to_english_name" type="object" string="EN" />
+                                                <field name="partner_id" options="{'no_create': True}" />
+                                                <field name="quantity"/>
+                                                <field name="product_uom_id" options="{'no_create': True}" />
+                                                <field name="product_uom_category_id" invisible="1" />
+                                                <field name="amount" />
+                                                <field name="amount_currency_id" options="{'no_create': True}" required="True" />
+                                                <field name="company_id" column_invisible="True" />
+                                                <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}" domain="[['company_id','=',company_id],['type_tax_use','=','sale']]" />
+                                                <field name="price_total" />
+                                                <field name="price_total_usd" optional="hide" />
+                                                <field name="invoice_id" optional="show" />
+                                            </tree>
+                                        </field>
+                                    </group>
+                                    <group col="2"  colspan="2">
+                                        <h4>History</h4>
+                                        <br/>
+                                        <field name="operation_history_ids" readonly="True" nolabel="1" colspan="2">
+                                            <tree>
+                                                <field name="name" />
+                                                <field name="user_id" />
+                                                <field name="change_time" />
+                                            </tree>
+                                        </field>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Invoices">
+                                <div invisible="operation != 'master'">
+                                    <h4>Conso Job Summary</h4>
+                                    <table width="100%" style="margin-top:25px" class="table table-bordered">
+                                        <tr>
+                                            <th style="padding:10px;">#</th>
+                                            <th style="padding:10px;">Customer Invoices(Receivables)</th>
+                                            <th style="padding:10px;">Vendor Bills(Payables)</th>
+                                            <th style="padding:10px;">Margin</th>
+                                            <th style="padding:10px;">Margin Ratio</th>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <font>Charges</font>
+                                            </td>
+                                            <td>
+                                                $<field name="master_total_charge_receivable"/>
+                                            </td>
+                                            <td>
+                                                $<field name="master_total_charge_payable"/>
+                                            </td>
+                                            <td>
+                                                $<field name="master_charge_margin"/>
+                                            </td>
+                                            <td>
+                                                <field name="master_charge_margin_ratio" widget="percentage"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <font>Invoices / Bills</font>
+                                            </td>
+                                            <td>
+                                                $<field name="master_total_invoiced"/>
+                                            </td>
+                                            <td>
+                                                $<field name="master_total_bills"/>
+                                            </td>
+                                            <td>
+                                                $<field name="master_margin"/>
+                                            </td>
+                                            <td>
+                                                <field name="master_margin_ratio" widget="percentage"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div>
+                                    <h4>Job Summary</h4>
+                                    <!-- <div style="margin-bottom:10px;">
+                                        <span style="display:inline-block; background-color:#004875; color:white; padding:6px 14px; border-radius:4px; margin-right:8px; font-weight:bold;">
+                                            Margin Before PS: $<field name="margin_before_ps" nolabel="1" style="display:inline;"/>
+                                        </span>
+                                        <span style="display:inline-block; background-color:#00697a; color:white; padding:6px 14px; border-radius:4px; font-weight:bold;">
+                                            Margin % Before PS: <field name="margin_ratio_before_ps" nolabel="1" widget="percentage" style="display:inline;"/>
+                                        </span>
+                                    </div> -->
+                                    <table width="100%" style="margin-top:10px" class="table table-bordered">
+                                        <tr>
+                                            <th style="padding:10px;">#</th>
+                                            <th style="padding:10px;">Customer Invoices(Receivables)</th>
+                                            <th style="padding:10px;">Vendor Bills(Payables)</th>
+                                            <th style="padding:10px;">Margin</th>
+                                            <th style="padding:10px;">Margin Ratio</th>
+                                            <th style="padding:10px;">Margin Before PS</th>
+                                            <th style="padding:10px;">Margin % Before PS</th>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <font>Charges</font>
+                                            </td>
+                                            <td>
+                                                $<field name="total_charge_receivable"/>
+                                            </td>
+                                            <td>
+                                                $<field name="total_charge_payable"/>
+                                            </td>
+                                            <td>
+                                                $<field name="charge_margin"/>
+                                            </td>
+                                            <td>
+                                                <field name="charge_margin_ratio" widget="percentage"/>
+                                            </td>
+                                            <td>
+                                                $<field name="charge_margin_before_ps"/>
+                                            </td>
+                                            <td>
+                                                <field name="charge_margin_ratio_before_ps" widget="percentage"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <font>Invoices / Bills</font>
+                                            </td>
+                                            <td>
+                                                $<field name="total_invoiced"/>
+                                            </td>
+                                            <td>
+                                                $<field name="total_bills"/>
+                                            </td>
+                                            <td>
+                                                $<field name="margin"/>
+                                            </td>
+                                            <td>
+                                                <field name="margin_ratio" widget="percentage"/>
+                                            </td>
+                                            <td>
+                                                $<field name="margin_before_ps"/>
+                                            </td>
+                                            <td>
+                                                <field name="margin_ratio_before_ps" widget="percentage"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <font>Actual Payments</font>
+                                            </td>
+                                            <td>
+                                                $<field name="invoice_paid_amount"/>
+                                            </td>
+                                            <td>
+                                                $<field name="bills_paid_amount"/>
+                                            </td>
+                                            <td>
+                                                $<field name="actual_margin"/>
+                                            </td>
+                                            <td>
+                                                <field name="actual_margin_ratio" widget="percentage"/>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <font>Amounts Due</font>
+                                            </td>
+                                            <td>
+                                                $<field name="invoice_residual"/>
+                                            </td>
+                                            <td>
+                                                $<field name="bills_residual"/>
+                                            </td>
+                                            <td>#</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <group col="1">
+                                    <group col="1">
+                                        <!-- don't open the many2many lines unless click button -->
+                                        <field name="invoice_ids">
+                                            <tree string="Customer Invoices" editable="bottom" readonly="1">
+                                                <button type="object" name="open_move" string="Open" />
+                                                <field name="display_name"/>
+                                                <field name="partner_id"/>
+                                                <field name="amount_total"/>
+                                                <field name="amount_residual"/>
+                                                <field name="amount_total_in_usd_signed"/>
+                                                <field name="amount_residual_in_usd_signed"/>
+                                                <field name="state"/>
+                                                <field name="currency_id" column_invisible="1"/>
+                                                <field name="fapiao" optional="hide" />
+                                                <button type="object" name="print_invoice" string="Print" />
+                                            </tree>
+                                        </field>
+                                    </group>
+                                    <group col="1">
+                                        <field name="bill_ids">
+                                            <tree string="Vendor Bills" editable="bottom" readonly="1">
+                                                <button type="object" name="open_move" string="Open" />
+                                                <field name="display_name"/>
+                                                <field name="partner_id"/>
+                                                <field name="amount_total"/>
+                                                <field name="amount_residual"/>
+                                                <field name="amount_total_in_usd_signed"/>
+                                                <field name="amount_residual_in_usd_signed"/>
+                                                <field name="state"/>
+                                                <field name="fapiao" optional="hide" />
+                                                <field name="currency_id" column_invisible="1"/>
+                                                <button type="object" name="print_invoice" string="Print" />
+                                            </tree>
+                                        </field>
+                                    </group>
+                                    <group col="1">
+                                        <field name="ps_invoice_ids" readonly="1">
+                                            <tree string="PS Invoices" editable="bottom" readonly="1">
+                                                <button type="object" name="open_move" string="Open" />
+                                                <field name="display_name"/>
+                                                <field name="partner_id"/>
+                                                <field name="amount_total"/>
+                                                <field name="amount_residual"/>
+                                                <field name="amount_total_in_usd_signed"/>
+                                                <field name="amount_residual_in_usd_signed"/>
+                                                <field name="state"/>
+                                                <field name="currency_id" column_invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Documents">
+                                <group>
+                                    <field colspan="2" name="document_ids" nolabel="1" >
+                                        <tree string="Documents">
+                                            <field name="name"/>
+                                            <field name="document_type"/>
+                                            <field name="file" filename="name" />
+                                            <field name="to_send" />
+                                            <button name="action_to_send" type="object" string="Send on next mail" invisible="to_send" />
+                                        </tree>
+                                        <form string="Documents">
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="document_type" required="True" />
+                                                <field name="filename" invisible="1" />
+                                                <field name="file" filename="filename" widget="binary" />
+                                                <field name="to_send" />
+                                            </group>
+                                            <notebook>
+                                                <page string="Preview">
+                                                    <field name="is_pdf" />
+                                                    <field name="file" readonly="1" invisible="is_pdf" widget="image" />
+                                                    <field name="file" readonly="1" invisible="not is_pdf" widget="pdf_viewer" />
+                                                </page>
+                                            </notebook>
+                                        </form>
+                                    </field>
+                                </group>
+                            </page>
+                            <page string="Tracking">
+                                <group>
+                                <field name="automated_shipsgo_tracking" />
+                                <field name="current_shipsgo_status" readonly="1" invisible="not automated_shipsgo_tracking" />
+                                <field name="shipsgo_livemap_url" readonly="1" invisible="not automated_shipsgo_tracking" widget="url" />
+                                <button name="action_get_shipsgo_status" type="object" string="Update Shipsgo" invisible="not automated_shipsgo_tracking"  />
+                                </group>
+                                <field name="freight_log" nolabel="1" >
+                                    <tree string="House" editable="bottom">
+                                        <field name="step"/>
+                                        <field name="location"/>
+                                        <field name="description"/>
+                                        <field name="date"/>
+                                    </tree>
+                                </field>
+                                <field name="last_shipgso_data"  invisible="not automated_shipsgo_tracking" />
+                            </page>
+                            <page string="ICS2">
+                                <group>
+                                    <field name="ics2_type" />
+                                    <field name="ics2_mbl_number" />
+                                    <field name="ics2_number" />
+                                    <field name="ics2_date" />
+                                    <field name="ics2_upload_filename" invisible="1" />
+                                    <field name="ics2_upload" filename="ics2_upload_filename" />
+                                    <button name="process_ics2_file" type="object" string="Process ICS2 File" />
+                                    <button name="action_send_ics2_to_linktech" type="object" string="Send ICS2 to Linktech" />
+                                    <button name="action_send_ics2_amendment_to_linktech" type="object" string="Send ICS2 Amendment to Linktech" />
+                                    <button name="action_download_certificate_from_linktech" type="object" string="Download Certificate" />
+                                </group>
+                                <field name="ics2_line_ids" nolabel="1">
+                                    <tree string="ICS2" editable="bottom">
+                                        <field name="declarant_eori" />
+                                        <field name="carrier"/>
+                                        <field name="customs_office_of_first_entry"/>
+                                        <field name="place_of_receipt"/>
+                                        <field name="place_of_delivery"/>
+                                        <field name="mbl_number"/>
+                                        <field name="hbl_number"/>
+                                        <field name="vessel"/>
+                                        <field name="voyage"/>
+                                        <field name="container_number"/>
+                                        <field name="container_type"/>
+                                        <field name="marks"/>
+                                        <field name="commodity"/>
+                                        <field name="hscode"/>
+                                        <field name="quantity"/>
+                                        <field name="unit"/>
+                                        <field name="gw_kgs"/>
+                                        <field name="undg_code"/>
+                                        <field name="cus_code"/>
+                                        <field name="shipper_company"/>
+                                        <field name="shipper_address"/>
+                                        <field name="shipper_country"/>
+                                        <field name="shipper_city"/>
+                                        <field name="shipper_zip_code"/>
+                                        <field name="shipper_door_number"/>
+                                        <field name="consignee_company"/>
+                                        <field name="consignee_address"/>
+                                        <field name="consignee_country"/>
+                                        <field name="consignee_city"/>
+                                        <field name="consignee_zip_code"/>
+                                        <field name="consignee_door_number"/>
+                                        <field name="consignee_eori"/>
+                                        <field name="notify_company"/>
+                                        <field name="seller_company" column_invisible="parent.ics2_type in ['F14']" />
+                                        <field name="seller_address" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="seller_country" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="seller_city" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="seller_zip_code" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="seller_door_number" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="buyer_company" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="buyer_address" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="buyer_country" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="buyer_city" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="buyer_zip_code" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="buyer_door_number" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="buyer_eori" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="notify_company" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="notify_address" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="notify_country" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="notify_city" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="notify_zip_code" column_invisible="parent.ics2_type in ['F14']"/>
+                                        <field name="notify_door_number" column_invisible="parent.ics2_type in ['F14']"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="view_freight_operation_action">
+            <field name="name">Direct</field>
+            <field name="res_model">freight.operation</field>
+            <field name="limit">50</field>
+            <field name="view_mode">tree,kanban,pivot,form</field>
+            <field name="domain">[('operation','=','direct')]</field>
+            <field name="context">{'default_operation':'direct'}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                        Click to create a new port.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="view_freight_operation_house_action">
+            <field name="name">House</field>
+            <field name="res_model">freight.operation</field>
+            <field name="limit">50</field>
+            <field name="view_mode">tree,kanban,pivot,form</field>
+            <field name="domain">[('operation','=','house')]</field>
+            <field name="context">{'default_operation':'house'}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                        Click to create a new operation.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="view_freight_operation_master_action">
+            <field name="name">Master</field>
+            <field name="res_model">freight.operation</field>
+            <field name="limit">50</field>
+            <field name="view_mode">tree,kanban,pivot,form</field>
+            <field name="domain">[('operation','=','master')]</field>
+            <field name="context">{'default_operation':'master'}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                        Click to create a new operation.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="view_freight_operation_house_master_action">
+            <field name="name">House + Master</field>
+            <field name="res_model">freight.operation</field>
+            <field name="limit">50</field>
+            <field name="view_mode">tree,kanban,pivot,form</field>
+            <field name="domain">[('operation','=','house_master')]</field>
+            <field name="context">{'default_operation':'house_master'}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                        Click to create a new operation.
+                </p>
+            </field>
+        </record>
+
+        <!-- remove create from action -->
+        <record model="ir.actions.act_window" id="view_freight_operation_all_action">
+            <field name="name">All Shipments</field>
+            <field name="res_model">freight.operation</field>
+            <field name="limit">50</field>
+            <field name="view_mode">tree,kanban,pivot,form</field>
+            <field name="context">{'create': False}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                </p>
+            </field>
+        </record>
+
+        <menuitem name="All Shipments" parent="freight_operations" id="freight_all_operation" action="view_freight_operation_all_action" sequence="2"/>
+        <menuitem name="House" parent="freight_operations" id="freight_master_operation" action="view_freight_operation_house_action" sequence="3"/>
+        <menuitem name="Master" parent="freight_operations" id="freight_house_operation" action="view_freight_operation_master_action" sequence="4"/>
+        <menuitem name="House+Master" parent="freight_operations" id="freight_house_master_operation" action="view_freight_operation_house_master_action" sequence="5"/>
+        <menuitem name="Direct" parent="freight_operations" id="freight_direct_operation" action="view_freight_operation_action" sequence="6"/>
+    
+    </data>
+</odoo>

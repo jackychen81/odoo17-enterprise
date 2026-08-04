@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="freight_api_log_view_tree" model="ir.ui.view">
+            <field name="name">freight.api.log.tree</field>
+            <field name="model">freight.api.log</field>
+            <field name="arch" type="xml">
+                <tree string="API Logs" default_order="create_date desc">
+                    <field name="create_date" string="Date"/>
+                    <field name="credential_id"/>
+                    <field name="provider"/>
+                    <field name="operation_id" optional="show"/>
+                    <field name="method"/>
+                    <field name="endpoint" optional="hide"/>
+                    <field name="response_code"/>
+                    <field name="duration_ms" string="Duration (ms)" optional="show"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state == 'success'"
+                           decoration-danger="state == 'error'"
+                           decoration-warning="state == 'timeout'"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="freight_api_log_view_form" model="ir.ui.view">
+            <field name="name">freight.api.log.form</field>
+            <field name="model">freight.api.log</field>
+            <field name="arch" type="xml">
+                <form string="API Log" create="0" edit="0">
+                    <header>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group string="Request Info">
+                                <field name="credential_id"/>
+                                <field name="provider"/>
+                                <field name="operation_id"/>
+                                <field name="request_time"/>
+                                <field name="duration_ms"/>
+                            </group>
+                            <group string="HTTP Details">
+                                <field name="method"/>
+                                <field name="endpoint"/>
+                                <field name="response_code"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Request" name="request">
+                                <separator string="Headers"/>
+                                <field name="request_headers" options="{'mode': 'json'}"/>
+                                <separator string="Body"/>
+                                <field name="request_body" options="{'mode': 'json'}"/>
+                            </page>
+                            <page string="Response" name="response">
+                                <separator string="Headers"/>
+                                <field name="response_headers" options="{'mode': 'json'}"/>
+                                <separator string="Body"/>
+                                <field name="response_body" options="{'mode': 'json'}"/>
+                            </page>
+                            <page string="Error" name="error" invisible="state != 'error'">
+                                <group>
+                                    <field name="error_message" nolabel="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="freight_api_log_view_search" model="ir.ui.view">
+            <field name="name">freight.api.log.search</field>
+            <field name="model">freight.api.log</field>
+            <field name="arch" type="xml">
+                <search string="Search API Logs">
+                    <field name="credential_id"/>
+                    <field name="provider"/>
+                    <field name="operation_id"/>
+                    <field name="endpoint"/>
+                    <field name="response_code"/>
+                    <separator/>
+                    <filter name="success" string="Success" domain="[('state', '=', 'success')]"/>
+                    <filter name="error" string="Errors" domain="[('state', '=', 'error')]"/>
+                    <filter name="timeout" string="Timeouts" domain="[('state', '=', 'timeout')]"/>
+                    <separator/>
+                    <filter name="today" string="Today" domain="[('create_date', '>=', (context_today()).strftime('%%Y-%%m-%%d'))]"/>
+                    <filter name="last_7_days" string="Last 7 Days" domain="[('create_date', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%%Y-%%m-%%d'))]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="group_credential" string="Credential" context="{'group_by': 'credential_id'}"/>
+                        <filter name="group_provider" string="Provider" context="{'group_by': 'provider'}"/>
+                        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                        <filter name="group_date" string="Date" context="{'group_by': 'create_date:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="freight_api_log_action" model="ir.actions.act_window">
+            <field name="name">API Logs</field>
+            <field name="res_model">freight.api.log</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="freight_api_log_view_search"/>
+            <field name="context">{'search_default_today': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No API logs found
+                </p>
+                <p>
+                    API logs are automatically created when requests are made through the freight API providers.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

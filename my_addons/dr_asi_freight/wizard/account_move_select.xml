@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_move_select_form" model="ir.ui.view">
+        <field name="name">account.move.select.wizard.form</field>
+        <field name="model">account.move.select.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Charge PLan">
+                <sheet>
+                    <field name="id" invisible="1"/>
+                        <group>
+                            <field name="text_select" />
+                        </group>
+                </sheet>
+                <footer>
+                    <button string='Add Charge Plan' name="action_select_move" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="account_move_select_wizard_action" model="ir.actions.act_window">
+        <field name="name">Account Move Select</field>
+        <field name="res_model">account.move.select.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_move_select_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- add menu action under journal entrie menu item -->
+    <menuitem id="account_move_select_menu" name="Account Move Select" parent="account.menu_finance_entries_accounting_miscellaneous" action="account_move_select_wizard_action"/>
+</odoo>

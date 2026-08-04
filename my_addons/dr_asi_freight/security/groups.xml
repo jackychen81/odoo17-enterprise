@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record model="res.groups" id="freight_readonly">
+            <field name="name">Freight Readonly</field>
+        </record>
+        <record model="res.groups" id="freight_user">
+            <field name="name">Freight User</field>
+        </record>
+        <record model="res.groups" id="freight_manager">
+            <field name="name">Freight Manager</field>
+        </record>
+            <record model="res.groups" id="freight_finance_manager">
+            <field name="name">Freight Finance Manager</field>
+        </record>
+        <record model="res.groups" id="freight_technical_manager">
+            <field name="name">Freight Technical Manager</field>
+        </record>
+        <record model="res.groups" id="partner_submission_manager_approval">
+            <field name="name">Partner Submission: Manager Approval</field>
+        </record>
+        <record model="res.groups" id="partner_submission_finance_approval">
+            <field name="name">Partner Submission: Finance Approval</field>
+        </record>
+        <!-- add role for fapiao manager -->
+        <record model="res.groups" id="fapiao_manager">
+            <field name="name">Fapiao Manager</field>
+        </record>
+        <record model="res.groups" id="fapiao_manual_override">
+            <field name="name">Fapiao Manual Override</field>
+        </record>
+        <record model="res.groups" id="freight_payable_approval_reset">
+            <field name="name">Freight: Payable Approval Reset</field>
+        </record>
+    </data>
+</odoo>

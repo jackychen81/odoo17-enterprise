@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_personal_document_view_list" model="ir.ui.view">
+        <field name="name">hr.personal.document.list</field>
+        <field name="model">hr.personal.document</field>
+        <field name="arch" type="xml">
+            <tree string="Personal Documents">
+                <field name="name"/>
+                <field name="document_type"/>
+                <field name="expiry_date"/>
+                <field name="filename" invisible="1"/>
+                <field name="file" filename="filename" widget="binary"/>
+                <field name="notes"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="hr_personal_document_view_form" model="ir.ui.view">
+        <field name="name">hr.personal.document.form</field>
+        <field name="model">hr.personal.document</field>
+        <field name="arch" type="xml">
+            <form string="Personal Document">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="document_type"/>
+                            <field name="expiry_date"/>
+                        </group>
+                        <group>
+                            <field name="employee_id" groups="hr.group_hr_user"/>
+                            <field name="user_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="filename" invisible="1"/>
+                        <field name="file" filename="filename" widget="binary"/>
+                    </group>
+                    <group>
+                        <field name="notes" placeholder="Optional notes..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for employees: shows only their own documents -->
+    <record id="action_hr_personal_document_mine" model="ir.actions.act_window">
+        <field name="name">My Documents</field>
+        <field name="res_model">hr.personal.document</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+    </record>
+
+    <menuitem id="menu_hr_personal_document_mine"
+              name="My Documents"
+              parent="hr.menu_hr_root"
+              action="action_hr_personal_document_mine"
+              groups="base.group_user"
+              sequence="10"/>
+
+    <!-- Inherit hr.employee.public form: add "My Documents" tab visible only on own profile -->
+    <record id="hr_employee_public_view_form_inherit_documents" model="ir.ui.view">
+        <field name="name">hr.employee.public.form.inherit.documents</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="My Documents" name="personal_documents" invisible="user_id != uid">
+                    <field name="personal_document_ids" readonly="1">
+                        <tree string="My Documents" create="0" delete="0" edit="0">
+                            <field name="name"/>
+                            <field name="document_type"/>
+                            <field name="expiry_date"/>
+                            <field name="filename" invisible="1"/>
+                            <field name="file" filename="filename" widget="binary"/>
+                            <field name="notes"/>
+                        </tree>
+                    </field>
+                    <div class="o_field_widget mt-2">
+                        <button name="%(dr_asi_base.action_hr_personal_document_mine)d"
+                                type="action"
+                                string="Upload / Manage Documents"
+                                class="btn btn-primary"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action used by the HR smart button -->
+    <record id="action_hr_personal_document_employee" model="ir.actions.act_window">
+        <field name="name">Personal Documents</field>
+        <field name="res_model">hr.personal.document</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('employee_id', '=', active_id)]</field>
+        <field name="context">{'default_employee_id': active_id}</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- extend hr.view_employee_form -->
+
+    <record id="view_employee_form_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_id']" position="after">
+                <field name="country_code" invisible="1"/>
+                <field name="china_ethnicity" invisible="[('country_code', '!=', 'CN')]" />
+            </xpath>
+            
+            <xpath expr="//field[@name='bank_account_id']" position="attributes">
+                <attribute name="invisible">False</attribute>
+            </xpath>
+            
+            <xpath expr="//field[@name='bank_account_id']" position="after">
+                <field name="bank_account2_id" context="{'default_partner_id': work_contact_id}" options="{'no_quick_create': True}" readonly="not id"/>
+            </xpath>
+            <xpath expr="//field[@name='employee_type']" position="after">
+                <field name="official_hire_date" />
+                <field name="employee_contract_type" />
+                
+            </xpath>
+
+            <xpath expr="//field[@name='has_work_permit']" position="after">
+                <field name="taxpayer_identification_number" />
+                <field name="social_insurance_account" />
+                <field name="housing_fund_account" />
+                <field name="disability_card_number" />
+                <field name="disability_card_due_date" />
+                <field name="disability" />
+                <field name="disability_grade" />
+                <field name="work_related_injury" />
+            </xpath>
+
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page string="HR History" name="hr_history" groups="hr.group_hr_manager">
+                    <field name="hr_employee_data_history_ids">
+                        <tree editable="top">
+                            <field name="effective_date" />
+                            <field name="change_item" />
+                            <field name="before" />
+                            <field name="after" />
+                            <field name="remark" />
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+            
+            <!-- Smart button: HR only, shows document count and links to full list -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(dr_asi_base.action_hr_personal_document_employee)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-file-text-o"
+                        groups="hr.group_hr_user">
+                    <field name="personal_document_count"
+                           widget="statinfo"
+                           string="Documents"/>
+                </button>
+            </xpath>
+
+            <!-- Personal Documents tab: NO groups= so the employee can see it on their own profile.
+                 Row-level security is enforced by record rules on hr.personal.document. -->
+            <xpath expr="//page[@name='hr_history']" position="after">
+                <page string="Personal Documents" name="personal_documents">
+                    <field name="personal_document_ids"
+                           context="{'default_employee_id': id}">
+                        <tree string="Personal Documents">
+                            <field name="name"/>
+                            <field name="document_type"/>
+                            <field name="expiry_date"/>
+                            <field name="filename" invisible="1"/>
+                            <field name="file" filename="filename" widget="binary"/>
+                            <field name="notes"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+
+            <xpath expr="//field[@name='private_email']" position="before">
+                <field name="localized_home_address" />
+                <field name="localized_residence_address" />
+            </xpath>
+            
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="localized_name" placeholder="Localized Name" />
+            </xpath>
+            <xpath expr="//field[@name='job_id']/.." position="inside">
+                <field name="history_first_hire_date" />
+                <field name="work_seniority_first_date" />
+                <field name="work_seniority_adjustment" />
+                <field name="cost_center" />
+                <field name="user_integration_level" />
+                <field name="position_grade" />
+                <field name="position_category" />
+                <field name="probation_month" />
+                <field name="recruitment_channel" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- extend contract view with
+    cps = fields.Monetary(string='CPS', tracking=True, groups="hr.group_hr_manager")
+    sa = fields.Monetary(string='SA', tracking=True, groups="hr.group_hr_manager")
+    job_allowance = fields.Monetary(string='Job Allowance', tracking=True, groups="hr.group_hr_manager")
+    social_insurance = fields.Boolean(string='Social Insurance', tracking=True, groups="hr.group_hr_manager")
+    housing_fund = fields.Boolean(string='Housing Fund', tracking=True, groups="hr.group_hr_manager")
+    thirteen_pay = fields.Boolean(string='13Pay', tracking=True, groups="hr.group_hr_manager")
+    sales_commission_rule = fields.Boolean(string='Sales Commission Rule', tracking=True, groups="hr.group_hr_manager")
+    bonus = fields.Boolean(string='Bonus', tracking=True, groups="hr.group_hr_manager")
+    fringe_benefit_emi = fields.Monetary(string='Fringe Benefit - EMI', tracking=True, groups="hr.group_hr_manager")
+    fringe_benefit_phone = fields.Monetary(string='Fringe Benefit - Phone', tracking=True, groups="hr.group_hr_manager")
+    fringe_benefit_commuting = fields.Monetary(string='Fringe Benefit - Commuting', tracking=True, groups="hr.group_hr_manager")
+    fringe_benefit_rental = fields.Monetary(string='Fringe Benefit - Rental', tracking=True, groups="hr.group_hr_manager")
+    fringe_benefit_tuition = fields.Monetary(string='Fringe Benefit - Tuition', tracking=True, groups="hr.group_hr_manager")
+    fringe_benefit_flight = fields.Monetary(string='Fringe Benefit - Flight', tracking=True, groups="hr.group_hr_manager")
+
+    hr_contract.hr_contract_view_form
+    -->
+    <record id="view_contract_form_inherit" model="ir.ui.view">
+        <field name="name">hr.contract.form.inherit</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='wage']" position="after">
+                <label for="cps"/>
+                <div class="o_row mw-50" name="cps">
+                    <field name="cps" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3">/ month</div>
+                </div>
+                <label for="sa"/>
+                <div class="o_row mw-50" name="sa">
+                    <field name="sa" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3">/ month</div>
+                </div>
+                <label for="job_allowance"/>
+                <div class="o_row mw-50" name="job_allowance">
+                    <field name="job_allowance" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3">/ month</div>
+                </div>
+                <label for="social_insurance"/>
+                <div class="o_row mw-50" name="social_insurance">
+                    <field name="social_insurance" class="oe_inline" nolabel="1"/>
+                </div>
+                <label for="housing_fund"/>
+                <div class="o_row mw-50" name="housing_fund">
+                    <field name="housing_fund" class="oe_inline" nolabel="1"/>
+                </div>
+                <label for="thirteen_pay"/>
+                <div class="o_row mw-50" name="thirteen_pay">
+                    <field name="thirteen_pay" class="oe_inline" nolabel="1"/>
+                </div>
+                <label for="sales_commission_rule"/>
+                <div class="o_row mw-50" name="sales_commission_rule">
+                    <field name="sales_commission_rule" class="oe_inline" nolabel="1"/>
+                </div>
+                <label for="bonus"/>
+                <div class="o_row mw-50" name="bonus">
+                    <field name="bonus" class="oe_inline" nolabel="1"/>
+                </div>
+                <label for="fringe_benefit_emi"/>
+                <div class="o_row mw-50" name="fringe_benefit_emi">
+                    <field name="fringe_benefit_emi" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3">/ month</div>
+                </div>
+                <label for="fringe_benefit_phone"/>
+                <div class="o_row mw-50" name="fringe_benefit_phone">
+                    <field name="fringe_benefit_phone" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3">/ month</div>
+                </div>
+                <label for="fringe_benefit_commuting"/>
+                <div class="o_row mw-50" name="fringe_benefit_commuting">
+                    <field name="fringe_benefit_commuting" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3">/ month</div> 
+                </div>
+                <label for="fringe_benefit_rental"/>
+                <div class="o_row mw-50" name="fringe_benefit_rental">
+                    <field name="fringe_benefit_rental" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3">/ month</div>
+                </div>
+                <label for="fringe_benefit_tuition"/>
+                <div class="o_row mw-50" name="fringe_benefit_tuition">
+                    <field name="fringe_benefit_tuition" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3">/ semester</div>
+                </div>
+                <label for="fringe_benefit_flight"/>
+                <div class="o_row mw-50" name="fringe_benefit_flight">
+                    <field name="fringe_benefit_flight" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3">/ year</div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

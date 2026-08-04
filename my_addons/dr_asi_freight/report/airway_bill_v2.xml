@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_report_v2" model="report.paperformat">
+            <field name="name">Custom Paper</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+            <field name="page_height">338</field>
+            <field name="page_width">240</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">10.00</field>
+            <field name="margin_bottom">10.00</field>
+            <field name="margin_left">10.0</field>
+            <field name="margin_right">10.0</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">35</field>
+            <field name="dpi">125</field>
+        </record>
+
+        <record id="airway_bill_report_v2" model="ir.actions.report">
+            <field name="name">Airway Bill v2</field>
+            <field name="model">freight.operation</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">dr_asi_freight.airway_bill_v2</field>
+            <field name="report_file">dr_asi_freight.airway_bill_v2</field>
+            <field name="binding_model_id" ref="model_freight_operation"/>
+            <field name="paperformat_id" ref="dr_asi_freight.paperformat_report_v2"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="airway_bill_v2">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="dr_asi_freight.airway_bill_print" t-lang="'en_US'">
+                </t>
+            </t>  
+        </template>
+                   
+        <template id="airway_bill_print">
+            <t t-call="web.basic_layout" t-lang="'en_US'">
+                <link href="/dr_asi_freight/static/src/css/report_style.css" rel="stylesheet" type="text/css"/>
+                <style>
+                    .title {
+                        font-weight: bold;
+                        margin-bottom: 0px;
+                    }
+                    div, span, p, td, table, tr, tbody {
+                        color: #003A63;
+                        border-color: #003A63;
+                    }
+
+                    .data {
+                        color: black;
+                        text-transform: uppercase;
+                    }
+
+                    .original_stamp {
+                        
+                        background-image: url('/dr_asi_freight/static/images/original_stamp.png');
+                        background-position-y: 50px;
+                    }
+
+                    .copy_stamp {
+                        background-image: url('/dr_asi_freight/static/images/copy_stamp.png');
+                        background-position-y: 50px;
+                    }
+
+                    .draft_stamp {
+                        background-size: 1200px;
+                        background-image: url('/dr_asi_freight/static/images/draft_stamp.png');
+                    }
+                </style>
+                <div class="page" style="max-width: 1300px; margin: auto;" >
+                        <div class="oe_structure"/>
+                        <div class="row">
+                            <div class="col-6">
+                                <h2>MAWB NO:
+                                    <span class="data" t-field="doc.booking_mbl_number"/>
+                                </h2>
+                            </div>
+                            <div class="col-6" style="text-align: right">
+                                <h2>HAWB NO:
+                                    <span class="data" t-field="doc.booking_hbl_number"/>
+                                </h2>
+                            </div>
+                        </div>
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px;">
+                                <tr>
+                                    <td rowspan="1" class="box_boarder_50" style="padding-top: 0px; padding-bottom: 0px;">
+                                        <div class="title" style="padding: 0px;">Shippers Name and Address</div>
+                                        <div class="data" style="height: 65px; font-size: 12px; line-height: 12px;" t-field="doc.shipper_address" />
+                                    </td>
+                                    <td class="box_boarder_50">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                Not Negotiable
+                                                <br/>
+                                                <h3>Air Waybill</h3>
+                                                <br/>
+                                                Issued by
+                                            </div>
+                                            <div class="col-6">
+                                                <img t-if="doc.company_id.logo" t-attf-src="data:image/*;base64,{{doc.company_id.company_print_logo}}" style="max-width: 200px;"/>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- <tr>
+                                    <td class="box_boarder">
+                                        Copies 1, 2 and 3 of this Air Waybill are orginials and have the same validity.
+                                    </td>
+                                </tr> -->
+                            
+                            <tr>
+                                <td class="box_boarder_50" style="padding-top: 0px; height: 125px;">
+                                    <div class="title" style="padding: 0px;">Consignee's Name and Address</div>
+                                    <div class="data" style="height: 70px; font-size: 12px; line-height: 12px;" t-field="doc.consignee_address" />
+                                </td>
+                                <td class="box_boarder_50" style="font-size: 13px;">
+                                    It is agreed that the goods described herein are accepted good order and condition
+                                    (except as noted) for carriage SUBJECT TO THE CONDITIONS OF CONTRACT ON THE REVERSE
+                                    HEREOF. ALL GOODS MAY BE CARRIED BY ANY OTHER MEANS INCLUDING ROAD OR ANY OTHER
+                                    CARRIER UNLESS SPECIFIC CONTRARY INSTRUCTIONS ARE GIVEN HEREON BY THE SHIPPER, AND
+                                    SHIPPER AGREES THAT THE SHIPMENT MAY BE CARRIED VIA INTERMEDIATE STOPPING PLACES
+                                    WHICH THE CARRIER DEEMS APPROPRIATE. THE SHIPPER'S ATTENTION IS DRAWN TO THE NOTICE
+                                    CONCERNING CARRIER'S LIMITATION OF LIABILITY, Shipper may increase such limitation
+                                    of liability by declaring a higher value for carriage and paying a supplemental
+                                    charge if required.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="box_boarder_50" style="padding-top: 0px; height: 125px;" >
+                                    <div class="title" style="padding: 0px;">Also notify</div>
+                                    <div t-if="doc.notify_same_as_consignee" class="data" style="height: 70px; font-size: 12px; line-height: 12px;"><br/><br/>SAME AS CONSIGNEE</div>
+                                    <div t-else="" class="data" style="height: 70px; font-size: 12px; line-height: 12px;" t-field="doc.notify_address"><br/></div>
+                                </td>
+                                <td rowspan="2" class="box_boarder_50">
+                                    <div class="title">Accounting Information</div>
+                                    <div class="data" t-out="doc.requirements_payment_print" />
+                                    <div class="data" t-out="doc.requirements_payment_detail" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="box_boarder_50"  style="padding-top: 0px; padding-bottom: 0px;">
+                                    <div>Airport of Departure (Addr. of First Carrier) and Requested Routing</div>
+                                    <div class="data" t-field="doc.source_location_print" />
+                                </td>
+                            </tr>
+                        </table>
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px; text-align: center;">
+                            <tr>
+                                <tr>
+                                    <td rowspan="2" class="box_boarder">
+                                        <div class="title">To</div>
+                                        <div class="data" t-out="doc.port_of_transshipment_print" />
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <div class="title">By First Carrier (Routing and Destination)</div>
+                                        <div class="data" t-out="doc.airline_id.name" />
+                                    </td>
+                                    <td rowspan="2" colspan="2" class="box_boarder">
+                                        <div class="title">to</div>
+                                        <div class="data" t-field="doc.air_to_2.iata_code" />
+                                    </td>
+                                    <td rowspan="2" colspan="2" class="box_boarder">
+                                        <div class="title">by</div>
+                                        <div class="data" t-field="doc.air_by_2.code" />
+                                    </td>
+                                    <td rowspan="2" colspan="2" class="box_boarder">
+                                        <div class="title">to</div>
+                                        <div class="data" t-field="doc.air_to_3.iata_code" />
+                                    </td>
+                                    <td rowspan="2" colspan="2" class="box_boarder">
+                                        <div class="title">by</div>
+                                        <div class="data" t-field="doc.air_by_3.code" />
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <div class="title">Currency</div>
+                                        <div class="data" t-field="doc.air_currency_id" />
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <div class="title">CHGS Code</div>
+                                        <div class="data" t-field="doc.charge_code" />
+                                    </td>
+                                    <td colspan="2" class="box_boarder">WT/VAL</td>
+                                    <td colspan="2" class="box_boarder">Other</td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <div class="title">Declared Value for Carriage</div>
+                                        <div class="data" t-field="doc.declared_value_carriage" />
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <div class="title">Declared Value for Customs</div>
+                                        <div class="data" t-field="doc.declared_value_customs" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">
+                                        <div class="title">PPD</div>
+                                        <div class="data" t-if="doc.val_sel == 'PP'">PP</div>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <div class="title">COLL</div>
+                                        <div class="data" t-if="doc.val_sel == 'CC'">CC</div>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <div class="title">PPD</div>
+                                        <div class="data" t-if="doc.other_sel == 'PP'">PP</div>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <div class="title">COLL</div>
+                                        <div class="data" t-if="doc.other_sel == 'CC'">CC</div>
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px;">
+                            <tr>
+                                <tr>
+                                    <td rowspan="2" class="box_boarder">
+                                        <div class="title">Airport of Destination</div>
+                                        <div class="data">
+                                            <span class="data" t-out="doc.destination_location_print" />
+                                        </div>
+                                    </td>
+                                    <td colspan="2" class="box_boarder title" style="text-align: center">For Carrier Use
+                                        Only
+                                    </td>
+                                    <td rowspan="2" class="box_boarder">
+                                        <div class="title">Amount of Insurance</div>
+                                        <div class="data">
+                                            <span class="data" t-if="doc.insurance_goods_value" t-field="doc.insurance_goods_value" />
+                                            <span class="data" t-else="">NIL</span>
+                                        </div>
+                                    </td>
+                                    <td rowspan="2" class="box_boarder_50">INSURANCE- if carrier offers insurance, and
+                                        such insurance is requested in accordance with conditions on reverse thereof,
+                                        indicate amount to be insured in figures in box marked "Amount of Insurance".
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder">
+                                        <div class="title">Flight</div>
+                                        <div> 
+                                            <span class="data" t-field="doc.voyage_no" />
+                                        </div>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <div class="title">Date</div>
+                                        <div>
+                                            <!-- to uppercase -->
+                                            <span style="text-transform: uppercase;" class="data" t-field="doc.etd" t-options='{"widget": "date","format": "MMM-dd-yyyy"}' />
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px;">
+                            <tr>
+                                <tr>
+                                    <td class="box_boarder">
+                                        <div class="row">
+                                            <div class="col-3 title">
+                                                Handling Information
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="data" t-field="doc.logistic_agent_address" style="font-size: 12px; line-height: 12px; height: 90px;" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                (For U.S.A. use only) These commodities licensed by USA for ultimate
+                                                destination.........................................................
+                                                Diversion contrary to USA law prohibited.
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="box_boarder" style="width: 20%; text-align: left">
+                                        <div class="title">SCI</div>
+                                        <div class="data" t-field="doc.sci" />
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+
+                        <table t-attf-class="#{wizard and wizard.tableclass or ''} table table-condensed"
+                               style="border: 1px solid !important; margin-bottom: 0px; text-align: center;">
+                            <tr>
+                                <td class="box_boarder title">No. of Pieces RCP</td>
+                                <td class="box_boarder title">Gross Weight</td>
+                                <td class="box_boarder title">kg/lb</td>
+                                <td class="box_boarder title">Rate Class
+                                    <br/>Commodity Item No.
+                                </td>
+                                <td class="box_boarder title">Chargeable Weight</td>
+                                <td class="box_boarder title">Rate / Charge</td>
+                                <td class="box_boarder title">Total</td>
+                                <td class="box_boarder title">Nature and Quantity of Goods (incl. Dimensions or Volume)</td>
+                            </tr>
+                            <tr class="data">
+                                <td class="box_boarder" style="max-width: 150px; overflow: visible;">
+                                    <t t-if="doc.package_count">
+                                        <span class="data" t-out="round(doc.package_count)" /> <span class="data" t-field="doc.package_type" />
+                                    </t>
+                                    <br/><br/>
+                                    <div class="data" t-if="doc.shipping_mark_text" t-field='doc.shipping_mark_text_print' style="text-align: left; width: 600px; height: 400px;"></div>
+                                    <div class="data" t-else="" style="text-align: left; width: 600px; height: 400px;">&amp;nbsp;</div>
+                                </td>
+                                <td class="box_boarder">
+                                    <t t-if="doc.gross_weight">
+                                        <span class="data" t-field="doc.gross_weight" />
+                                    </t>
+                                </td>
+                                <td class="box_boarder">
+                                    <span class="data">KGS</span>
+                                </td>
+                                <td class="box_boarder">
+                                    <span class="data" t-field="doc.commodity_item_no"></span>
+                                </td>
+                                <td class="box_boarder">
+                                    <t t-if="round(doc.ar_chargeable_weight,2)">
+                                        <span class="data" t-out="round(doc.ar_chargeable_weight,2)"></span> <span>KGS</span>
+                                    </t>
+                                </td>
+                                <td class="box_boarder">
+                                    <span class="data" t-field="doc.rate_charge"></span>
+                                </td>
+                                <td class="box_boarder">
+                                    <span class="data" t-field="doc.air_total"></span>
+                                </td>
+                                <td class="box_boarder" rowspan="1" style="text-align: left;">
+                                    <div class="data" t-field="doc.commodities_en_text" style="height: 400px; width: 400px; overflow: hidden;">.</div>
+                                    <div>
+                                        <br/>
+                                        <t t-if="doc.volume">
+                                            <span>VOL: </span><span class="data" t-out="'{:.3f}'.format(doc.volume)" /> <span class="data">CBM</span>
+                                        </t>
+                                    </div>
+                                </td>
+                            </tr>
+<!--                             
+                            <tr>
+                                <td class="box_boarder" style="height: 200px; text-align: left; max-width: 150px; overflow: visible;">
+                                    <div class="data" t-field='doc.shipping_mark_text_print' style="width: 300px;" />
+                                </td>
+                                <td class="box_boarder" />
+                                <td class="box_boarder" />
+                                <td class="box_boarder" style="text-align: left; max-width: 100px; overflow: visible;">
+                                    <div class="data" t-field="doc.shipping_mark_text2_print"  style="width: 300px;" />
+                                </td>
+                                <td class="box_boarder" />
+                                <td class="box_boarder" />
+                                <td class="box_boarder" />
+                            </tr> -->
+                            
+                        </table>
+
+                        <table class="table table-condensed"
+                               style="border: 1px solid  !important; text-align: center;">
+                            <tr>
+                                <tr>
+                                    <td class="box_boarder" colspan="2">Prepaid</td>
+                                    <td class="box_boarder">Collect</td>
+                                    <td rowspan="3" class="box_boarder" style="width: 70%; text-align: left">
+                                        <div>Other Charges</div>
+                                        <div class="data" t-field="doc.other_charges" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder" colspan="3">Weight Charge</td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder" colspan="2">
+                                        <div class="data" t-field="doc.prepaid_weight_charge">&amp;nbsp;</div>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <div class="data" t-field="doc.collect_weight_charge">&amp;nbsp;</div>
+                                    </td>
+                                </tr>
+                            </tr>
+                            <tbody>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Valuation Charge</td>
+                                    <td rowspan="2" class="box_boarder"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">
+                                        <div class="data" t-field="doc.prepaid_valuation_charge">&amp;nbsp;</div>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <div class="data" t-field="doc.collect_valuation_charge">&amp;nbsp;</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Tax</td>
+                                    <td rowspan="2" class="box_boarder"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">
+                                        <div class="data" t-field="doc.prepaid_tax">&amp;nbsp;</div>
+                                    </td>
+                                    <td>
+                                        <div class="data" t-field="doc.collect_tax">&amp;nbsp;</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Total Other Charges Due Agent</td>
+                                    <td rowspan="4" class="box_boarder" style="width: 60%; text-align: Left">
+                                        Shipper certifies that the particulars on the face hereof are
+                                        correct and that insofar as any part of the consignment contains dangerous
+                                        goods, such part is properly described by name and is in proper condition for
+                                        carriage by air according to the applicable Dangerous Goods Regulations.
+                                        <p style="margin-bottom: 40px;"/>
+                                        <span></span>
+                                        <br/>
+                                        ..............................................................................
+                                        <br/>
+                                        Signature of Shipper or his Agent
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">
+                                        <div class="data" t-field="doc.prepaid_charge_due_agent">&amp;nbsp;</div>
+                                    </td>
+                                    <td>
+                                        <div class="data" t-field="doc.collect_charge_due_agent">&amp;nbsp;</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3" class="box_boarder">Total Other Charges Due Carrier</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">
+                                        <div class="data" t-field="doc.prepaid_charge_due_carrier">&amp;nbsp;</div>
+                                    </td>
+                                    <td>
+                                        <div class="data" t-field="doc.collect_charge_due_carrier">&amp;nbsp;</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">Total Prepaid</td>
+                                    <td class="box_boarder">Total Collect</td>
+                                    <td rowspan="4" class="box_boarder" style="width: 60%; text-align: bottom">
+                                        <div class="row">
+                                            <div class="col-9">
+                                                <span></span>
+                                                <br/>
+                                                ................................................................................
+                                            <br/>Executed on <span t-out="doc.etd" /> at <span t-out="doc.company_id.city_english and doc.company_id.city_english.upper() or ''" /> 
+                                                <p style="margin-bottom: 30px;"/>
+                                                <span></span>
+                                                <br/>
+                                                ................................................................................
+                                                <br/>Signature of Issuing Carrier or its Agent
+                                            </div>
+                                            <div class="col-3">
+                                                <br/><br/>
+                                                OP: <span t-out="doc.operation_user_id.name" />
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">
+                                        <div class="data" t-field="doc.total_prepaid">&amp;nbsp;</div>
+                                    </td>
+                                    <td>
+                                        <div class="data" t-field="doc.total_collect">&amp;nbsp;</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">Currency Conversion Rates</td>
+                                    <td class="box_boarder">CC Charges in Dest. Currency</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="width: 20%;">
+                                        <div class="data" t-field="doc.currency_conversion_rate">&amp;nbsp;</div>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <div class="data" t-field="doc.currency_conversion_charge">&amp;nbsp;</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" rowspan="2" class="box_boarder">For Carrier's Use only at
+                                        Destination
+                                    </td>
+                                    <td class="box_boarder" style="width: 20%;">Charges at Destination</td>
+                                    <td class="box_boarder">Total Collect Charges</td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder" style="width: 20%;">
+                                        <div class="data" t-field="doc.charge_destination">&amp;nbsp;</div>
+                                    </td>
+                                    <td class="box_boarder">
+                                        <div class="data" t-field="doc.total_collect_charge">&amp;nbsp;</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table class="table table-condensed" style="border: none; line-height: 1.2; page-break-before:always;">
+                            <tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">
+                                        <p style="font-weight: bold; text-align: center;">
+                                            NOTICE CONCERNING CARRIER'S LIMITATION OF LIABILITY
+                                        </p>
+                                        IF THE CARRIAGE INVOLVES AN ULTIMATEDESTINATION OR STOP IN A COUNTRY OTHER THAN
+                                        THE COUNTRY OF DEPARTURE, THE WARSAW CONVENTION MAY BE APPLICABLE AND THE
+                                        CONVENTION GOVERNS AND IN MOST CASES LIMITS THE LIABILITY OF THE CARRIER IN
+                                        RESPECT OF LOSS, DAMAGE OR DELAY TO CARGO TO 250 FRENCH GOLD FRANCS PER
+                                        KILOGRAMME, UNLESS
+                                        A HIGHER VALUE IS DECLARED IN ADVANCE BY THE SHIPPER AND A SUPPLEMENTARY CHARGE
+                                        PAID IF REQUIRED.<br/>THE LIABILITY LIMIT OF 250 FRENCH GOLD FRANCS PER
+                                        KILOGRAMME IS APPROXIMATELY USD 20.00 PER KILOGRAMME ON THE BASIS OF USD 42.22
+                                        PER OUNCE OF GOLD.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder" style="font-weight: bold; text-align: center;">
+                                        CONDITIONS OF CONTRACT
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="box_boarder_50" style="text-align: justify;">1. As used in this contract
+                                        "Carrier" means all air carriers that carry or
+                                        undertake to carry the goods hereunder or perform any other services incidental
+                                        to such air carriage, tot "Warsaw Convention" means the Convention for the
+                                        Unification of certain Rules relating to International Carriage by Air, signed
+                                        at Warsaw, 12 October 1929, or that Convention as amended at The Hague, 28
+                                        September 1955, which ever may be applicable, and "Frenchgold francs" means
+                                        france consisting of 65, 1/2 milligrams of gold with a fineness of nine hundred
+                                        thousandths.<br/>2. 2.1 Carriage hereunder is subject to the rules relating to
+                                        liability established by the Warsaw Convention unless such carriage is not
+                                        "international carriage" as defined by that Convention.
+                                        <br/>
+                                        2.2 To the extent not in conflict with the foregoing, carriage hereunder and
+                                        other services performed by each carrier are subject to:
+                                        <br/>
+                                        2.2.1 applicable laws (including national laws implementing the Convention),
+                                        government regulations, orders and requirements;
+                                        <br/>
+                                        2.2.2 provisions herein set forth, and
+                                        <br/>
+                                        2.2.3 applicable tariffs, rules, conditions of carriage, regulations and
+                                        timetables (but not the times of departure and arrival therein) of such carrier,
+                                        which are made part hereof and which may be inspected at any of its offices and
+                                        at airports from which it operates regular services. In transportation between a
+                                        edar place in the United States or Canada and any place outside thereof the
+                                        applicable tariffs are the tariffs in force in those countries.<br/>3. The first
+                                        carrier's name may be abbreviated on the face hereof, the full name and its
+                                        abbreviation being set forth in such carrier's tariffs, conditions of carriage,
+                                        regulations and timetables. The first carrier's address is the airport of
+                                        departure shown on the face hereof. The agreed stopping places (which may be
+                                        altered by carrier in case of necessity) are those places, except the place of
+                                        departure and the place of destination, set forth on the face hereof or shown in
+                                        carrier's timetables as scheduled stopping places for the foute. Carriage to be
+                                        performed hereunder by several successive carriers is regarded as a single
+                                        operation.4. Except as otherwise provided in carrier's tariffs or conditions of
+                                        carriage, in carriage to which the Warsaw Convention does not apply carriers'
+                                        liability shall not exceed USD 20.00 or the equivalent per kilogramme of goods
+                                        lost, damaged or delayed, unless a higher value is declared by the shipper and a
+                                        supplementary charge paid.<br/>5. If the sum entered on the face of the air
+                                        waybill as 'Declared Value for Carriage! represents an amount in excess of the
+                                        applicable limits of liability referred to in the above Notice and in these
+                                        Conditions and if the shipper has paid any supplementary charge that may be
+                                        required by the carrier's tariffs, conditions of carriage or regulations, this
+                                        shall constitute a special declaration of value and in this case carrier's limit
+                                        of liability shall be the sum so declared. Payment of claims shall be subject to
+                                        proof of actual damages suffered.<br/>6. In cases of loss, damage or delay of
+                                        part of the consignment, the weight to be taken into account in determining
+                                        carrier's limit of liability shall be only the weight of the package or packages
+                                        concerned.<br/>Note:<br/>Notwithstanding any other provision, for foreign air
+                                        transportation as defined in the U. S. Federal Aviation Act as amended, in case
+                                        of loss or damage or delay of a shipment or part thereof, the weight to be used
+                                        in determining the carrier's limit of liability shall be the weight which is
+                                        used (or a pro rata share in the case of a part shipment loss damage or delay)
+                                        to determine the transportation charge for such shipment.<br/>7. Any exclusion
+                                        or limitation of liability applicable to carrier shall apply to and be for the
+                                        benefit of carrier's agents, servants and representatives and any person whose
+                                        aircraft is used by carrier for carriage and its agents, servants and
+                                        representatives. For purpose of this provision carrier acts herein as agent for
+                                        all such persons.<br/>8. 8.1 Carrier undertakes to complete the carriage
+                                        hereunder with reasonable dispatch. Carrier may use alternate carriers or
+                                        aircraft and may without notice and with due regard to the interests of the
+                                        shipper use other means of transportation. Carrier is authorized by shipper to
+                                        select the routing and all intermediate stopping places that it deems
+                                        appropritate or to change or deviate from the routing shown on the face hereof.
+                                        This Sub- paragraph is not applicable to/from USA.
+                                        <br/>
+                                    </td>
+                                    <td class="box_boarder_50" style="text-align: justify;">8.2 Carrier undertakes
+                                        to complete the carriage hereunder with reasonable
+                                        dispatch. Except within USA where carrier tariffs will apply, carrier may use
+                                        alternate carriers or aircraft and may without notice and with due regard to the
+                                        interests of the shipper use other means of transportation. Carrier is
+                                        authorized by shipper to<br/>select the routing and all intermediate stopping
+                                        places that it deems appropriate PA or to change or deviate from the routing
+                                        shown on the face hereof. This Sub - paragraph is applicable only to/from USA.
+                                        <br/>9. Subject to the conditions herein, the carrier shall be liable for the
+                                        goods during the period they are in its charge or the charge of its agent.
+                                        <br/>
+                                        10. 10.1 Except when the carrier has extended credit to the consignee without
+                                        the written consent of the shipper, the shipper guarantees payment of all
+                                        charges for carriage due in accordance with carrier's fariffs, conditions of
+                                        caaiage and related regulations, applicable laws (including national laws
+                                        implementing the Convention), government regulations, orders and requirements.
+                                        <br/>10.2 When no part of the consignment is
+                                        delivered, a claim with respect to such consignment will be entertained even
+                                        though transportation charges thereon are unpaid.<br/>11. Notice of arrival of
+                                        goods will be given promptly to the consignee or to the person indicated on the
+                                        face hereof as the person to be notified. On arrival of the goods at the place
+                                        of destination, subject to the acceptance of other instructions from the shipper
+                                        prior to arrival of the goods at the place of destination, delivery will be made
+                                        to, or in accordance with the instructions of the cosignee. If the consignee
+                                        declines to accept the goods or cannot be communicated with, disposition will be
+                                        in accordance with instructions of the shipper.<br/>12. 12.1 The person entitied
+                                        to delivery must make a complaint to the carrier in writing<br/>in the case:
+                                        <br/>12.1.1 of visible damage to the goods,
+                                        immediately after discovery of the damage and at the latest within fourteen (14)
+                                        days from receipt of the goods;<br/>12.1.2
+                                        of other damage to the goods, within foruteen (14) days from the date of receipt
+                                        of the goods;<br/>12.1.3 of delay, within
+                                        twenty-one (21) days of the date the goods are placed at his disposal; and
+                                        <br/>
+                                        12.1.4
+                                        of non-delivery of the goods, within one hundred and twenty (120) days from the
+                                        date of the issue of the air waybill.<br/>12.2
+                                        For the purpose of 12.1 complaint in writing may be made to the carrier whose
+                                        air waybill was used, or to the first carrier or to the last carrier or to the
+                                        carrier who performed the transportation during which the loss, damage or delay
+                                        took place.<br/>12.3 Any rights to damages
+                                        against carrier shall be extinguished unless an action is brought within two
+                                        years from the date of arrival at the destination, or from the date on which the
+                                        aircraft ought to have arrived, or from the date on which the transportation
+                                        stopped.<br/>13. The shipper shall comply with all applicable laws and
+                                        government regulations of any country to, from, through or over which the goods
+                                        may be carried, including those relating to the packing, carriage or delivery of
+                                        the goods, and shall furnish such information and attach such documents to this
+                                        air waybill as may be necessary to comply with such laws and regulations.
+                                        Carrier is not liable to the shipper for loss or expense due to the shipper's
+                                        failure to comply with this provision.<br/>14. No agent servant or
+                                        representative of Carrier has authority to after, modify or waive any provisions
+                                        of this contract.<br/>15. If carrier offers insurance and such insurance is
+                                        requested, and if the appropriate premium is paid and the fact recorded on the
+                                        face hereof, the goods covered by this air waybill are insured under an open
+                                        policy for the amount requested as set out on the face hereof (recovery being
+                                        limited to the actual value of goods lost or damaged provided that such amount
+                                        does not exceed the insured value), The insurance is subject to the terms,
+                                        conditions and coverage (from which certain risks are excluded) of the open
+                                        policy, which is available for inspection at an office of the issuing carrier by
+                                        the interested party. Claims under such policy must be reported immediately to
+                                        an office of carrier.
+                                        <br/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="box_boarder">Carrier maintains cargo liability insurance to
+                                        protect ifself against claims for which it is legally liable.<br/>NOTE
+                                        <br/>
+                                        <br/>WHEN USED AS AN AIR
+                                        WAYBILL ISSUED BY A FORWARDER IN A CAPATITY AS CONTRACTING CARRIER FOR AIR
+                                        TRANSPORTATION IT SHALL BE AGREED, THAT TRANSPORTATION TO THE AIRPORT OF
+                                        DEPARTURE (AS SHOWN ON THE FACE HEREOF) DOES NOT CONSTITUTE PART OF THIS
+                                        CONTRACT OF AIR CARRIAGE, AS FAR AS THE ISSUER OF THIS AIR WAYBILL TAKES OVER
+                                        THE ARRANGEMENT OR PERFORMANCE OF SUCH SERVICES. THIS IF BONE UNDER A SEPARATE
+                                        CONTRACT WHICH IS SUBJECT TO THE APPLICABLE CONDITIONS OF NATIONAL FORWARDERS
+                                        ASSOCIATIONS ONLY: WHERE SUCH CONDITIONS DO NOT EXIST, COMPANY'S CONDITIONS AND
+                                        THE RESPECTIVE NATIONAL AIR TRANSPORT LEGISLATION APPLY."
+                                    </td>
+                                </tr>
+                            </tr>
+                        </table>
+                </div>
+            </t>
+        </template>
+    </data>
+</odoo>

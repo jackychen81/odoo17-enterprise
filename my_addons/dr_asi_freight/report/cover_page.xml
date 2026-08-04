@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- new report like invoice apply to freight.operation model and bind to form/tree -->
+    <template id="cover_page_charge">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.company_id.partner_id.lang"/>
+                <t t-call="dr_asi_freight.cover_page_charge_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="cover_page_charge_document">
+        <t t-call="web.internal_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="freight_operation_id" t-value="o.with_context(lang=lang)"/>
+
+            <h3 style="text-align: center;">CHARGE COVER PAGE</h3>
+            
+            <t t-call="dr_asi_freight.operation_shipment_info" />
+
+            <t t-set="charge_ids" t-value="(freight_operation_id.ap_ids + freight_operation_id.ar_ids)"/>
+
+            <div class="row mb-1 mt-1">
+                <div class="col-12">
+                    <br/>
+                    <table style="width: 100%" t-if="freight_operation_id" class="table table-borderless">
+                        <tr>
+                            <td colspan="3">
+                                <u>Charge Information</u>
+                                <br/>
+                            </td>
+                        </tr>
+                        <tr style="background-color: #f0f0f0">
+                            <td style="width: 15%">
+                                <span>Charge Name</span>
+                            </td>
+                            <td style="width: 15%">
+                                <span>Partner Name</span>
+                            </td>
+                            <td style="width: 15%">
+                                <span>Amount in Currency</span>
+                            </td>
+                            <td style="width: 15%">
+                                <span>Amount in USD</span>
+                            </td>
+                        </tr>
+                        <t t-foreach="charge_ids.sorted(lambda charge: charge.direction).sorted(lambda charge: charge.product_id.id)" t-as="charge">
+                            <t t-set="sign" t-value='charge.direction == "in" and 1 or -1'/>
+                            <tr>
+                                <td>
+                                    <span t-field="charge.description"/>
+                                </td>
+                                <td>
+                                    <span t-field="charge.partner_id.name"/>
+                                </td>
+                                <td>
+                                    <span t-field="charge.amount_currency_id.name"/> <span t-out="round(charge.price_total * sign,2)"/> 
+                                </td>
+                                <td>
+                                    USD <span t-out="round(charge.price_total_usd * sign,2)"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+
+                    <t t-if="o.operation == 'master'">
+                            <div>
+                                <div><u>Conso Job Summary</u></div>
+                                <table width="100%" class="table">
+                                    <tr>
+                                        <th style="padding:10px;"></th>
+                                        <th style="padding:10px;">Customer Invoices(Receivables)</th>
+                                        <th style="padding:10px;">Vendor Bills(Payables)</th>
+                                        <th style="padding:10px;">Margin</th>
+                                        <th style="padding:10px;">Margin Ratio</th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <font>Charges</font>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_total_charge_receivable"/>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_total_charge_payable"/>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_charge_margin"/>
+                                        </td>
+                                        <td>
+                                            <span t-out="round(o.master_charge_margin_ratio * 100,2)" />%
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <font>Invoices / Bills</font>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_total_invoiced"/>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_total_bills"/>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_margin"/>
+                                        </td>
+                                        <td>
+                                            <span t-out="round(o.master_margin_ratio * 100, 2)" />%
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+                        
+                    <div>
+                            <div><u>Job Summary</u></div>
+                            <table width="100%" class="table">
+                                <tr>
+                                    <th style="padding:10px;"></th>
+                                    <th style="padding:10px;">Customer Invoices(Receivables)</th>
+                                    <th style="padding:10px;">Vendor Bills(Payables)</th>
+                                    <th style="padding:10px;">Margin</th>
+                                    <th style="padding:10px;">Margin Ratio</th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <font>Charges</font>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.total_charge_receivable"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.total_charge_payable"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.charge_margin"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="round(o.charge_margin_ratio * 100,2)" />%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <font>Invoices / Bills</font>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.total_invoiced"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.total_bills"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.margin"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="round(o.margin_ratio * 100, 2)" />%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <font>Actual Payments</font>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.invoice_paid_amount"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.bills_paid_amount"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.actual_margin"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="round(o.actual_margin_ratio * 100, 2)" />%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <font>Amounts Due</font>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.invoice_residual"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.bills_residual"/>
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </table>
+                        </div>
+                    <br/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <record id="cover_page_report_charge" model="ir.actions.report">
+        <field name="name">Cover Page Charge</field>
+        <field name="model">freight.operation</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">dr_asi_freight.cover_page_charge</field>
+        <field name="report_file">dr_asi_freight.cover_page_charge</field>
+        <field name="binding_model_id" ref="model_freight_operation"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+
+
+    <template id="cover_page_account">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.company_id.partner_id.lang"/>
+                <t t-call="dr_asi_freight.cover_page_account_document" t-lang="lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="cover_page_account_document">
+       <t t-call="web.internal_layout">
+            <t t-set="o" t-value="o.with_context(lang=lang)"/>
+            <t t-set="freight_operation_id" t-value="o.with_context(lang=lang)"/>
+
+            <h3 style="text-align: center;">JOB COVER PAGE</h3>
+
+            <t t-call="dr_asi_freight.operation_shipment_info" />
+
+            <div>
+
+                <h3>REVENUE</h3>
+
+                <t t-if="o.operation == 'master'" t-set="invoice_ids" t-value="o.invoice_ids + o.house_bill_ids.invoice_ids"/>
+                <t t-else=" " t-set="invoice_ids" t-value="o.invoice_ids"/>
+
+                <div class="row">
+                    <div class="col-12">
+                        <table style="width: 100%" class="table table-borderless">
+                            <tr style="background-color: #f0f0f0">
+                                <td style="width: 15%">
+                                    <span>Invoice No</span>
+                                </td>
+                                <td style="width: 15%">
+                                    <span>Issue Date</span>
+                                </td>
+                                <td style="width: 30%">
+                                    <span>Customer Name</span>
+                                </td>
+                                <td style="width: 20%">
+                                    <span>Amount in Currency</span>
+                                </td>
+                                <td style="width: 20%">
+                                    <!-- <span>Amount in Company Currency</span> -->
+                                    <span>Amount in USD</span>
+                                </td>
+                            </tr>
+                            <t t-set="total_invoice_company_currency" t-value="0"/>
+                            <t t-set="total_invoice_usd" t-value="0"/>
+                            <t t-foreach="invoice_ids" t-as="invoice">
+                                <t t-set="total_invoice_company_currency" t-value="total_invoice_company_currency + invoice.amount_total_signed"/>
+                                <t t-set="total_invoice_usd" t-value="total_invoice_usd + invoice.amount_total_in_usd_signed"/>
+                                <tr>
+                                   
+                                    <td>
+                                        <span t-field="invoice.name"/>
+                                    </td>
+                                    
+                                    <td>
+                                        <span t-field="invoice.date"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="invoice.partner_id.name"/>
+                                        <t t-if="invoice.freight_operation_id.booking_hbl_number">
+                                            <br/> <span>HBL: </span> <span t-field="invoice.freight_operation_id.booking_hbl_number"/>
+                                        </t>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="invoice.amount_total"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="invoice.amount_total_in_usd_signed"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr style="border-top: 1px solid #000" colspan="4">
+                                <td colspan="4" style="text-align: right">
+                                    <!-- <span>Amount in Company Currency</span> -->
+                                    <span>Amount in USD</span>
+                                </td>
+                                <td>
+                                    <!-- <span t-out="o.company_id.currency_id.symbol"/> <span t-out="total_invoice_company_currency"/> -->
+                                    $ <span t-out="total_invoice_usd"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <h3>COSTS</h3>
+
+                <t t-if="o.operation == 'master'" t-set="bill_ids" t-value="o.bill_ids + o.house_bill_ids.bill_ids"/>
+                <t t-else=" " t-set="bill_ids" t-value="o.bill_ids"/>
+
+                <div class="row">
+                    <div class="col-12">
+                        <table style="width: 100%" class="table table-borderless">
+                            <tr style="background-color: #f0f0f0">
+                                <td style="width: 15%">
+                                    <span>Bill No</span>
+                                </td>
+                                <td style="width: 15%">
+                                    <span>Issue Date</span>
+                                </td>
+                                <td style="width: 30%">
+                                    <span>Contractor Name</span>
+                                </td>
+                                <td style="width: 20%">
+                                    <span>Amount in Currency</span>
+                                </td>
+                                <td style="width: 20%">
+                                    <!-- <span>Amount in Company Currency</span> -->
+                                    <span>Amount in USD</span>
+                                </td>
+                            </tr>
+                            <t t-set="total_bill_company_currency" t-value="0"/>
+                            <t t-set="total_bill_usd" t-value="0"/>
+                            <t t-foreach="bill_ids" t-as="bill">
+                                <t t-set="total_bill_company_currency" t-value="total_bill_company_currency + bill.amount_total_signed"/>
+                                <t t-set="total_bill_usd" t-value="total_bill_usd + bill.amount_total_in_usd_signed"/>
+                                <tr>
+                                   
+                                    <td>
+                                        <span t-field="bill.name"/>
+                                    </td>
+                                    
+                                    <td>
+                                        <span t-field="bill.date"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="bill.partner_id.name"/> <br/>
+                                    </td>
+                                    <td>
+                                        <span t-field="bill.amount_total"/>
+                                    </td>
+                                    <td>
+                                        <!-- <span t-field="bill.amount_total_signed"/> -->
+                                        <span t-field="bill.amount_total_in_usd_signed"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            
+                            <tr style="border-top: 1px solid #000" colspan="4">
+                                <td colspan="4" style="text-align: right">
+                                    <!-- <span>Amount in Company Currency</span> -->
+                                    <span>Amount in USD</span>
+                                </td>
+                                <td>
+                                    <!-- <span t-out="o.company_id.currency_id.symbol"/> <span t-out="total_bill_company_currency"/> -->
+                                    $ <span t-out="total_bill_usd"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <t t-if="o.operation == 'master'">
+                            <div>
+                                <div><u>Conso Job Summary</u></div>
+                                <table width="100%" class="table">
+                                    <tr>
+                                        <th style="padding:10px;"></th>
+                                        <th style="padding:10px;">Customer Invoices(Receivables)</th>
+                                        <th style="padding:10px;">Vendor Bills(Payables)</th>
+                                        <th style="padding:10px;">Margin</th>
+                                        <th style="padding:10px;">Margin Ratio</th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <font>Charges</font>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_total_charge_receivable"/>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_total_charge_payable"/>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_charge_margin"/>
+                                        </td>
+                                        <td>
+                                            <span t-out="round(o.master_charge_margin_ratio * 100,2)" />%
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <font>Invoices / Bills</font>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_total_invoiced"/>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_total_bills"/>
+                                        </td>
+                                        <td>
+                                            $<span t-field="o.master_margin"/>
+                                        </td>
+                                        <td>
+                                            <span t-out="round(o.master_margin_ratio * 100, 2)" />%
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </t>
+
+                        <div>
+                            <div><u>Job Summary</u></div>
+                            <table width="100%" class="table">
+                                <tr>
+                                    <th style="padding:10px;"></th>
+                                    <th style="padding:10px;">Customer Invoices(Receivables)</th>
+                                    <th style="padding:10px;">Vendor Bills(Payables)</th>
+                                    <th style="padding:10px;">Margin</th>
+                                    <th style="padding:10px;">Margin Ratio</th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <font>Charges</font>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.total_charge_receivable"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.total_charge_payable"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.charge_margin"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="round(o.charge_margin_ratio * 100,2)" />%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <font>Invoices / Bills</font>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.total_invoiced"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.total_bills"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.margin"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="round(o.margin_ratio * 100, 2)" />%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <font>Actual Payments</font>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.invoice_paid_amount"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.bills_paid_amount"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.actual_margin"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="round(o.actual_margin_ratio * 100, 2)" />%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <font>Amounts Due</font>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.invoice_residual"/>
+                                    </td>
+                                    <td>
+                                        $<span t-field="o.bills_residual"/>
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- add (not a table)
+                        GROSS PROFIT [12,208.00 - 8,661.70]:  3,546.30
+                        Actual G.P. % : 29.05%
+                        JOB REMARK: -->
+                        <!-- <div>
+                            <span>GROSS PROFIT [</span>
+                            <span t-out="total_invoice_company_currency"/>
+                            <span> - </span>
+                            <span t-out="total_bill_company_currency"/>
+                            <span>]: </span>
+                            <span t-out="total_invoice_company_currency - total_bill_company_currency"/>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <record id="cover_page_report_accounte" model="ir.actions.report">
+        <field name="name">Cover Page Invoice/Bill</field>
+        <field name="model">freight.operation</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">dr_asi_freight.cover_page_account</field>
+        <field name="report_file">dr_asi_freight.cover_page_account</field>
+        <field name="binding_model_id" ref="model_freight_operation"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="operation_shipment_info">
+        <t t-set="operation_id" t-value="o"/>
+        <div class="row mb-1 mt-1">
+            <div class="col-12">
+            <br/>
+            <table style="width: 100%" t-if="operation_id" class="table table-borderless">
+                <tr>
+                    <td colspan="6">
+                        <u>Shipment Information</u>
+                        <br/>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 11%">
+                        <span t-if="operation_id.transport == 'air'">MAWB:</span>
+                        <span t-else="">MBL:</span>
+                    </td>
+                    <td style="width: 20%">
+                        <span t-field="operation_id.booking_mbl_number"/>
+                    </td>
+                    <td>
+                        <span t-if="operation_id.transport == 'air'">HAWB:</span>
+                        <span t-else="">HBL:</span>
+                    </td>
+                    <td>
+                        <span t-field="operation_id.booking_hbl_number"/>
+                    </td>
+
+                    <t t-if="operation_id.file_number">
+                        <td style="width: 10%">
+                            <span>FILE NO:</span>
+                        </td>
+                        <td>
+                            <span t-field="operation_id.file_number" />
+                        </td>
+                    </t>
+                    <t t-else="">
+                        <td style="width: 10%">
+                            <span>JOB NO:</span>
+                        </td>
+                        <td>
+                            <span t-field="operation_id.name"/>
+                        </td>
+                    </t>
+                </tr>
+                <tr>
+                    <td>
+                        <span>QUANTITY:</span>
+                    </td>
+                    <td>
+                        <span t-field="operation_id.package_count"/> <span t-field="operation_id.package_type.name"/>
+                    </td>
+                    <td>
+                        <div t-if="operation_id.transport == 'air'">
+                            <div><span>G.W.:</span></div>
+                            <div><span>C.W.:</span></div>
+                        </div>
+                        <div t-else="">
+                            <div>WEIGHT:</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div t-if="operation_id.transport == 'air'">
+                            <div><span t-field="operation_id.gross_weight"/> KG</div>
+                            <div><span t-field="operation_id.ar_chargeable_weight"/> KG</div>
+                        </div>
+                        <div t-else="">
+                            <div><span t-field="operation_id.gross_weight"/> KG</div>
+                        </div>
+                    </td>
+                    <td style="width: 13%">
+                        <span>VOLUME:</span>
+                    </td>
+                    <td style="width: 20%">
+                        <span t-field="operation_id.volume"/> CBM
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span>DEPARTURE:</span>
+                    </td>
+                    <td>
+                        <span t-field="operation_id.source_location_print"/>
+                    </td>
+                    <td>
+                        <span>DESTINATION:</span>
+                    </td>
+                    <td>
+                        <span t-field="operation_id.destination_location_print" />
+                    </td>
+                    
+                    <td>
+                        <div>ETD:</div>
+                        <div>ATD:</div>
+                    </td>
+                    <td>
+                        <div t-field="operation_id.etd"/>
+                        <div t-field="operation_id.atd"/>
+                    </td>
+                </tr>
+                <tr t-if="operation_id.transport != 'air'">
+                    <td>
+                        <span>Ship Mode:</span>
+                    </td>
+                    <td>
+                        <span t-if="operation_id.requirements_terms_selection" t-out="dict(operation_id.fields_get(allfields=['requirements_terms_selection'])['requirements_terms_selection']['selection'])[operation_id.requirements_terms_selection]" />
+                    </td>
+                    <td>
+                        <span t-if="operation_id.transport != 'air'">Ctnr No.:</span>
+                    </td>
+                    <td colspan="3">
+                        <div t-if="operation_id.transport != 'air'" t-field="operation_id.container_list_invoice"/>
+                    </td>
+                </tr>
+            </table>
+            <br/>
+            </div>
+        </div>
+    </template>
+
+</odoo>

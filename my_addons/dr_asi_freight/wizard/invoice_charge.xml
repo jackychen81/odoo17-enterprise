@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="invoice_charge_form" model="ir.ui.view">
+            <field name="name">invoice.charge.wizard.form</field>
+            <field name="model">invoice.charge.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Invoice Charge">
+                    <sheet>
+                        <field name="id" invisible="1"/>
+                            <group>
+                                <field name="operation_id" readonly="True" force_write="True" />
+                                <field name="company_id" readonly="True" force_write="True" />
+                                <field name="direction" readonly="True" force_write="True" />
+                                <!-- Add salesperson field -->
+                                <field name="salesperson_id" readonly="True" force_write="True" invisible="direction == 'out' or type == 'assign'" />
+                                
+                                <field name="type" widget="radio" />
+                                <field name="ar_type" widget="radio" invisible="direction == 'out' or type == 'assign'" />
+                                <field name="ap_type" widget="radio" invisible="direction == 'in' or type == 'assign'" />
+                                
+                                <field name="account_move_id" invisible="type != 'assign' or direction != 'in'" domain="[('move_type', '=', 'out_invoice'), ('state', 'in', ['draft'])]" options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="account_move_id" invisible="type != 'assign' or direction != 'out'" domain="[('move_type', '=', 'in_invoice'), ('state', 'in', ['draft'])]" options="{'no_create': True, 'no_create_edit': True}"/>
+
+                                <field name="available_charge_ids" invisible="True">
+                                    <tree>
+                                        <field name="partner_id" />
+                                        <field name="description" />
+                                        <field name="quantity" />
+                                        <field name="amount" />
+                                        <field name="price_total" />
+                                    </tree>
+                                </field>
+                                <field name="charge_ids" domain="[('id', 'in', available_charge_ids)]" options="{'no_create': True, 'no_create_edit': True}">
+                                    <tree create="0">
+                                        <field name="partner_id" />
+                                        <field name="description" />
+                                        <field name="quantity" />
+                                        <field name="amount" />
+                                        <field name="price_total" sum="Total" />
+                                    </tree>
+                                </field>
+                            </group>
+                    </sheet>
+                    <footer>
+                        <button string='Invoice Charges' name="invoice_charge" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="invoice_charge_wizard_action" model="ir.actions.act_window">
+            <field name="name">Invoice Charge</field>
+            <field name="res_model">invoice.charge.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="invoice_charge_form"/>
+            <field name="target">new</field>
+        </record>
+
+</odoo>

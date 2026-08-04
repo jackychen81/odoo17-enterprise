@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Extend freight operation form for SEDIS fields -->
+        <record id="freight_operation_view_form_sedis" model="ir.ui.view">
+            <field name="name">freight.operation.form.sedis</field>
+            <field name="model">freight.operation</field>
+            <field name="inherit_id" ref="dr_asi_freight.view_freight_operation_form"/>
+            <field name="arch" type="xml">
+                <!-- Add SEDIS fields after the surrender section -->
+                <xpath expr="//button[@name='action_approve_surrender']" position="after">
+                    <hr colspan="2" /> 
+                    <field name="is_sedis_api" invisible="1" />
+                    <field name="can_send_api_prealert" invisible="not is_sedis_api" />
+                    <field name="use_other_api_office" invisible="not is_sedis_api" />
+                    <field name="other_api_credential_id" invisible="not is_sedis_api or not use_other_api_office" domain="[('provider', '=', 'sedis')]" />
+                    <field name="api_status" invisible="not is_sedis_api or (operation == 'master' and not can_send_api_prealert)" readonly="1" />
+                    <field name="can_reset_api_status" invisible="not is_sedis_api or (operation == 'master' and not can_send_api_prealert)" readonly="1" />
+                    <field name="api_booking_id" invisible="not is_sedis_api or operation == 'master'" />
+                    <field name="api_response_data" invisible="not is_sedis_api or operation == 'master'" />
+                    <button colspan="2" type="object" name="action_send_api_booking" string="Sedis Booking" class="btn-primary" invisible="(not is_sedis_api) or operation == 'master'" />
+                    <button colspan="2" type="object" name="action_send_api_prealert" string="Sedis Prealert" class="btn-primary" invisible="(not is_sedis_api) or not can_send_api_prealert" />
+                    <button colspan="2" type="object" name="action_reset_api_status" string="Reset House API to Draft" class="btn-secondary" invisible="not can_reset_api_status" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

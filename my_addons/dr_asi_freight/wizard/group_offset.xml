@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_offset_wizard_form" model="ir.ui.view">
+        <field name="name">group.offset.wizard.form</field>
+        <field name="model">group.offset.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add House Conso">
+                <sheet>
+                    <field name="id" invisible="1"/>
+                    <group>
+                        <!-- <field name="name" /> -->
+                        <field name="direction" widget="radio" invisible="0" />
+                        <field name="partner_ids" widget="many2many_tags" />
+                        <field name="partner_id" />
+                        <field name="offset_company_id" />
+                        <field name="offset_company_currency_id" />
+                        <field name="currency_id" />
+                        <field name="amount" />
+                        <field name="rounding_offset" />
+                        <field name="amount_primary_rate" />
+                        <field name="amount_primary_currency" />
+                        <field name="bank_charge_amount_payment_currency" />
+                        <field name="bank_charge_amount_primary_currency" />
+                        <field name="exchange_profit_loss" />
+                        <field name="payment_date" />
+                        <field name="journal_id" domain="[('type', '=', 'general'), ('company_id', '=', offset_company_id)]" />
+                        <field name="move_ids" domain="[('partner_id', 'in', partner_ids), ('state', '=', 'posted'), ('amount_residual', '>', 0)]" />
+                        <!-- dont close the form window -->
+                        <button colspan="2" string="Generate Offset lines" name="generate_lines" type="object" class="btn-primary" />
+                        <field name="offset_line_ids" create="0">
+                            <tree editable="bottom" create="0">
+                                <field name="move_id" />
+                                <field name="move_currency_id" optional="show" />
+                                <field name="amount_left_to_offset" />
+                                <field name="amount_to_offset" />
+                                <field name="invoice_history_rate" />
+                                <!-- 
+                                 line.invoice_payment_date_rate = invoice_payment_rate.rate if invoice_payment_rate else 1
+            line.invoice_payment_date_amount = line.amount_to_offset / (invoice_payment_rate.rate if invoice_payment_rate else 1)
+ -->
+                                <field name="invoice_payment_date_rate" />
+                                <field name="invoice_payment_date_amount" />
+                                <field name="currency_id"  optional="show"/>
+                                <field name="transfer_amount" sum="Total Transfer Amount" />
+                                <field name="transfer_rate" />
+                                <field name="group_offset_company_currency_id" optional="show" />
+                                <field name="amount_to_offset_in_group_offset_company_currency" sum="Total Primary Cur" />
+                                <field name="offset_company_history_rate" />
+                            </tree>
+                        </field>
+                    </group>
+                    <button string='Group Offset' name="action_group_offset" type="object" class="btn-primary" confirm="Are you sure you want to group offset?"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="group_offset_wizard_action" model="ir.actions.act_window">
+        <field name="name">Group Offset</field>
+        <field name="res_model">group.offset.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+        <field name="view_id" ref="group_offset_wizard_form"/>
+        <field name="target">current</field>
+        <field name="context">{'default_move_ids': active_ids}</field>
+    </record>
+
+    <!-- 
+        <record id="job_batch_status_update_wizard_form_action" model="ir.actions.act_window">
+        <field name="name">Job Batch Operation Status Update</field>
+        <field name="res_model">job.batch.status.update.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="binding_model_id" ref="model_freight_operation"/>
+        <field name="binding_view_types">list</field>
+        <field name="view_id" ref="job_batch_status_update_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_freight_operation_ids': active_ids}</field>
+    </record>
+     -->
+</odoo>

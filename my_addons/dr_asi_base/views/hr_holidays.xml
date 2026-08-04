@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_leave_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.tree.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='all_employee_ids']" position="before">
+                <field name="company_id" optional="show" />
+            </xpath>
+        </field>
+    </record>
+    
+    <record id="view_hr_leave_allocation_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.allocation.tree.inherit</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="before">
+                <field name="employee_company_id" optional="show" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_allocation_form_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.allocation.form.inherit</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='number_of_days_display']/.." position="after">
+                <field name="overtime_date" optional="show" />
+            </xpath>
+        </field>
+    </record>
+    
+</odoo>

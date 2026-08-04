@@ -1,0 +1,123 @@
+<odoo>
+    <template id="dr_asi_freight.shipment_info">
+        <t t-set="operation_id" t-value="o.freight_operation_id"/>
+        <div class="row mb-1 mt-1">
+            <div class="col-12">
+                <br/>
+                <style>
+                    table.shipment-information, table.shipment-information tr, table.shipment-information td {
+                        border-color: white !important;
+                        border: 0px !important;
+                        border-top: 0px solid white !important;
+                        border-left: 0px solid white !important;
+                        border-bottom: 0px solid white !important;
+                        border-right: 0px solid white !important;
+                        margin: 0px;
+                        padding: 2px;
+                    }
+                </style>
+                <table t-if="operation_id" class="table-borderless borderless shipment-information" border="0" style="width: 100%; border-collapse: collapse; border: 0px;">
+                    <tr>
+                        <td colspan="6">
+                            <u>SHIPMENT INFORMATION</u>
+                            <br/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 11%">
+                            <span t-if="operation_id.transport == 'air'">MAWB:</span>
+                            <span t-else="">MBL:</span>
+                        </td>
+                        <td style="width: 20%">
+                            <span t-field="operation_id.master_bill_id.name"/>
+                        </td>
+                        <td>
+                            <span t-if="operation_id.transport == 'air'">HAWB:</span>
+                            <span t-else="">HBL:</span>
+                        </td>
+                        <td>
+                            <span t-field="operation_id.booking_hbl_number"/>
+                        </td>
+
+                        <td>
+                            <div>ETD:</div>
+                        </td>
+                        <td>
+                            <div t-field="operation_id.etd"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>QUANTITY:</span>
+                        </td>
+                        <td>
+                            <span t-field="operation_id.package_count"/> <span t-field="operation_id.package_type.name"/>
+                        </td>
+                        <td>
+                            <div t-if="operation_id.transport == 'air'">
+                                <div><span>G.W.:</span></div>
+                                <div><span>C.W.:</span></div>
+                            </div>
+                            <div t-else="">
+                                <div>WEIGHT:</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div t-if="operation_id.transport == 'air'">
+                                <div><span t-field="operation_id.gross_weight"/> KG</div>
+                                <div><span t-field="operation_id.ar_chargeable_weight"/> KG</div>
+                            </div>
+                            <div t-else="">
+                                <div><span t-field="operation_id.gross_weight"/> KG</div>
+                            </div>
+                        </td>
+                        <td style="width: 13%">
+                            <span>VOLUME:</span>
+                        </td>
+                        <td style="width: 20%">
+                            <span t-field="operation_id.volume"/> <span>CBM</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>DEPARTURE:</span>
+                        </td>
+                        <td>
+                            <span t-field="operation_id.source_location_print"/>
+                        </td>
+                        <td>
+                            <span>DESTINATION:</span>
+                        </td>
+                        <td>
+                            <span t-field="operation_id.destination_location_print" />
+                        </td>
+                    </tr>
+                    <tr t-if="operation_id.transport != 'air'">
+
+                        <td style="width: 10%">
+                            <span>VESSEL:</span><br/>
+                            <span>VOYAGE NO:</span>
+                        </td>
+                        <td>
+                            <span t-field="operation_id.vessel_id.name"/><br/>
+                            <span t-field="operation_id.voyage_no"/>
+                        </td>
+                        <td>
+                            <span>SHIP MODE:</span>
+                        </td>
+                        <td>
+                            <span t-if="operation_id.requirements_terms_selection" t-out="dict(operation_id.fields_get(allfields=['requirements_terms_selection'])['requirements_terms_selection']['selection'])[operation_id.requirements_terms_selection]" />
+                        </td>
+                        <td>
+                            <span t-if="operation_id.transport != 'air'">CONTAINERS:</span>
+                        </td>
+                        <td colspan="3">
+                            <div t-if="operation_id.transport != 'air'" t-field="operation_id.container_list_front_page"/>
+                        </td>
+                    </tr>
+                </table>
+                <br/>
+            </div>
+        </div>
+    </template>
+</odoo>

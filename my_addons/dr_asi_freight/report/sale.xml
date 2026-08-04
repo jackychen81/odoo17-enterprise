@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- extend sale report document to add new fields in header:
+    Incoterms
+    POL
+    POD 
+    Nb of Cbm 
+    Nb & type of container
+    -->
+
+    <template id="movers_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+
+        <t t-if="not company">
+            <!-- Multicompany -->
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <div class="article" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-out="0"/>
+        </div>
+    </template>
+
+
+    
+    <record id="action_report_saleorder" model="ir.actions.report">
+        <field name="name">Quotation Movers</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">dr_asi_freight.report_saleorder_movers</field>
+        <field name="report_file">dr_asi_freight.report_saleorder_movers</field>
+        <field name="print_report_name">(object.state in ('draft', 'sent') and 'Quotation - %s' % (object.name)) or 'Order - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_saleorder_movers">
+        <t t-call="dr_asi_freight.report_saleorder_movers_raw"/>
+    </template>
+
+
+    <template id="report_saleorder_movers_raw">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="dr_asi_freight.report_saleorder_movers_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_saleorder_movers_document">
+        <t t-call="dr_asi_freight.movers_layout">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)" />
+
+            <!--
+                Blue: #003a63
+                Pink: #f69d9a
+                Light Pink (background categories): #f6e4e5
+            -->
+            <style>
+                .background-light-pink {
+                    background-color: #f6e4e5 !important;
+                }
+                .pink-text {
+                    color: #f69d9a !important;
+                    opacity: 1;
+                }
+
+                .blue-text {
+                    color:  #003a63;
+                }
+
+                .main, .so_total_summary, table.main, .main th, .main td, .main div, .main span {
+                    color: #003a63;
+                }
+
+                #informations strong, table th {
+                    font-weight: bold !important;
+                    font-size: 16px !important;
+                }
+
+                .o_total td{
+                    font-size: 16px !important;
+                }
+
+                .lato { 
+                    font-family: 'Lato', sans-serif;
+                }
+
+                .lato_black {
+                    font-family: 'Lato Black, Lato', sans-serif;
+                    font-weight: 900;
+                }
+
+
+            </style>
+
+            <div class="main header">
+                <div class="row">
+                    <div class="col-10">
+                        <!-- display partner address -->
+                        <div t-field="doc.partner_id.name"/>
+                        <div t-if="doc.partner_id.street" t-field="doc.partner_id.street"/>
+                        <div t-if="doc.partner_id.street2" t-field="doc.partner_id.street2"/>
+                        <div> <span t-field="doc.partner_id.city"/>, <span t-field="doc.partner_id.country_id"/></div>
+                    </div>
+                    <div class="col-2">
+                        <!-- display movers logo -->
+                        <img t-att-src="'/dr_asi_freight/static/images/asi_movers.png'" alt="Logo" style="max-height: 70px;"/>
+                    </div>
+                </div>
+            </div>
+            <div class="page">
+                <div class="oe_structure"/>
+
+                <div class="main row mt-2" id="informations">
+                    <div t-if="doc.client_order_ref" class="col-auto col-3 mw-100 mb-2" name="informations_reference">
+                        <strong>Your Reference:</strong><br/>
+                        <span class="m-0" t-field="doc.client_order_ref">SO0000</span>
+                    </div>
+                    <div t-if="doc.date_order" class="col-auto col-3 mw-100 mb-2" name="informations_date">
+                        <strong t-if="doc.state in ['draft', 'sent']">Quotation Date:</strong>
+                        <strong t-else="">Order Date:</strong><br/>
+                        <span class="m-0" t-field="doc.date_order" t-options='{"widget": "date"}'>2023-12-31</span>
+                    </div>
+                    <div t-if="doc.validity_date and doc.state in ['draft', 'sent']"
+                        class="col-auto col-3 mw-100 mb-2"
+                        name="expiration_date">
+                        <strong>Expiration:</strong><br/>
+                        <span class="m-0" t-field="doc.validity_date">2023-12-31</span>
+                    </div>
+                    <div t-if="doc.user_id.name" class="col-auto col-3 mw-100 mb-2">
+                        <strong>Salesperson:</strong><br/>
+                        <span class="m-0" t-field="doc.user_id">Mitchell Admin</span>
+                    </div>
+                </div>
+                <br/>
+                <div class="main row">
+                    <div class="col-12">
+                        <h3 class="pink-text lato_black"><span class="pink-text">QUOTATION PROPOSAL </span><span class="pink-text" t-out="doc.name"/></h3>
+                        <hr class="pink-text" style="height: 1px;"/>
+                    </div>
+                </div>
+
+                <!-- Is there a discount on at least one line? -->
+                <t t-set="lines_to_report" t-value="doc._get_order_lines_to_report()"/>
+                <t t-set="display_discount" t-value="any(l.discount for l in lines_to_report)"/>
+
+                <div class="oe_structure"></div>
+                <table class="main table table-sm o_main_table table-borderless">
+                    <!-- In case we want to repeat the header, remove "display: table-row-group" -->
+                    <thead style="display: table-row-group">
+                        <tr>
+                            <th name="th_description" class="text-start">Description</th>
+                            <th name="th_subtotal" class="text-end">
+                                <span>Amount</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="sale_tbody">
+
+                        <t t-set="current_subtotal" t-value="0"/>
+
+                        <t t-foreach="lines_to_report" t-as="line">
+
+                            <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"/>
+
+                            <tr t-att-class="'bg-200 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+                                <t t-if="not line.display_type">
+                                    <td name="td_name"><span t-field="line.name">Bacon Burger</span></td>
+                                    <td t-if="not line.is_downpayment" name="td_subtotal" class="text-end o_price_total">
+                                        <span t-field="line.price_subtotal">27.00</span>
+                                    </td>
+                                </t>
+                                <t t-elif="line.display_type == 'line_section'">
+                                    <td name="td_section_line" colspan="99" class="background-light-pink">
+                                        <span t-field="line.name">A section title</span>
+                                    </td>
+                                    <t t-set="current_section" t-value="line"/>
+                                    <t t-set="current_subtotal" t-value="0"/>
+                                </t>
+                                <t t-elif="line.display_type == 'line_note'">
+                                    <td name="td_note_line" colspan="99">
+                                        <span t-field="line.name">A note, whose content usually applies to the section or product above.</span>
+                                    </td>
+                                </t>
+                            </tr>
+
+                            <t t-if="current_section and (line_last or doc.order_line[line_index+1].display_type == 'line_section') and not line.is_downpayment">
+                                <tr class="is-subtotal text-end">
+                                    <td name="td_section_subtotal" colspan="99">
+                                        <strong class="mr16">Subtotal</strong>
+                                        <span
+                                            t-out="current_subtotal"
+                                            t-options='{"widget": "monetary", "display_currency": doc.currency_id}'
+                                        >31.05</span>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+                <div class="clearfix main" name="so_total_summary">
+                    <div id="total" class="row" name="total">
+                        <div t-attf-class="#{'col-6' if report_type != 'html' else 'col-sm-7 col-md-6'} ms-auto">
+                            <table class="table table-sm table-borderless">
+                                <!-- Tax totals -->
+                                <t t-set="tax_totals" t-value="doc.tax_totals"/>
+                                <t t-call="sale.document_tax_totals"/>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <t t-if="len(doc.sale_order_option_ids)">
+                    <div class="main row">
+                        <div class="col-12">
+                            <h3 class="pink-text lato_black">OPTIONS</h3>
+                            <hr class="pink-text" style="height: 1px;"/>
+                        </div>
+                    </div>
+                    <table name="table_optional_products" class="main table table-sm">
+                        <!-- <thead class="fw-bold">
+                            <tr>
+                                <td name="th_option_name" class="text-start">Description</td>
+                                <td t-if="has_option_discount" name="th_option_discount" groups="product.group_discount_per_so_line" class="text-start">Disc.%</td>
+                                <td name="th_option_price_unit" class="text-end">Unit Price</td>
+                            </tr>
+                        </thead> -->
+                        <tbody class="sale_tbody">
+                            <tr t-foreach="doc.sale_order_option_ids" t-as="option">
+                                <td name="td_option_name">
+                                    <span t-field="option.name">Extra Chips</span>
+                                </td>
+                                <td t-if="has_option_discount" name="td_option_discount" groups="product.group_discount_per_so_line">
+                                    <strong t-if="option.discount != 0.0" class="text-info">
+                                        <t t-out="((option.discount % 1) and '%s' or '%d') % option.discount">-</t>%
+                                    </strong>
+                                </td>
+                                <td name="td_option_price_unit">
+                                    <strong class="text-end">
+                                        <t t-if="option.price_unit" >
+                                            <div t-field="option.price_unit"
+                                                t-options='{"widget": "monetary", "display_currency": doc.currency_id}'
+                                                t-att-style="option.discount and 'text-decoration: line-through' or None"
+                                                t-att-class="option.discount and 'text-danger' or None">1.5</div>
+                                            <div t-if="option.discount">
+                                                <t t-out="'%.2f' % ((1-option.discount / 100.0) * option.price_unit)"> </t>
+                                            </div>
+                                        </t>
+                                    </strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+                <div class="oe_structure"></div>
+
+                <div t-if="not doc.signature" class="oe_structure"></div>
+                <div t-else="" class="mt-4 ml64 mr4" name="signature">
+                    <div class="offset-8">
+                        <strong>Signature</strong>
+                    </div>
+                    <div class="offset-8">
+                        <img t-att-src="image_data_uri(doc.signature)" style="max-height: 4cm; max-width: 8cm;"/>
+                    </div>
+                    <div class="offset-8 text-center">
+                        <span t-field="doc.signed_by">Oscar Morgan</span>
+                    </div>
+                </div>
+                <div>
+                    <t t-if="doc.note">
+                        <h3 class="pink-text lato_black">TERMS AND CONDITIONS:</h3>
+                        <hr class="pink-text" style="height: 1px;"/>
+                        <span t-field="doc.note" name="order_note"/>
+                    </t>
+                    <p t-if="not is_html_empty(doc.payment_term_id.note)">
+                        <span t-field="doc.payment_term_id.note">The payment should also be transmitted with love</span>
+                    </p>
+                    <p t-if="doc.fiscal_position_id and not is_html_empty(doc.fiscal_position_id.sudo().note)"
+                        id="fiscal_position_remark">
+                        <strong>Fiscal Position Remark:</strong>
+                        <span t-field="doc.fiscal_position_id.sudo().note">No further requirements for this payment</span>
+                    </p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="report_saleorder_document_inherit_asi" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@id='informations']" position="replace">
+            <div class="row mt-4 mb-2" id="informations">
+                <div class="col-3 mw-100 mb-2" name="informations_date">
+                    <strong t-if="doc.state in ['draft', 'sent']">Quotation Date:</strong>
+                    <strong t-else="">Order Date:</strong><br/>
+                    <span class="m-0" t-field="doc.date_order" t-options="{&quot;widget&quot;: &quot;date&quot;}">2023-12-31</span>
+                </div>
+                <div class="col-3 mw-100 mb-2" name="expiration_date">
+                    <t t-if="doc.validity_date and doc.state in ['draft', 'sent']">
+                        <strong>Expiration:</strong><br/>
+                        <span class="m-0" t-field="doc.validity_date">2023-12-31</span>
+                    </t>
+                </div>
+                <div class="col-3 mw-100 mb-2">
+                    <t t-if="doc.user_id.name">
+                        <strong>Salesperson:</strong><br/>
+                        <span class="m-0" t-field="doc.user_id">Mitchell Admin</span>
+                    </t>
+                </div>
+                <div class="col-3 mw-100 mb-2" name="informations_reference">
+                    <t t-if="doc.client_order_ref">
+                        <strong>Your Reference:</strong><br/>
+                        <span class="m-0" t-field="doc.client_order_ref">SO0000</span>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="before">
+         <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-12">
+                            <div><strong>Subject:</strong></div>
+                            <div><span t-esc="doc.subject"/></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@id='informations']" position="after">
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-3">
+                            <div><strong>POL:</strong></div>
+                            <div><span t-esc="doc.pol_id.name"/></div>
+                        </div>
+                        <div class="col-3">
+                            <div><strong>POD:</strong></div>
+                            <div><span t-esc="doc.pod_id.name"/></div>
+                        </div>
+                        <div class="col-3">
+                            <div><strong>Incoterms:</strong></div>
+                            <div><span t-esc="doc.operation_incoterms_id.name"/></div>
+                        </div>
+                        <div class="col-3" t-if="doc.ocean_shipment_type">
+                            <div><strong>Shipment Type:</strong></div>
+                            <!-- print the proper name not the selection code from dict -->
+                            <div><span t-out="dict(doc.fields_get(allfields=['ocean_shipment_type'])['ocean_shipment_type']['selection'])[doc.ocean_shipment_type]" /></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br/>
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-3">
+                            <div><strong>Volume:</strong></div>
+                            <div><span t-esc="doc.cbm"/> CBM</div>
+                        </div>
+                        <div class="col-3">
+                            <div><strong>Gross Weight:</strong></div>
+                            <div><span t-esc="doc.gross_weight"/> KG</div>
+                        </div>
+                        <div class="col-3">
+                            <div><strong>Number of packages:</strong></div>
+                            <div><span t-esc="doc.number_of_packages"/></div>
+                        </div>
+                        <div class="col-3">
+                            <div><strong>Containers:</strong></div>
+                            <div><span t-esc="doc.container_count"/><span> * </span><span t-esc="doc.container_type_id.name"/></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

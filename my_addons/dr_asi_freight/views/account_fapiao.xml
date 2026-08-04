@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="account_fapiao_form" model="ir.ui.view">
+            <field name="name">account.fapiao.form</field>
+            <field name="model">account.fapiao</field>
+            <field name="arch" type="xml">
+                <form string="Fapiao">
+                    <sheet>
+                        <header>
+                            <field name="status" widget="statusbar"/>
+                            <button string="Reset to Draft" class="oe_stat_button" type="object" name="action_draft" invisible="status != 'submitted_finance'" />
+                            <button string="Submit to finance" class="oe_stat_button" type="object" name="action_submit_to_finance" invisible="status != 'draft'" />
+                            <button string="Send to Jinren Cloud" class="oe_stat_button" type="object" name="action_send_to_jinren_cloud" groups="dr_asi_freight.fapiao_manager" invisible="status not in ['submitted_finance','sent_to_jinren_cloud']" />
+                            <button string="Check Status" class="oe_stat_button" type="object" name="action_check_status" groups="dr_asi_freight.fapiao_manager" invisible="status != 'sent_to_jinren_cloud'" />
+                            <button string="Void" class="oe_stat_button" type="object" name="action_void" groups="dr_asi_freight.fapiao_manager" invisible="status != 'issued'" />
+                            <button string="Manual Issue" class="oe_stat_button" type="object" name="action_open_manual_issue_wizard" groups="dr_asi_freight.fapiao_manager" invisible="status != 'sent_to_jinren_cloud'" />
+                            <!-- <button string="Issued" class="oe_stat_button" type="object" name="action_approved" /> -->
+                        </header>
+                        <group>
+                            <field name="is_readonly" invisible="1" />
+                            <field name="is_fapiao_manager" invisible="1" />
+                            <field name="company_id" options="{'no_create': True}" readonly="is_readonly" />
+                            <field name="name" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name="date" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name="fapiao_number" readonly="1" invisible="not is_fapiao_manager and not fapiao_number"  />
+                            <field name="fapiao_url" widget="url" readonly="is_readonly" invisible="not is_fapiao_manager and not fapiao_url" />
+                            <field name="partner_id" options="{'no_create': True}" readonly="is_readonly"  />
+                            <field name="partner_vat" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name="partner_invoice_name" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name='currency_id' options="{'no_create': True}" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name='original_currency_id' options="{'no_create': True}" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name='vat_id' options="{'no_create': True}" domain="[('company_id', '=', company_id)]" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name='exchange_rate' readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <button colspan="2" name="compute_total_amount" type="object" string="Compute Total Amount" class="btn-primary" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name='total_amount' readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name='total_vat_amount' readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name="item_title" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <field name="tax_class_code" readonly="is_readonly" invisible="not is_fapiao_manager" />
+                            <button colspan="2" type="object" name="action_generate_remarks" string="Generate Remarks" class="btn-primary" readonly="is_readonly" invisible="is_readonly" />
+                            <field name="remarks" readonly="is_readonly" />
+                            <field name="freight_operation_ids" widget="many2many_tags" />
+
+                            <!-- <button colspan="2" type="object" name="action_open_statement_move_wizard" string="Add Account Moves" class="btn-primary"/> -->
+                            <field name="account_move_ids" domain="[('company_id', '=', company_id), ('state', '=', 'posted'), ('partner_id', '=', partner_id)]" readonly="is_readonly">
+                                <tree create="0">
+                                    <field name="name" />
+                                    <field name="date" />
+                                    <field name="freight_operation_id" />
+                                    <field name="amount_total" />
+                                    <field name="currency_id" />
+                                    <button type="object" name="action_unlink_partner_statement" string="Unlink" class="btn-danger"/>
+                                </tree>
+                            </field>
+                            <field name="invoice_line_ids">
+                                <tree create="0" editable="top">
+                                    <field name="name" />
+                                    <field name="date" />
+                                    <field name="tax_ids" widget="many2many_tags" />
+                                    <field name="currency_id" />
+                                    <field name="quantity" />
+                                    <field name="price_unit" />
+                                    <field name="price_total" />
+                                    <field name="company_id" />
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                    <!-- add chatter -->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="account_fapiao_tree" model="ir.ui.view">
+            <field name="name">account.fapiao.tree</field>
+            <field name="model">account.fapiao</field>
+            <field name="arch" type="xml">
+                <tree string="Account Fapiao">
+                    <field name="name" />
+                    <field name="date" />
+                    <field name="fapiao_number" />
+                    <field name="status" />
+                    <field name="partner_id" />
+                    <field name="account_move_ids" widget="many2many_tags"  />
+                    <field name="freight_operation_ids" widget="many2many_tags" />
+                </tree>
+            </field>
+        </record>
+
+        <!-- add search -->
+        <record id="account_fapiao_search" model="ir.ui.view">
+            <field name="name">account.fapiao.search</field>
+            <field name="model">account.fapiao</field>
+            <field name="arch" type="xml">
+                <search string="Search Fapiao">
+                    <field name="name" string="Fapiao Number" filter_domain="['|', ('fapiao_number', 'ilike', self), ('name', 'ilike', self)]" />
+                    <field name="freight_operation_ids" filter_domain="[('freight_operation_ids.name', 'ilike', self)]" />
+                    <field name="date" />
+                    <field name="status" />
+                    <field name="partner_id" />
+                </search>
+            </field>
+        </record>
+
+        <record id="account_fapiao_action" model="ir.actions.act_window">
+            <field name="name">Fapiao</field>
+            <field name="res_model">account.fapiao</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="account_fapiao_tree"/>
+        </record>
+
+        <menuitem id="menu_account_fapiao" name="Fapiao" parent="account.menu_finance_receivables" action="account_fapiao_action" sequence="100"/>
+        
+
+        <menuitem id="menu_freight_fapiao" name="Fapiao" parent="dr_asi_freight.freight_root" action="account_fapiao_action" sequence="100"/>
+
+
+        <record id="view_company_form_fapiao_inherit" model="ir.ui.view">
+            <field name="name">res.company.form.fapiao.inherit</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='branches']" position="after">
+                    <page string="Jinren" name="jinren">
+                        <group>
+                            <field name="jinren_tenant_code" />
+                            <field name="jinren_private_key" />
+                            <field name="jinren_public_key" />
+                            <field name="jinren_email" />
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+   
+   </data>
+</odoo>

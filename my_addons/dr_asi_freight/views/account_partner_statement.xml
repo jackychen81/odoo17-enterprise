@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="account_partner_statement_form" model="ir.ui.view">
+            <field name="name">account.partner.statement.form</field>
+            <field name="model">account.partner.statement</field>
+            <field name="arch" type="xml">
+                <form string="Account Partner Statement">
+                    <sheet>
+                        <header>
+                            <field name="status" widget="statusbar"/>
+                            <button string="Draft" class="oe_stat_button" type="object" name="action_draft" invisible="status == 'draft'"/>
+                            <button string="Close" class="oe_stat_button" type="object" name="action_close" invisible="status == 'closed'"/>
+                            <!--
+                            <button string="Approved" class="oe_stat_button" type="object" name="action_approved" />
+                            <button string="Payment Ready" class="oe_stat_button" type="object" name="action_payment_ready" />
+                            <button string="Done" class="oe_stat_button" type="object" name="action_done" />
+                            -->
+                        </header>
+                        <group>
+                            <group>
+                                <field name="company_id" />
+                                <field name="fiscal_position_id" />
+                                <field name="name" />
+                                <field name="date" />
+                                <field name="currency_id" />
+                                <field name="total_amount_currency" />
+                                <field name="total_amount_usd" />
+                                <field name="total_amount_currency_residual" />
+                                <field name="total_amount_usd_residual" />
+                            </group>
+                            <group>
+                                <field name="usd_currency_rate" />
+                                <field name="eur_currency_rate" />
+                                <field name="cny_currency_rate" />
+                                <field name="hkd_currency_rate" />
+                                <field name="aud_currency_rate" />
+                                <field name="gbp_currency_rate" />
+                                <field name="sgd_currency_rate" />
+                                <field name="vnd_currency_rate" />
+                                <field name="chf_currency_rate" />
+                            </group>
+                            <group colspan="2">
+
+                            
+                            <field name="partner_ids" widget="many2many_tags" />
+                            <field name="partner_id" />
+                            <field name="partner_address" />
+                            <field name="partner_contact" />
+                            <field name="partner_tel" />
+                            <field name="partner_mail_address" />
+                            <field name="bill_post_date" />
+                            <field name="bill_fapiao_number" />
+                            </group>
+                        </group>
+                        <group>
+                        <group>
+                            <button colspan="1" type="object" name="action_open_statement_move_wizard" string="Add Account Moves" class="btn-primary"/>
+                            <button colspan="1" type="object" name="action_open_statement_keep_wizard" string="Keep Account Moves" class="btn-primary"/>
+                            <button colspan="1" type="object" name="action_open_statement_add_wizard" string="Add Account Moves (text)" class="btn-primary"/>
+                            <button colspan="1" type="object" name="action_open_statement_remove_wizard" string="Remove Account Moves" class="btn-primary"/>
+
+                        </group>
+                        <group>
+                            <div colspan="1" />
+                            <button colspan="1" type="object" name="action_post_draft_bill" string="Post Draft Bills" class="btn-primary"/>
+                            <div colspan="1" />
+                            <button colspan="1" type="object" name="action_open_update_fapiao_no_wizard" string="Update Fapiao #" class="btn-primary"/>
+                        </group>
+                        </group>
+                        <notebook>
+                            <page string="Account Moves">
+                                <field name="account_move_ids" options="{'no_create': True, 'no_create_edit': True}" readonly="1">
+                                    <tree>
+                                        <field name="can_be_added_to_statement" invisible="True" />
+                                        <field name="date" />
+                                        <field name="freight_operation_id" widget="many2one" />
+                                        <field name="etd" />
+                                        <field name="eta" />
+                                        <field name="name" />
+                                        <field name="fapiao" />
+                                        <field name="company_id" invisible="True" />
+                                        <field name="partner_id" />
+                                        <field name="currency_id" />
+                                        <field name="amount_total_in_currency_signed" sum="Total Currency Signed" />
+                                        <field name="amount_total_in_usd_signed" sum="Total USD Signed" />
+                                        <field name="amount_residual" sum="Total Residual" />
+                                        <field name="amount_residual_in_usd_signed" sum="Total USD Residual" />
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Account Moves (Old)">
+                                <field name="move_ids">
+                                    <tree create="0" editable="top">
+                                        <field name="date" />
+                                        <field name="freight_operation_id" widget="many2one" />
+                                        <field name="etd" />
+                                        <field name="eta" />
+                                        <field name="name" />
+                                        <field name="company_id" invisible="True" />
+                                        <field name="partner_id" />
+                                        <field name="currency_id" />
+                                        <field name="amount_total_in_currency_signed" sum="Total Currency Signed" />
+                                        <field name="amount_total_in_usd_signed" sum="Total USD Signed" />
+                                        <field name="amount_residual" sum="Total Residual" />
+                                        <field name="amount_residual_in_usd_signed" sum="Total USD Residual" />
+                                        <button type="object" name="action_unlink_partner_statement" string="Unlink" class="btn-danger"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <!-- add chatter -->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="account_partner_statement_tree" model="ir.ui.view">
+            <field name="name">account.partner.statement.tree</field>
+            <field name="model">account.partner.statement</field>
+            <field name="arch" type="xml">
+                <tree string="Account Partner Statement">
+                    <field name="name" />
+                    <field name="date" />
+                    <field name="status" />
+                    <field name="partner_ids" widget="many2many_tags" />
+                    <field name="partner_id" />
+                    <field name="move_ids" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="account_partner_statement_action" model="ir.actions.act_window">
+            <field name="name">Account Partner Statement</field>
+            <field name="res_model">account.partner.statement</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="account_partner_statement_tree"/>
+        </record>
+
+        <!-- add menu entry under vendor bills -->
+        <menuitem id="menu_account_payable_partner_statement" name="Account Partner Statement" parent="account.menu_finance_payables" action="account_partner_statement_action" sequence="100"/>
+        <menuitem id="menu_account_receivable_partner_statement" name="Account Partner Statement" parent="account.menu_finance_receivables" action="account_partner_statement_action" sequence="100"/>
+
+        <record id="view_account_move_line_search_bank_rec_widget" model="ir.ui.view">
+            <field name="name">account.move.line.search.bank_rec_widget.</field>
+            <field name="model">account.move.line</field>
+            <field name="inherit_id" ref="account_accountant.view_account_move_line_search_bank_rec_widget"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="company_localized_name"/>
+                </xpath>
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="partner_statement_id"/>
+                    <field name="freight_operation_id"/>
+                </xpath>
+                <xpath expr="//field[@name='move_id']" position="after">
+                    <field name="ufida_cashflow_code"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_account_move_line_list_bank_rec_widget" model="ir.ui.view">
+          <field name="name">account.move.line.list.bank_rec_widget</field>
+          <field name="model">account.move.line</field>
+          <field name="inherit_id" ref="account_accountant.view_account_move_line_list_bank_rec_widget"/>
+          <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="company_localized_name"/>
+                </xpath>
+            <xpath expr="//field[@name='date']" position="after">
+                <field name="partner_statement_id"/>
+                <field name="freight_operation_id"/>
+                <field name="ufida_cashflow_code"/>
+            </xpath>
+          </field>
+        </record>
+    </data>
+</odoo>

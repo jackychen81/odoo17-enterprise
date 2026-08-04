@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="add_charge_plan_form" model="ir.ui.view">
+            <field name="name">add.charge.plan.wizard.form</field>
+            <field name="model">add.charge.plan.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Add Charge PLan">
+                    <sheet>
+                        <field name="id" invisible="1"/>
+                            <group>
+                                <field name="operation_id" readonly="True" force_write="True" />
+                                <field name="direction" readonly="True" force_write="True" />
+                                <field name="available_charge_plan_ids" invisible="True" />
+                                <field name="plan_to_add_id" domain="[('id', 'in', available_charge_plan_ids)]" options="{'no_create': True, 'no_create_edit': True}" />
+                                <field name="partner_id" options="{'no_create': True }" />
+                                <field name="use_chinese_name" />
+                            </group>
+                    </sheet>
+                    <footer>
+                        <button string='Add Charge Plan' name="add_charge_plan" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="add_charge_plan_wizard_action" model="ir.actions.act_window">
+            <field name="name">Add Charge Plan</field>
+            <field name="res_model">add.charge.plan.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="add_charge_plan_form"/>
+            <field name="target">new</field>
+        </record>
+
+</odoo>

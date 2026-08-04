@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="freight_operation_charge_tree_accounting" model="ir.ui.view">
+        <field name="name">freight.operation.charge.tree.accounting</field>
+        <field name="model">freight.operation.charge</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="Freight Operation Charges" create="0" delete="0">
+                <field name="shipment_id"/>
+                <field name="shipment_etd"/>
+                <field name="shipment_eta"/>
+                <field name="shipment_customer"/>
+                <field name="shipment_operation_status"/>
+                <field name="shipment_operation"/>
+                <field name="shipment_mbl"/>
+                <field name="shipment_container_list"/>
+                <field name="shipment_vessel"/>
+                <field name="shipment_airline"/>
+                <field name="shipment_gross_weight"/>
+                <field name="shipment_volume"/>
+                <field name="shipment_pol"/>
+                <field name="shipment_pod"/>
+                <field name="shipment_container_type"/>
+                <field name="shipment_salesperson"/>
+                <field name="shipment_operation_user"/>
+                <field name="shipment_customer_service_user"/>
+                <field name="direction"/>
+                <field name="partner_id"/>
+                <field name="description"/>
+                <field name="invoice_id"/>
+                <field name="amount_currency_id"/>
+                <field name="price_total"/>
+                <field name="invoice_line_amount_in_currency" />
+                <field name="invoice_line_balance" />
+                <field name="invoice_line_currency_id" />
+                <field name="invoice_line_tax" />
+                <field name="invoice_local_accounting_date"/>
+                <field name="invoice_fapiao"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="account_operation_charge_action" model="ir.actions.act_window">
+        <field name="name">Freight Operation Charges</field>
+        <field name="res_model">freight.operation.charge</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="dr_asi_freight.freight_operation_charge_tree_accounting"/>
+        <field name="domain" eval="[('shipment_id', '!=', False)]"/>
+    </record>
+
+    <menuitem id="menu_account_operation_charge" name="Operation Charges" parent="account.menu_finance_receivables" action="account_operation_charge_action" sequence="100"/>
+</odoo>

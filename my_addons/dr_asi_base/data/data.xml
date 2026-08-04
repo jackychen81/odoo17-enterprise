@@ -1,0 +1,23 @@
+<odoo>
+    <!-- create sequence account.partner.statement with format 2024010100001 -->
+    <record id="sequence_account_partner_statement" model="ir.sequence">
+        <field name="name">account.partner.statement</field>
+        <field name="code">account.partner.statement</field>
+        <field name="prefix">%(year)s%(month)s%(day)s</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="sequence_account_draft_invoice" model="ir.sequence">
+        <field name="name">account.draft.invoice</field>
+        <field name="code">account.draft.invoice</field>
+        <field name="prefix">%(year)s%(range_month)s</field>
+        <field name="padding">4</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="sequence_account_fapiao_request" model="ir.sequence">
+        <field name="name">account.fapiao.request</field>
+        <field name="code">account.fapiao.request</field>
+        <field name="prefix">ODOO%(range_year)s</field>
+        <field name="padding">8</field>
+        <field name="company_id"></field>
+    </record>
+</odoo>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="account_payable_approval_form" model="ir.ui.view">
+            <field name="name">account.payable.approval.form</field>
+            <field name="model">account.payable.approval</field>
+            <field name="arch" type="xml">
+                <form string="Account Payable Approval">
+                    <sheet>
+                        <header>
+                            <field name="status" widget="statusbar"/>
+                            <button string="Draft" class="oe_stat_button" type="object" name="action_draft" />
+                            <button string="To Approve" class="oe_stat_button" type="object" name="action_to_approve" />
+                            <button string="Approved" class="oe_stat_button" type="object" name="action_approved" />
+                            <button string="Payment Ready" class="oe_stat_button" type="object" name="action_payment_ready" />
+                            <button string="Done" class="oe_stat_button" type="object" name="action_done" />
+                        </header>
+                        <group>
+                            <field name="name" required="1" />
+                            <field name="company_id" />
+                            <field name="company_id_extended_job_no" invisible="1" />
+                            <field name="from_company_id" />
+                            <field name="employee_id" />
+                            <field name="date" required="1" />
+                            <field name="deadline" required="1" />
+                            <field name="currency_id" required="1" options="{'no_create': True}" />
+                            <field name="cost_center" required="1" />
+                            <field name="payment_method" />
+                            <field name="total_amount_currency" invisible="display_currency_warning" />
+                            <field name="display_currency_warning" invisible="1" />
+                            <button colspan="2" type="object" name="compute_total_amount_currency" string="Recompute" invisible="display_currency_warning" />
+                            <field name="exchange_rate" />
+                            <div colspan="2" invisible="not display_currency_warning" style="color: red">Please use manual result calculated by agreed rate in below fields</div>
+                            <field name="total_amount_currency_manual_rate" invisible="not exchange_rate" />
+                            <field name="partner_ids" widget="many2many_tags" options="{'no_create': True}" invisible="not is_freight_payable_approval" domain="[('is_buy_bill_vendor', '=', True)]" />
+                            <field name="partner_ids" widget="many2many_tags" options="{'no_create': True}" invisible="is_freight_payable_approval" />
+                            <field name="partner_id" required="1" options="{'no_create': True}" invisible="is_freight_payable_approval"/>
+                            <field name="partner_id" required="1" options="{'no_create': True}" invisible="not is_freight_payable_approval" domain="[('is_buy_bill_vendor', '=', True)]"/>
+                            <field name="localized_partner_name" />
+                            <field name="remarks" required="is_freight_payable_approval" />
+                            <field name="is_freight_payable_approval"/>
+                            <button colspan="1" type="object" name="action_open_payable_approval_move_wizard" string="Add Account Moves" class="btn-primary"/>
+                            <button colspan="1" type="object" name="action_post_draft_bill" string="Post Draft Bills" class="btn-primary"/>
+                        </group>
+                        <notebook>
+                            <page string="Account Moves">
+                                <field name="move_ids">
+                                    <tree create="0" editable="top">
+                                        <field name="date" />
+                                        <field name="freight_operation_id" widget="many2one" />
+                                        <field name="name" />
+                                        <field name="partner_id" />
+                                        <field name="currency_id" />
+                                        <field name="amount_total" />
+                                        <field name="fapiao" />
+                                        <field name="state" />
+                                        <button type="object" name="action_unlink_payable_approval" string="Unlink" class="btn-danger"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Jobs">
+                                <field name="freight_operation_ids">
+                                    <tree create="0" editable="top">
+                                        <button type="object" name="action_open" string="Open" class="btn-primary"/>
+                                        <field name="name" />
+                                        <field name="etd" />
+                                        <field name="eta" />
+                                        <field name="source_location_id" string="POL" />
+                                        <field name="destination_location_id" string="POD" />
+                                        <field name="gross_weight" string="Gross Weight" />
+                                        <field name="volume" string="CBM" />
+                                        <field name="container_list_front_page" string="Containers" />
+                                        <field name="operation" />
+                                        <field name="margin" string="Invoice Margin" />
+                                        <field name="margin_ratio" string="Invoice%" widget="percentage"/>
+                                        <field name="charge_margin" string="Charge Margin" />
+                                        <field name="charge_margin_ratio" string="Charge%" widget="percentage" />
+                                        <field name="master_charge_margin" string="Master Charge Margin" />
+                                        <field name="master_charge_margin_ratio" string="Master%" widget="percentage" />
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Related Jobs">
+                                <field name="related_freight_operation_ids">
+                                    <tree create="0" editable="top">
+                                        <button type="object" name="action_open" string="Open" class="btn-primary"/>
+                                        <field name="name" />
+                                        <field name="etd" />
+                                        <field name="eta" />
+                                        <field name="source_location_id" string="POL" />
+                                        <field name="destination_location_id" string="POD" />
+                                        <field name="gross_weight" string="Gross Weight" />
+                                        <field name="volume" string="CBM" />
+                                        <field name="container_list_front_page" string="Containers" />
+                                        <field name="operation" />
+                                        <field name="margin" string="Invoice Margin" />
+                                        <field name="margin_ratio" string="Invoice%" widget="percentage"/>
+                                        <field name="charge_margin" string="Charge Margin" />
+                                        <field name="charge_margin_ratio" string="Charge%" widget="percentage" />
+                                        <field name="master_charge_margin" string="Master Charge Margin" />
+                                        <field name="master_charge_margin_ratio" string="Master%" widget="percentage" />
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <!-- add chatter -->
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="account_payable_approval_tree" model="ir.ui.view">
+            <field name="name">account.payable.approval.tree</field>
+            <field name="model">account.payable.approval</field>
+            <field name="arch" type="xml">
+                <tree string="Account Payable Approval">
+                    <field name="name" />
+                    <field name="date" />
+                    <field name="status" />
+                    <field name="partner_id" />
+                    <field name="move_ids" />
+                    <field name="company_id" />
+                    <field name="from_company_id" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="account_payable_approval_action" model="ir.actions.act_window">
+            <field name="name">Account Payable Approval</field>
+            <field name="res_model">account.payable.approval</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="account_payable_approval_tree"/>
+        </record>
+
+        <record id="account_payable_approval_freight_action" model="ir.actions.act_window">
+            <field name="name">Account Payable Approval (Freight)</field>
+            <field name="res_model">account.payable.approval</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="account_payable_approval_tree"/>
+            <field name="domain">[('is_freight_payable_approval', '=', True)]</field>
+            <field name="context">{'default_is_freight_payable_approval': True}</field>
+        </record>
+
+        <!-- add menu entry under vendor bills -->
+        <menuitem id="menu_account_payable_approval" name="Account Payable Approval" parent="account.menu_finance_payables" action="account_payable_approval_action" sequence="100"/>
+        <menuitem id="menu_account_payable_approval_freight" name="Freight Payable Approval" parent="dr_asi_freight.freight_root" action="account_payable_approval_freight_action" sequence="110"/>
+
+    </data>
+</odoo>

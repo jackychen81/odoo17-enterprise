@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_partner_statement_move_wizard_form" model="ir.ui.view">
+        <field name="name">account.partner.statement.move.wizard.form</field>
+        <field name="model">account.partner.statement.move.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Account Partner Statement Move">
+                <sheet>
+                    <group>
+                        <field name="account_partner_statement_id" readonly="1" force_write="1" />
+                        <field name="partner_ids" widget="many2many_tags" />
+                        <field name="partner_id" />
+                        <field name="add_move_ids" create='False'>
+                            <tree>
+                                <field name="name" />
+                                <field name="date" />
+                                <field name="freight_operation_id" widget="many2one" />
+                                <field name="etd" />
+                                <field name="eta" />
+                                <field name="amount_total" />
+                                <field name="currency_id" />
+                                <field name="partner_id" />
+                                <field name="move_type" invisible="1" />
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string='Add moves to statement' name="action_add_moves" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="account_partner_statement_move_wizard_action" model="ir.actions.act_window">
+        <field name="name">Account Partner Statement Move</field>
+        <field name="res_model">account.partner.statement.move.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_partner_statement_move_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

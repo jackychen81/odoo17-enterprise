@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="invoice_ps_charge_form" model="ir.ui.view">
+        <field name="name">invoice.ps.charge.wizard.form</field>
+        <field name="model">invoice.ps.charge.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create PS Invoice">
+                <sheet>
+                    <group>
+                        <field name="operation_id" readonly="True" force_save="True"/>
+                        <field name="company_id" readonly="True" force_save="True"/>
+                    </group>
+                    <group>
+                        <field name="available_charge_ids" invisible="True">
+                            <tree>
+                                <field name="partner_id"/>
+                                <field name="description"/>
+                                <field name="quantity"/>
+                                <field name="amount"/>
+                                <field name="amount_currency_id"/>
+                                <field name="price_total"/>
+                            </tree>
+                        </field>
+                        <field name="charge_ids"
+                               domain="[('id', 'in', available_charge_ids)]"
+                               options="{'no_create': True, 'no_create_edit': True}">
+                            <tree create="0">
+                                <field name="partner_id"/>
+                                <field name="product_id"/>
+                                <field name="description"/>
+                                <field name="quantity"/>
+                                <field name="product_uom_id"/>
+                                <field name="amount"/>
+                                <field name="amount_currency_id"/>
+                                <field name="price_total" sum="Total"/>
+                            </tree>
+                        </field>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Create INV" name="create_ps_invoice" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="invoice_ps_charge_wizard_action" model="ir.actions.act_window">
+        <field name="name">Create PS Invoice</field>
+        <field name="res_model">invoice.ps.charge.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="invoice_ps_charge_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

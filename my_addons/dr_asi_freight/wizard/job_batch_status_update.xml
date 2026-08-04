@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="job_batch_status_update_wizard_form" model="ir.ui.view">
+        <field name="name">Job Batch Operation Status Update</field>
+        <field name="model">job.batch.status.update.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Account Partner Statement Adjust">
+                <sheet>
+                    <group>
+                        <field name="freight_operation_ids" readonly="1" force_write="1">
+                            <tree>
+                                <field name="name" />
+                                <field name="operation_status" />
+                                <field name="consignee_id" />
+                                <field name="source_location_id" />
+                                <field name="destination_location_id" />
+                                <field name="etd" />
+                            </tree>
+                        </field>
+                    </group>
+                    <group>
+                        <field name="type" required="1" />
+                        <field name="operation_status" invisible="type != 'operation'" />
+                        <field name="accounting_status" invisible="type != 'accounting'" />
+                        <field name="local_accounting_date" invisible="type != 'accounting'" />
+                    </group>
+                </sheet>
+                <footer>
+                    <button string='Batch update job operation status' name="job_batch_update" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="job_batch_status_update_wizard_form_action" model="ir.actions.act_window">
+        <field name="name">Job Batch Operation Status Update</field>
+        <field name="res_model">job.batch.status.update.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="binding_model_id" ref="model_freight_operation"/>
+        <field name="binding_view_types">list</field>
+        <field name="view_id" ref="job_batch_status_update_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_freight_operation_ids': active_ids}</field>
+    </record>
+</odoo>

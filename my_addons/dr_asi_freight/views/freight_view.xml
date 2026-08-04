@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem name="Freight" id="freight_root" web_icon="dr_asi_freight,static/description/icon.png" sequence="1" groups="freight_user,freight_manager" />
+
+        <record model="ir.ui.view" id="freight_view">
+            <field name="name">Freight Dashboard</field>
+            <field name="model">freight.dashboard</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <!--<field name="name"/>-->
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Client Action For Menu HRDashboard -->
+        <record id="action_freight" model="ir.actions.client">
+            <field name="name">Dashboard</field>
+            <field name="tag">freight_dashboard.dashboard</field>
+        </record>
+
+        <record id="helpdesk_ticket_view_kanban" model="ir.ui.view">
+            <field name="name">freight.operation.kanban</field>
+            <field name="model">freight.operation</field>
+            <field name="priority">10</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="stage_id" class="o_kanban_small_column">
+                    <field name="name"/>
+                    <field name="direction"/>
+                    <field name="operation"/>
+                    <field name="color"/>
+                    <field name="transport"/>
+                    <field name="activity_ids"/>
+                    <field name="datetime"/>
+                    <field name="activity_state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_color_#{kanban_getcolor(record.color.raw_value)} oe_kanban_card oe_kanban_global_click">
+                                <div class="o_dropdown_kanban dropdown" groups="base.group_user">
+                                    <a class="btn dropdown-toggle" data-toggle="dropdown" href="#" role="button">
+                                        <span class="fa fa-bars fa-lg" title="Operation Dropdown"/>
+                                    </a>
+                                    <ul class="dropdown-menu" role="menu" aria-labelledby="dLabel">
+                                        <t t-if="widget.editable">
+                                            <li>
+                                                <a type="edit">Edit</a>
+                                            </li>
+                                        </t>
+                                        <t t-if="widget.deletable">
+                                            <li>
+                                                <a type="delete">Delete</a>
+                                            </li>
+                                        </t>
+                                        <li>
+                                            <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="oe_kanban_content">
+                                    <div>
+                                        <strong>
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div>
+                                        <strong>
+                                            <field name="direction"/>
+                                        </strong>
+                                    </div>
+                                    <div groups="hr.hr_dept_comp_rule">
+                                        <field name="operation"/>
+                                    </div>
+                                    <t t-if="record.datetime.raw_value and record.datetime.raw_value &lt; (new Date())" t-set="red">oe_kanban_text_red</t>
+                                    Date: <span t-attf-class="#{red}">
+                                    <i>
+                                        <field name="datetime"/>
+                                    </i>
+                                </span>
+                                <br/>
+                                <div class="oe_kanban_bottom_right">
+                                    <div class="o_kanban_inline_block">
+                                        <field name="activity_ids" widget="kanban_activity"/>
+                                    </div>
+                                </div>
+                                <div class="oe_clear"></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_operation_charge_tree">
+        <field name="name">freight.operation.charge.tree</field>
+        <field name="model">freight.operation.charge</field>
+        <field name="arch" type="xml">
+            <tree string="Operations Charges">
+                <field name="description" />
+                <field name="partner_id" />
+                <field name="quantity" />
+                <field name="product_uom_id" />
+                <field name="amount" />
+                <field name="amount_currency_id" />
+                <field name="tax_ids" widget="many2many_tags" />
+                <field name="price_total" widget="monetary" options="{'currency_field': 'amount_currency_id'}" sum="Total" />
+            </tree>
+        </field>
+    </record>
+
+    <menuitem name="Master Data" parent="freight_root" id="freight_masters" sequence="2"/>
+    <menuitem id="menu_account_customer_freight" name="Customers" parent="freight_masters" action="account.res_partner_action_customer" sequence="100"/>
+    <menuitem id="menu_account_supplier" name="Vendors" parent="freight_masters" action="account.res_partner_action_supplier" sequence="100"/>
+
+    <record id="product_product_action_services" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('type', '=', 'service')]</field>
+        <field name="context">{'search_default_filter_to_sell': 1}</field>
+    </record>
+
+    <menuitem action="product_product_action_services" id="menu_services" parent="freight_masters" sequence="2" />
+
+    <menuitem name="Configuration" parent="freight_root" id="freight_configuration" sequence="10"/>
+
+    <record id="view_freight_port_filter" model="ir.ui.view">
+        <field name="name">freight.port.view.search</field>
+        <field name="model">freight.port</field>
+        <field name="arch" type="xml">
+            <search string="Search Operations">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="country"/>
+                <field name="state"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Country" name="shipper" domain="[]" context="{'group_by':'country'}"/>
+                    <filter string="State" name="job" domain="[]" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_port_form">
+        <field name="name">freight.port.form</field>
+        <field name="model">freight.port</field>
+        <field name="arch" type="xml">
+            <form string="Ports">
+                <group>
+                    <group>
+                        <field name="code"/>
+                        <field name="iata_code"/>
+                        <field name="name" required="1"/>
+                        <field name="country"/>
+                        <field name="state"/>
+                    </group>
+                    <group>
+                        <field name="air"/>
+                        <field name="ocean"/>
+                        <field name="land"/>
+                        <field name="active"/>
+                    </group>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_port_tree">
+        <field name="name">freight.port.tree</field>
+        <field name="model">freight.port</field>
+        <field name="arch" type="xml">
+            <tree string="Ports">
+                <field name="code"/>
+                <field name="iata_code"/>
+                <field name="name"/>
+                <field name="country"/>
+                <field name="state"/>
+                <field name="air"/>
+                <field name="ocean"/>
+                <field name="land"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="view_freight_port_action">
+        <field name="name">Ports</field>
+        <field name="res_model">freight.port</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                    Click to create a new port.
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Ports" parent="freight_configuration" id="menu_freight_port_id" action="view_freight_port_action" sequence="1"/>
+
+    <record model="ir.ui.view" id="view_freight_vessel_form">
+        <field name="name">freight.vessel.form</field>
+        <field name="model">freight.vessel</field>
+        <field name="arch" type="xml">
+            <form string="Vessels">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name" required="1"/>
+                            <field name="country"/>
+                        </group>
+                        <group>
+                            <field name="global_zone"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_vessel_tree">
+        <field name="name">freight.vessel.tree</field>
+        <field name="model">freight.vessel</field>
+        <field name="arch" type="xml">
+            <tree string="Vessels">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="country"/>
+                <field name="global_zone"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="view_freight_vessel_action">
+        <field name="name">Vessels</field>
+        <field name="res_model">freight.vessel</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                    Click to create a new port.
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Vessels" parent="freight_configuration" id="menu_freight_vessel_id" action="view_freight_vessel_action" sequence="2"/>
+
+    <record model="ir.ui.view" id="view_freight_incoterms_form">
+        <field name="name">freight.incoterms.form</field>
+        <field name="model">freight.incoterms</field>
+        <field name="arch" type="xml">
+            <form string="Incoterms">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_incoterms_tree">
+        <field name="name">freight.incoterms.tree</field>
+        <field name="model">freight.incoterms</field>
+        <field name="arch" type="xml">
+            <tree string="Incoterms">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="view_freight_incoterms_action">
+        <field name="name">Incoterms</field>
+        <field name="res_model">freight.incoterms</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                    Click to create a new port.
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Incoterms" parent="freight_configuration" id="menu_freight_incoterms_id" action="view_freight_incoterms_action" sequence="4"/>
+
+    <record model="ir.ui.view" id="view_freight_package_form">
+        <field name="name">freight.package.form</field>
+        <field name="model">freight.package</field>
+        <field name="arch" type="xml">
+            <form string="Packages">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name" required="1"/>
+                            <field name="container"/>
+                            <field name="refrigerated"/>
+                        </group>
+                        <group>
+                            <field name="size"/>
+                            <field name="volume"/>
+                            <field name="active"/>
+                            <field name="teu"/>
+                        </group>
+                    </group>
+                    <group string="Used In">
+                        <field name="air"/>
+                        <field name="ocean"/>
+                        <field name="land"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_package_tree">
+        <field name="name">freight.package.tree</field>
+        <field name="model">freight.package</field>
+        <field name="arch" type="xml">
+            <tree string="Packages">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="container"/>
+                <field name="refrigerated"/>
+                <field name="size"/>
+                <field name="volume"/>
+                <field name="teu"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="view_freight_package_action">
+        <field name="name">Packages</field>
+        <field name="res_model">freight.package</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                    Click to create a new port.
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Packages" parent="freight_configuration" id="menu_freight_package_id" action="view_freight_package_action" sequence="5"/>
+
+    <record model="ir.ui.view" id="view_freight_move_type_form">
+        <field name="name">freight.move.type.form</field>
+        <field name="model">freight.move.type</field>
+        <field name="arch" type="xml">
+            <form string="Move Types">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name" required=""/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_move_type_tree">
+        <field name="name">freight.move.type.tree</field>
+        <field name="model">freight.move.type</field>
+        <field name="arch" type="xml">
+            <tree string="Move Types">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="view_freight_move_type_action">
+        <field name="name">Move Types</field>
+        <field name="res_model">freight.move.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                    Click to create a new port.
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Move Types" parent="freight_configuration" id="menu_freight_move_type_id" action="view_freight_move_type_action" sequence="6"/>
+
+    <record model="ir.ui.view" id="view_freight_airline_form">
+        <field name="name">freight.airline.form</field>
+        <field name="model">freight.airline</field>
+        <field name="arch" type="xml">
+            <form string="Airline">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name" required="1"/>
+                            <field name="country"/>
+                        </group>
+                        <group>
+                            <field name="icao"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_airline_tree">
+        <field name="name">freight.airline.tree</field>
+        <field name="model">freight.airline</field>
+        <field name="arch" type="xml">
+            <tree string="Airline">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="country"/>
+                <field name="icao"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="view_freight_airline_action">
+        <field name="name">Airlines</field>
+        <field name="res_model">freight.airline</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                    Click to create a new port.
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Airline" parent="freight_configuration" id="menu_freight_airline_id" action="view_freight_airline_action" sequence="3"/>
+
+    <record model="ir.ui.view" id="view_freight_shippingline_form">
+        <field name="name">freight.shippingline.form</field>
+        <field name="model">freight.shippingline</field>
+        <field name="arch" type="xml">
+            <form string="Shipping Line">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="scac_code"/>
+                            <field name="shipsgo_code"/>
+                            <field name="eori"/>
+                            <field name="name" required="1"/>
+                            <field name="country"/>
+                            <field name="ics2_ready"/>
+                            <field name="ics2_keep_scac_code"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_shippingline_tree">
+        <field name="name">freight.shippingline.tree</field>
+        <field name="model">freight.shippingline</field>
+        <field name="arch" type="xml">
+            <tree string="Shipping Line">
+                <field name="code"/>
+                <field name="scac_code"/>
+                <field name="shipsgo_code"/>
+                <field name="eori"/>
+                <field name="name"/>
+                <field name="country"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="view_freight_shippingline_action">
+        <field name="name">Shipping Line</field>
+        <field name="res_model">freight.shippingline</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+            </p>
+        </field>
+    </record>
+
+    <menuitem name="Shipping Line" parent="freight_configuration" id="menu_freight_shippingline_id" action="view_freight_shippingline_action" sequence="3"/>
+
+    <record model="ir.ui.view" id="view_freight_trucker_form">
+        <field name="name">freight.trucker.form</field>
+        <field name="model">freight.trucker</field>
+        <field name="arch" type="xml">
+            <form string="Trucker">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_trucker_tree">
+        <field name="name">freight.trucker.tree</field>
+        <field name="model">freight.trucker</field>
+        <field name="arch" type="xml">
+            <tree string="Trucker">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="view_freight_trucker_action">
+        <field name="name">Trucker</field>
+        <field name="res_model">freight.trucker</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                    Click to create a new trucker.
+            </p>
+        </field>
+    </record>
+
+    <!--        <menuitem name="Trucker" parent="freight_configuration" id="menu_freight_trucker_id"-->
+    <!-- action="view_freight_trucker_action" sequence="7"/>-->
+
+    <record model="ir.ui.view" id="view_freight_service_form">
+        <field name="name">freight.service.form</field>
+        <field name="model">freight.service</field>
+        <field name="arch" type="xml">
+            <form string="Service">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="service_id"/>
+                            <field name="name" required="1"/>
+                            <field name="partner_id"/>
+                            <field name="qty"/>
+                        </group>
+                        <group>
+                            <field name="cost"/>
+                            <field name="sale"/>
+                            <field name="currency_id"/>
+                            <field name="shipment_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_freight_service_tree">
+        <field name="name">freight.service.tree</field>
+        <field name="model">freight.service</field>
+        <field name="arch" type="xml">
+            <tree string="Service">
+                <field name="service_id"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="cost"/>
+                <field name="sale"/>
+                <field name="currency_id"/>
+                <field name="shipment_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="view_freight_service_action">
+        <field name="name">Service</field>
+        <field name="res_model">freight.service</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                    Click to create a new service.
+            </p>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="freight_dashboard_view">
+        <field name="name">Dashboard</field>
+        <field name="model">freight.dashboard</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <!--<field name="name"/>-->
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Client Action For Menu HRDashboard -->
+    <!--        <record id="action_freight_dashboard" model="ir.actions.client">-->
+    <!--            <field name="name">Dashboard</field>-->
+    <!--            <field name="tag">freight_dashboard.dashboard</field>-->
+    <!--        </record>-->
+
+    <!--        <menuitem id="menu_freight_dashboard"-->
+    <!-- name="Dashboard"-->
+    <!-- action="action_freight_dashboard"-->
+    <!-- groups="hr.group_hr_user"-->
+    <!-- parent="freight_root"-->
+    <!-- sequence="-1"/>-->
+
+    
+
+
+    <record model="ir.actions.act_window" id="view_freight_charge_plan_action">
+        <field name="name">Charge Plans</field>
+        <field name="res_model">freight.charge.plan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+            </p>
+        </field>
+    </record>
+
+    <!-- charge plan form view-->
+    <record  model="ir.ui.view" id="view_freight_charge_plan_form">
+        <field name="name">freight.charge.plan.form</field>
+        <field name="model">freight.charge.plan</field>
+        <field name="arch" type="xml">
+            <form string="Charge Plan">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="direction" />
+                            <field name="company_ids" string="For companies (leave blank to show on all)" widget="many2many_tags" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Charge Plan Lines">
+                            <field name="item_ids" nolabel="1" colspan="2">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="description"/>
+                                    <field name="partner_id"/>
+                                    <field name="quantity"/>
+                                    <field name="product_uom_id"/>
+                                    <field name="product_uom_category_id" invisible="1" />
+                                    <field name="amount"/>
+                                    <field name="amount_currency_id"/>
+                                    <field name="tax_ids" widget="many2many_tags" domain="[['company_id','in',parent.company_ids],['type_tax_use','=','sale']]" column_invisible="parent.direction == 'out'" />
+                                    <field name="tax_ids" widget="many2many_tags" domain="[['company_id','in',parent.company_ids],['type_tax_use','=','purchase']]" column_invisible="parent.direction == 'in'" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <menuitem name="Charge Plans" parent="freight_configuration" id="freight_freight_charge_plan" action="view_freight_charge_plan_action" sequence="10"/>
+
+    <!-- tree for freight.item.line -->
+    <record model="ir.ui.view" id="view_freight_item_line_tree">
+        <field name="name">freight.item.line.tree</field>
+        <field name="model">freight.item.line</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="operation_id" />
+                <field name="name" />
+                <field name="qty" />
+                <field name="gross_weight" />
+                <field name="volume" />
+            </tree>
+        </field>
+    </record>
+
+
+
+</data>
+</odoo>

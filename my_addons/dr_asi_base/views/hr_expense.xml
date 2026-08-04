@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- add field cash_advance_closed and button close_cash_advance on expense.sheet -->
+    <record id="view_hr_expense_sheet_form_inherit" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.form.inherit</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="cash_advance_closed" />
+                <button colspan="2" name="action_toggle_cash_advance" string="Close Cash Advance" type="object" class="oe_highlight" groups="dr_asi_base.cash_advance_manager" invisible="cash_advance_closed"/>
+                <button colspan="2" name="action_toggle_cash_advance" string="Reopen Cash Advance" type="object" class="oe_highlight" groups="dr_asi_base.cash_advance_manager" invisible="not cash_advance_closed"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_shipsgo" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.shipsgo</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='integration']" position="inside">
+                <setting string="Shipsgo" help="Configure Shipsgo container tracking integration" id="shipsgo_integration">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="shipsgo_api_key" string="API Key" class="col-lg-3 o_light_label"/>
+                            <field name="shipsgo_api_key" class="col-lg-9" placeholder="Shipsgo API Key" password="True"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="shipsgo_embed_token" string="Embed Token" class="col-lg-3 o_light_label"/>
+                            <field name="shipsgo_embed_token" class="col-lg-9" placeholder="e.g. ab4f538e-772b-421e-9b12-3a309f301963" password="True"/>
+                        </div>
+                        <div class="text-muted mt8">
+                            The embed token is used to generate live map URLs per shipment. Find it in the Shipsgo dashboard under the embed/widget section.
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

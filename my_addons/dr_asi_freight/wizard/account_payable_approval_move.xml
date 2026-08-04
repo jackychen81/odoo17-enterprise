@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_payable_approval_move_wizard_form" model="ir.ui.view">
+        <field name="name">account.payable.approval.move.wizard.form</field>
+        <field name="model">account.payable.approval.move.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Account Payment Approval Move">
+                <sheet>
+                    <group>
+                        <field name="account_payable_approval_id" readonly="1" force_write="1" />
+                        <field name="partner_ids" widget="many2many_tags" />
+                        <field name="partner_id" />
+                        <field name="add_move_ids" create='False' domain="[('partner_id', 'in', partner_ids), ('payable_approval_id', '=', False), ('state', 'in', ['draft','posted']), ('journal_id.type', 'in', ['purchase', 'sale'])]" options="{'no_create': True}"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string='Add moves to the approval' name="action_add_moves" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="account_payable_approval_move_wizard_action" model="ir.actions.act_window">
+        <field name="name">Account Payable Approval Move</field>
+        <field name="res_model">account.payable.approval.move.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="account_payable_approval_move_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

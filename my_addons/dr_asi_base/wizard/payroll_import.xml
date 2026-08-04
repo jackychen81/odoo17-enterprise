@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payroll_import_form" model="ir.ui.view">
+        <field name="name">payroll.import.wizard.form</field>
+        <field name="model">payroll.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Payroll Import">
+                <sheet>
+                    <field name="id" invisible="1"/>
+                    <group>
+                        <field name="payroll_file" />
+                        <field name="company_id" />
+                        <field name="year" />
+                        <field name="month" />
+                    </group>
+                </sheet>
+                <footer>
+                    <button string='Import Payroll' name="import_payroll" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="payroll_import_wizard_action" model="ir.actions.act_window">
+        <field name="name">Import Payroll</field>
+        <field name="res_model">payroll.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="payroll_import_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- add menu entry under payslips root -->
+    <menuitem id="menu_payroll_import" name="Import Payroll" parent="hr_payroll.menu_hr_payroll_payslips" action="payroll_import_wizard_action" sequence="100"/>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="operation_from_sale_form" model="ir.ui.view">
+            <field name="name">operation.from.sale.wizard.form</field>
+            <field name="model">operation.from.sale.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Add Charge PLan">
+                    <sheet>
+                        <field name="id" invisible="1"/>
+                            <group>
+                                <field name="sale_id" readonly="True" force_write="True" />
+                                <field name="company_id" options="{'no_create': True}" />
+                                <field name="from_company_id" options="{'no_create': True}" />
+                                <field name="shipping_for" />
+                                <field name="customer_id" options="{'no_create': True}" />
+                                <field name="direction" />
+                                <field name="transport" />
+                                <field name="operation" />
+                                <field name="pol_id" options="{'no_create': True}" />
+                                <field name="pod_id" options="{'no_create': True}" />
+                                <field name="place_of_receipt_id" options="{'no_create': True}" />
+                                <field name="place_of_delivery_id" options="{'no_create': True}" />
+                                <field name="operation_incoterm_id" options="{'no_create': True}" />
+                                <field name="container_count" />
+                                <field name="container_type_id" options="{'no_create': True}" />
+                                <field name="volume" />
+                                <field name="gross_weight" />
+                                <field name="number_of_packages_on_sale" />
+                                <field name="number_of_packages" />
+                                <field name="package_type" options="{'no_create': True}" />
+                                <field name="salesperson_id" options="{'no_create': True}" />
+                            </group>
+                    </sheet>
+                    <footer>
+                        <button string='Create Operation' name="create_operation_from_sale" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="operation_from_sale_wizard_action" model="ir.actions.act_window">
+            <field name="name">Operation from Sale</field>
+            <field name="res_model">operation.from.sale.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="operation_from_sale_form"/>
+            <field name="target">new</field>
+        </record>
+
+</odoo>

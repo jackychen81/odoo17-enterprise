@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Extend Partner Form to show API credentials -->
+        <record id="res_partner_view_form_inherit_freight_api" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.freight.api</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Freight API" name="freight_api" invisible="not is_agent">
+                        <group>
+                            <field name="is_agent" invisible="1"/>
+                            <field name="is_freight_api" readonly="1"/>
+                        </group>
+                        <field name="freight_api_credential_ids" context="{'default_partner_id': id}">
+                            <tree>
+                                <field name="name"/>
+                                <field name="provider"/>
+                                <field name="agency_code"/>
+                                <field name="api_enabled"/>
+                                <field name="active"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

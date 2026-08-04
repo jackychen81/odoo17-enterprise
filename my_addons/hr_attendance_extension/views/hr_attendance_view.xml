@@ -22,8 +22,8 @@
             </xpath>
             <!-- 在 sheet 后面追加补签申请列表 -->
             <xpath expr="//sheet" position="after">
-                <sheet>
-                    <group string="补签申请" invisible="not has_missing_request">
+                <sheet invisible="not has_missing_request">
+                    <group string="补签申请" >
                         <field name="missing_request_ids" readonly="1">
                             <tree decoration-success="state == 'approved'" 
                                   decoration-danger="state == 'rejected'"
