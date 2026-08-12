@@ -36,7 +36,7 @@
                 <field name="vat_rate" />
             </xpath>
             <xpath expr="//form[1]/sheet[1]/notebook[1]/page[1]/field[@name='child_ids']/form[1]/sheet[1]//field[@name='name']" position="before">
-                <field name="is_prealert_contract" invisible="type != 'contact'"/>
+                <field name="is_prealert_contact" invisible="type != 'contact'"/>
             </xpath>
         </field>
     </record>

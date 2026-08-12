@@ -14,7 +14,7 @@ _logger = logging.getLogger(__name__)
 class Partner(models.Model):
     _inherit = 'res.partner'
 
-    is_prealert_contract = fields.Boolean(string='Is Prealert Contract')
+    is_prealert_contact = fields.Boolean(string='Is Prealert Contact')
     salesperson_partner_id = fields.Many2one('res.partner', string='Salesperson Partner', tracking=True)
     is_consignee = fields.Boolean(string='Is Consignee', tracking=True)
     is_shipper = fields.Boolean(string='Is Shipper', tracking=True)

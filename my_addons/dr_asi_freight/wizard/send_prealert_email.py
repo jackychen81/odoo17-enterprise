@@ -46,7 +46,8 @@ class SendPrealertEmailWizard(models.TransientModel):
 
         operation = self.env['freight.operation'].browse(operation_id)
         customer = operation.customer_id
-        contract_ids = operation.customer_id.child_ids.filtered(lambda p: p.is_prealert_contract)
+        # Get any child partners of the customer that are marked as is_prealert_contact
+        contact_ids = operation.customer_id.child_ids.filtered(lambda p: p.is_prealert_contact)
         # Subject
         res['subject'] = _('Pre-Alert - %s') % (operation.name or '')
 
@@ -178,11 +179,11 @@ class SendPrealertEmailWizard(models.TransientModel):
         if operation.operation_user_id:
             _add_email(operation.operation_user_id.email)
         _add_email(user.email)
-        
-        if contract_ids:
-            for contract in contract_ids:
-                if contract.is_prealert_contract:
-                    _add_email(contract.email)
+        # Add emails from any is_prealert_contact set for this customer       
+        if contact_ids:
+            for contact in contact_ids:
+                if contact.is_prealert_contact:
+                    _add_email(contact.email)
                     
 
         if operation.company_id.extended_job_no:
